@@ -484,7 +484,8 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 - **Quyết định:** tạo `submissions/016_joint_neural.csv` (kiểm: 28.512 dòng, không NaN, không âm; d = 0,040 tới 014, 0,033 tới 015, 0,065 tới P20). Người dùng tự nộp. 016 thay 015 làm ứng viên chính; không cần nộp 015.
 - **Dự đoán ghi trước [tính chính xác, sai số làm tròn ~0,00001]:** **≤ 0,36413**, tức vượt hạng 1 (0,36611) khoảng 0,002.
 - **Cập nhật 02/12 [đo LB]:** hạng 1 đã xuống **amoogle 0,36294** (nộp 01/12 14:42), hạng 2 0,36363. 016 (≤ 0,36413) sẽ đứng **hạng 3**, chưa vượt. Cần thêm ~0,00086 MSE. Hướng còn lại: dò theo ngày P15–P19 (holdout ước lợi 0,0008–0,0013 MSE cho đủ 16 ngày) — giáp ranh.
-- **Kết quả:** _(chờ điểm)_
+- **Kết quả:** 016 = **0,36410** [LB], trúng dự đoán ≤ 0,36413 (cắt giá trị âm về 0 làm tốt thêm 0,00003). **Hạng 3** trên LB (sau amoogle 0,36294 và 0,36363). Công thức ghép chung tiếp tục khớp.
+- **Bài học:** thêm một file tốt và khác xa (P20) lợi gần gấp đôi 14 lượt dò cộng lại (0,0022 so với 015). Tìm nguồn dự báo khác biệt hiệu quả hơn dò thêm.
 
 
 ---
@@ -506,7 +507,9 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 | 012_LBW_all (ghép mọi file theo điểm LB) | tính chính xác | 0,36883 | 0,36884 | ✓ (lệch 0,00001 do làm tròn) |
 | 013_LBW_probe5 | tính chính xác (cận trên) | ≤ 0,36749 | 0,36742 | ✓ |
 | 014_joint_probe9 | tính chính xác (cận trên) | ≤ 0,36635 | 0,36631 | ✓ |
-| 015_joint_probe14 | tính chính xác (cận trên) | ≤ 0,36558 | | chờ nộp |
+| 015_joint_probe14 | tính chính xác (cận trên) | ≤ 0,36558 | | không nộp (016 thay) |
+| P20_pub_rouaanaim_neural | ước đoán | < 0,3795 | 0,36999 | ✓ (quá thận trọng) |
+| 016_joint_neural | tính chính xác (cận trên) | ≤ 0,36413 | 0,36410 | ✓ |
 
 - **Công thức: 4/4 lần kiểm trực tiếp đúng** (thêm 012_LBW_all ngày 24/11) (B0, B1, 008_OWN3). Trước 18/11 tôi từng nói "3/3" là đếm nhầm, vì lần đó tôi tưởng là hỗn hợp B2 nhưng thực ra là M1v2. Con số 3/3 hiện tại là đúng.
 - **Ước đoán điểm mô hình mới: 3/5.** Hai lần sai đều rơi vào giai đoạn còn lỗi dữ liệu; sau khi sửa, 3/3 lần gần nhất đều trúng.

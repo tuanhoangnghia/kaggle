@@ -38,4 +38,4 @@ P17,probe_17_D2017-08-18.csv,LB PROBE (day group): 008_OWN3 + 0.3 log1p on all c
 P18,probe_18_D2017-08-19.csv,LB PROBE (day group): 008_OWN3 + 0.3 log1p on all cells of one test day; neutral ~0.3775,0.3775,,2026-11-24 20:00
 P19,probe_19_D2017-08-26.csv,LB PROBE (day group): 008_OWN3 + 0.3 log1p on all cells of one test day; neutral ~0.3775,0.3775,,2026-11-24 20:00
 P20,P20_pub_rouaanaim_neural.csv,Public notebook rouaanaim/store-sales-neural-demand-forecasts (PyTorch nets; run 2026-12-01) as-is; d=0.079 to 008 / 0.088 to 014; measure LB to blend with 014/015,<0.3795 (uoc doan; dung dau notebook cong khai theo diem),0.36999,2026-12-01 23:55
-016,016_joint_neural.csv,"joint fit (probe_groups.py, 14 family groups) incl. P20 neural: 0.449 P20 + 0.359 014 + 0.118 009 + 0.036 B0 + 0.038 M7/M7g + family shifts",0.36413,,2026-12-02 00:10
+016,016_joint_neural.csv,"joint fit (probe_groups.py, 14 family groups) incl. P20 neural: 0.449 P20 + 0.359 014 + 0.118 009 + 0.036 B0 + 0.038 M7/M7g + family shifts",0.36413,0.36410,2026-12-02 00:10
