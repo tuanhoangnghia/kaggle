@@ -23,6 +23,9 @@ python -m venv .venv                      # Python 3.12
 
 Chi tiết: `store-sales/PLAN.md` (kế hoạch, sự thật đã đo) và `store-sales/JOURNAL.md` (toàn bộ lập luận, mục 5.x). Log nộp bài: `store-sales/logs/submissions.csv`.
 
+## Yêu cầu môn học
+Thầy cho phép mọi phương pháp, nhưng bài phải có **tối thiểu 1 phương pháp DL và 1 phương pháp không-DL** do nhóm tự xây. Hiện mọi mô hình tự xây (`src/models/`) đều không-DL; dự báo DL duy nhất (P20) là của notebook công khai, không tính là của nhóm.
+
 ## Quy tắc làm việc
 - **KHÔNG BAO GIỜ tự nộp bài.** Claude chỉ chuẩn bị file + điểm dự đoán; người dùng tự nộp rồi dán điểm lại.
 - Ghi dự đoán vào `logs/submissions.csv` **trước** khi nộp và theo dõi tỉ lệ đoán đúng.
