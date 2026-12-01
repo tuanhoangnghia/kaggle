@@ -1,0 +1,42 @@
+[{"stream_name":"stderr","time":9.093134026,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.093190606,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.093196193,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.093199024,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.82615578,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.826196761,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.826202373,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.826206397,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.915777862,"data":"Writing forecast.py\n"}
+,{"stream_name":"stdout","time":15.938066684,"data":"Writing neural_improved.py\n"}
+,{"stream_name":"stdout","time":16.079233635,"data":"Writing deep_store.py\n"}
+,{"stream_name":"stdout","time":16.09530056,"data":"Writing promotion_schedule.py\n"}
+,{"stream_name":"stdout","time":16.113706599,"data":"Writing deep_schedule.py\n"}
+,{"stream_name":"stdout","time":16.134423531,"data":"Writing deep_direct.py\n"}
+,{"stream_name":"stdout","time":16.15272468,"data":"Writing deep_panel_open.py\n"}
+,{"stream_name":"stdout","time":16.172704466,"data":"Writing deep_panel_hurdle.py\n"}
+,{"stream_name":"stdout","time":16.195847919,"data":"Writing deep_panel.py\n"}
+,{"stream_name":"stdout","time":16.215816618,"data":"Writing deep_calendar.py\n"}
+,{"stream_name":"stdout","time":16.235526506,"data":"Writing deep_calendar_adaptive.py\n"}
+,{"stream_name":"stdout","time":16.257530569,"data":"Writing deep_retrieval_family.py\n"}
+,{"stream_name":"stdout","time":29.859922740000002,"data":"Reconstructed promotion schedules [('2017-08-16', 54), ('2017-08-29', 1)]\n"}
+,{"stream_name":"stdout","time":98.446726415,"data":"Fitted hurdle\n"}
+,{"stream_name":"stdout","time":163.605164619,"data":"Fitted hurdle_matched\n"}
+,{"stream_name":"stdout","time":172.229477697,"data":"1,059,900 training rows x 129 inputs; 123,876 parameters; prepared in 8.6s\n"}
+,{"stream_name":"stdout","time":174.524698161,"data":"100/2600 updates; train batch log RMSE=0.4852; 10.9s\n"}
+,{"stream_name":"stdout","time":195.456485224,"data":"1000/2600 updates; train batch log RMSE=0.4051; 31.8s\n"}
+,{"stream_name":"stdout","time":233.141166356,"data":"2600/2600 updates; train batch log RMSE=0.3954; 69.5s\n"}
+,{"stream_name":"stdout","time":233.522841291,"data":"Fitted direct\n"}
+,{"stream_name":"stdout","time":281.896549837,"data":"Fitted store\n"}
+,{"stream_name":"stdout","time":309.77552334,"data":"Fitted factor\n"}
+,{"stream_name":"stdout","time":356.455049757,"data":"Fitted adaptive_calendar\n"}
+,{"stream_name":"stdout","time":455.42739999,"data":"Fitted graph\n"}
+,{"stream_name":"stdout","time":455.585891965,"data":"Saved 28,512 predictions\n"}
+,{"stream_name":"stderr","time":459.826986276,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":459.827035172,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":460.013859388,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":460.013898491,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":460.950908312,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":461.058596434,"data":"[NbConvertApp] Writing 151245 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":464.202048007,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":465.304735399,"data":"[NbConvertApp] Writing 1039909 bytes to __results__.html\n"}
+]

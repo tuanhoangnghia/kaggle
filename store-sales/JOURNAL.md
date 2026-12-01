@@ -460,6 +460,20 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
   Nhóm theo ngày chồng lên nhóm hàng, nên viết lại phép ghép thành bình phương tối thiểu trên các nhóm chồng nhau (`src/probe_groups.py`). Khi chỉ có nhóm hàng, kết quả khớp đúng 0,36558. Đã tạo P15–P19 (5 ngày); mỗi file dò trung tính sẽ ra khoảng 0,3775.
 - **Dự đoán ghi trước [ước đoán]:** 5 ngày đầu lợi khoảng 0,0002–0,0004 MSE, tức file 016 khoảng 0,3651–0,3654.
 
+### 5.33 Notebook công khai mới dùng mạng nơ-ron: đo điểm để trộn
+**Thời điểm:** 01/12, ~23:55.
+
+- **Tình huống:** người dùng hỏi có notebook mới mạnh không. `rouaanaim/store-sales-neural-demand-forecasts` (chạy 01/12) đứng **đầu** danh sách notebook xếp theo điểm, trên cả xiewenwei29 và nina2025. API không trả điểm.
+- **Quan sát [đo]:** toàn bộ dự báo từ mạng PyTorch (TCN, hurdle, mạng xác suất cửa hàng mở cửa, graph theo nhóm hàng; trộn theo trọng số cố định từng nhóm hàng). Khoảng cách RMS log1p: 0,0792 tới 008_OWN3; 0,0862 tới M1sel; 0,0879 tới 014; 0,0892 tới 015; 0,127 tới các file nina2025. Đây là file **khác xa nhất** mọi thứ đang có (các mô hình cây của mình cách nhau ~0,03).
+- **Suy luận [tính chính xác theo công thức 3.1, với điểm R giả định]:** trộn với 014 (0,36631, d = 0,0879):
+  - R = 0,370 → w = 0,32, trộn **0,36520** (vượt hạng 1 0,36611);
+  - R = 0,372 → 0,36576; R = 0,374 → 0,36613;
+  - R ≥ 0,3767 → không lợi (w = 0).
+  Ngưỡng hoà vốn ≈ 0,3767. Không đoán được R từ khoảng cách (cận dưới quá lỏng), nên phải nộp nguyên file một lần để đo.
+- **Quyết định:** chuẩn bị `submissions/P20_pub_rouaanaim_neural.csv` (bản gốc, đã kiểm 28.512 dòng, không NaN, không âm). Người dùng tự nộp. Có điểm thì đưa vào bài toán trộn cùng 014/015 (công thức 3.4).
+- **Dự đoán ghi trước [ước đoán]:** < 0,3795 (vì xếp trên mọi notebook công khai).
+- **Kết quả:** _(chờ điểm)_
+
 
 ---
 
