@@ -18,7 +18,7 @@ python -m venv .venv                      # Python 3.12
 - Tốt nhất đã nộp: `014_joint_probe9` = 0.36631. Tốt nhất chỉ dùng mô hình tự xây (không probing, không file công khai): `008_OWN3` = 0.37008.
 - Đã sẵn sàng, chưa nộp: `submissions/015_joint_probe14.csv`, dự đoán ≤ 0.36558.
 - Đang làm: probe theo ngày P15–P19 (08-29, 08-28, 08-18, 08-19, 08-26). Khi có điểm: `python src/probe_groups.py fit 016_...`.
-- 2026-12-01: notebook nơ-ron mới `rouaanaim/store-sales-neural-demand-forecasts` (`ext/pub/rouaanaim_*`), rất khác các mô hình cây (d = 0,088 tới 014). Đã chuẩn bị `submissions/P20_pub_rouaanaim_neural.csv` để đo điểm; nếu điểm < ~0,3767 thì trộn với 014/015 sẽ có lợi (JOURNAL 5.33).
+- 2026-12-01: notebook nơ-ron mới `rouaanaim/store-sales-neural-demand-forecasts` (`ext/pub/rouaanaim_*`), rất khác các mô hình cây (d = 0,088 tới 014). P20 (bản gốc) LB = 0,36999. Phép ghép chung → **`submissions/016_joint_neural.csv`, PRED ≤ 0,36413** (vượt hạng 1), chờ người dùng nộp. 016 thay 015 (JOURNAL 5.33–5.34).
 - Từ 2026-11-24 người dùng cho phép: LB probing (`src/probe.py`, `src/probe_groups.py`) và dùng file dự báo công khai trong blend. Khi báo điểm luôn nói rõ đó là **một mô hình**, **blend mô hình tự xây**, hay **có probing / file công khai**.
 
 Chi tiết: `store-sales/PLAN.md` (kế hoạch, sự thật đã đo) và `store-sales/JOURNAL.md` (toàn bộ lập luận, mục 5.x). Log nộp bài: `store-sales/logs/submissions.csv`.

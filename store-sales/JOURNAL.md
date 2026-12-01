@@ -472,6 +472,17 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
   Ngưỡng hoà vốn ≈ 0,3767. Không đoán được R từ khoảng cách (cận dưới quá lỏng), nên phải nộp nguyên file một lần để đo.
 - **Quyết định:** chuẩn bị `submissions/P20_pub_rouaanaim_neural.csv` (bản gốc, đã kiểm 28.512 dòng, không NaN, không âm). Người dùng tự nộp. Có điểm thì đưa vào bài toán trộn cùng 014/015 (công thức 3.4).
 - **Dự đoán ghi trước [ước đoán]:** < 0,3795 (vì xếp trên mọi notebook công khai).
+- **Kết quả:** P20 = **0,36999** [LB]. Dự đoán "< 0,3795" đúng hướng nhưng quá thận trọng. Một mình notebook này đã ngang 008_OWN3 (0,37008), dù khác nó tới d = 0,079.
+- **Bài học:** một file công khai mới có điểm tốt **và** khác xa (d lớn) là thứ đáng giá nhất cho phép trộn. Đáng kiểm tra danh sách notebook định kỳ.
+
+### 5.34 Ghép P20 vào phép ghép chung: tạo 016
+**Thời điểm:** 02/12, ~00:10.
+
+- **Tình huống:** có điểm P20 = 0,36999. Hạng 1 vẫn là amoogle 0,36611 (theo lần kiểm gần nhất, 24/11).
+- **Quan sát [tính chính xác, `src/probe_groups.py fit`]:** phép ghép chung với mọi file đã có điểm + 14 nhóm hàng đã dò cho **PRED ≤ 0,36413**. Trọng số: 0,449 P20 + 0,359 014 + 0,118 009_OWN4 + 0,036 B0 + 0,029 M7 + 0,009 M7g, cộng các độ bù theo nhóm hàng (lớn nhất: HOME AND KITCHEN I +0,114, BEAUTY −0,113, MAGAZINES +0,099). Phần lợi từ độ bù: 0,00130 MSE.
+- **Suy luận:** so với 015 (≤ 0,36558) lợi thêm 0,00145. Khớp với tính tay chỉ trộn P20 + 014 (0,36520) cộng phần bù nhóm. P20 nhận trọng số gần một nửa vì vừa tốt ngang các mô hình của mình vừa khác hẳn chúng.
+- **Quyết định:** tạo `submissions/016_joint_neural.csv` (kiểm: 28.512 dòng, không NaN, không âm; d = 0,040 tới 014, 0,033 tới 015, 0,065 tới P20). Người dùng tự nộp. 016 thay 015 làm ứng viên chính; không cần nộp 015.
+- **Dự đoán ghi trước [tính chính xác, sai số làm tròn ~0,00001]:** **≤ 0,36413**, tức vượt hạng 1 (0,36611) khoảng 0,002.
 - **Kết quả:** _(chờ điểm)_
 
 
