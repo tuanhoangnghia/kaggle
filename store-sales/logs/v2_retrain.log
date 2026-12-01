@@ -1,0 +1,6 @@
+[test] train rows 3,296,691  feats 61  build 4s
+[A] train rows 3,247,489  feats 61  build 4s
+[A] m1 RMSLE 0.38800  (zero-rule series 113)
+[test] m1b train rows 710,036 build 13s
+[A] m1b train rows 682,372 build 18s
+[A] m1b RMSLE 0.40156  92s

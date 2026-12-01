@@ -1,0 +1,4 @@
+[A] m2 alpha=1.0 days=56 RMSLE 0.42609
+[B] m2 alpha=1.0 days=56 RMSLE 0.77320
+[T1] m2 alpha=1.0 days=56 RMSLE 0.40755
+[T2] m2 alpha=1.0 days=56 RMSLE 0.38599

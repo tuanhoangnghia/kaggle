@@ -1,0 +1,17 @@
+[A] train rows 3,247,489  feats 86  build 5s
+  seed 0 done 140s
+  seed 1 done 206s
+  seed 2 done 255s
+[A] m1x RMSLE 0.38983  (zero-rule series 113)
+[T1] train rows 3,213,699  feats 86  build 13s
+  seed 0 done 272s
+  seed 1 done 180s
+  seed 2 done 232s
+[T1] m1x RMSLE 0.38455  (zero-rule series 114)
+[T1] train rows 3,213,699  feats 61  build 5s
+  seed 0 done 123s
+  seed 1 done 135s
+  seed 2 done 149s
+[T1] m1 RMSLE 0.38484  (zero-rule series 114)
+m1 {'A': 0.388, 'T1': 0.38484}
+m1x {'A': 0.38983, 'T1': 0.38455}

@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data & caches (download lại từ Kaggle)
+store-sales/data/
+store-sales/catboost_info/
+*.zip
+*.npz

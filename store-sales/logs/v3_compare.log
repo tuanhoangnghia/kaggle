@@ -1,0 +1,26 @@
+  seed 0 done 324s
+  seed 1 done 187s
+  seed 2 done 220s
+[A] m1_v2 RMSLE 0.38800  (zero-rule series 113)
+[A] m7_v2 583s RMSLE 0.39536
+[A] m7g_v2 250s RMSLE 0.39220
+  seed 0 done 172s
+  seed 1 done 280s
+  seed 2 done 233s
+[T1] m1_v2 RMSLE 0.38484  (zero-rule series 114)
+[T1] m7_v2 112s RMSLE 0.39440
+[T1] m7g_v2 283s RMSLE 0.38823
+done v2
+  seed 0 done 266s
+  seed 1 done 282s
+  seed 2 done 294s
+[A] m1_v3 RMSLE 0.38711  (zero-rule series 113)
+[A] m7_v3 611s RMSLE 0.39570
+[A] m7g_v3 317s RMSLE 0.39291
+  seed 0 done 302s
+  seed 1 done 297s
+  seed 2 done 291s
+[T1] m1_v3 RMSLE 0.38400  (zero-rule series 114)
+[T1] m7_v3 612s RMSLE 0.39455
+[T1] m7g_v3 307s RMSLE 0.38652
+done v3

@@ -1,0 +1,16 @@
+0:	learn: 2.4206582	total: 649ms	remaining: 16m 12s
+250:	learn: 0.4159560	total: 2m 7s	remaining: 10m 33s
+500:	learn: 0.4037356	total: 4m 13s	remaining: 8m 25s
+750:	learn: 0.3976707	total: 6m 20s	remaining: 6m 19s
+1000:	learn: 0.3935218	total: 8m 29s	remaining: 4m 13s
+1250:	learn: 0.3903020	total: 10m 40s	remaining: 2m 7s
+1499:	learn: 0.3875653	total: 12m 58s	remaining: 0us
+[A] m6 790s RMSLE 0.39390
+0:	learn: 2.4160070	total: 589ms	remaining: 14m 43s
+250:	learn: 0.4150457	total: 2m 20s	remaining: 11m 40s
+500:	learn: 0.4037326	total: 4m 31s	remaining: 9m
+750:	learn: 0.3978335	total: 6m 39s	remaining: 6m 38s
+1000:	learn: 0.3937467	total: 8m 49s	remaining: 4m 24s
+1250:	learn: 0.3906051	total: 10m 59s	remaining: 2m 11s
+1499:	learn: 0.3879762	total: 13m 8s	remaining: 0us
+[test] m6 814s

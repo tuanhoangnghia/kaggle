@@ -1,0 +1,36 @@
+[{"stream_name":"stderr","time":8.311728666,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.311814489,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.311822734,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.311827833,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.030652611,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.030696285,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.030700405,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.030703288,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.547079889,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":10.547120849,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":10.547127432,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":10.547182437,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":10.547625304,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":10.547664199,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":10.547917911999999,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":10.547932077,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":10.547936909,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":10.547940946,"data":"  File \"/tmp/ipykernel_17/8091446.py\", line 1\n"}
+,{"stream_name":"stderr","time":10.547944932,"data":"    小组成员：郑子晟 2025416030132\n"}
+,{"stream_name":"stderr","time":10.547950218,"data":"        ^\n"}
+,{"stream_name":"stderr","time":10.54795501,"data":"SyntaxError: invalid character '：' (U+FF1A)\n"}
+,{"stream_name":"stderr","time":10.547959212,"data":"\n"}
+,{"stream_name":"stderr","time":10.547963917,"data":"\n"}
+,{"stream_name":"stderr","time":13.264127499,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":13.264180215,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":13.442277805,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":13.442344049,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14.247138579,"data":"/usr/local/lib/python3.12/dist-packages/traitlets/traitlets.py:2915: FutureWarning: --Exporter.preprocessors=[\"remove_papermill_header.RemovePapermillHeader\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":14.247188484,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":14.290897869,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14.662193488,"data":"[NbConvertApp] Writing 24783 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":17.67840904,"data":"/usr/local/lib/python3.12/dist-packages/traitlets/traitlets.py:2915: FutureWarning: --Exporter.preprocessors=[\"nbconvert.preprocessors.ExtractOutputPreprocessor\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":17.678470982,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":17.709995418,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":18.788080623,"data":"[NbConvertApp] Writing 376137 bytes to __results__.html\n"}
+]

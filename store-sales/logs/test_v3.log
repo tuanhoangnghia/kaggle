@@ -1,0 +1,14 @@
+[test] train rows 3,287,330  feats 61  build 14s
+  seed 0 done 233s
+  seed 1 done 114s
+  seed 2 done 117s
+  seed 3 done 114s
+  seed 4 done 115s
+  seed 5 done 120s
+  seed 6 done 116s
+  seed 7 done 122s
+m1 done
+[test] m7_v3 118s
+m7 done
+[test] m7g_v3 280s
+all done

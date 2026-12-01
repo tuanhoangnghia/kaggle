@@ -1,0 +1,5 @@
+[A] m1b train rows 687,996 build 12s
+[A] m1b RMSLE 0.40136  80s
+[T1] m1b train rows 679,351 build 12s
+[T1] m1b RMSLE 0.39833  78s
+[test] m1b train rows 715,660 build 14s

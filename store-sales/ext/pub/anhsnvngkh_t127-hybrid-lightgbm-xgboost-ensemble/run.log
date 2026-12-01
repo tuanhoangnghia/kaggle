@@ -1,0 +1,79 @@
+Configuration loaded
+Loading data...
+Train: 2013-01-01 → 2017-08-15 | Test: 2017-08-16 → 2017-08-31
+Preprocessing: Handling missing dates...
+Preprocessing: Interpolating oil prices...
+Preprocessing: Processing transactions...
+Preprocessing: Processing holidays...
+Merging all sources into 'data'...
+Final data shape: (3036528, 27)
+Starting modeling loop...
+[1/33] Processing family: AUTOMOTIVE
+   ✅ AUTOMOTIVE done in 1.7 min | Total: 1.7 min | ETA: 55.2 min
+[2/33] Processing family: BABY CARE
+   ✅ BABY CARE done in 1.0 min | Total: 2.8 min | ETA: 42.7 min
+[3/33] Processing family: BEAUTY
+   ✅ BEAUTY done in 1.6 min | Total: 4.4 min | ETA: 43.6 min
+[4/33] Processing family: BEVERAGES
+   ✅ BEVERAGES done in 1.8 min | Total: 6.2 min | ETA: 44.9 min
+[5/33] Processing family: BOOKS
+   ✅ BOOKS done in 0.9 min | Total: 7.1 min | ETA: 40.0 min
+[6/33] Processing family: BREAD/BAKERY
+   ✅ BREAD/BAKERY done in 1.8 min | Total: 8.9 min | ETA: 40.2 min
+[7/33] Processing family: CELEBRATION
+   ✅ CELEBRATION done in 1.6 min | Total: 10.5 min | ETA: 39.0 min
+[8/33] Processing family: CLEANING
+   ✅ CLEANING done in 1.8 min | Total: 12.3 min | ETA: 38.4 min
+[9/33] Processing family: DAIRY
+   ✅ DAIRY done in 1.8 min | Total: 14.1 min | ETA: 37.6 min
+[10/33] Processing family: DELI
+   ✅ DELI done in 1.8 min | Total: 15.9 min | ETA: 36.6 min
+[11/33] Processing family: EGGS
+   ✅ EGGS done in 1.7 min | Total: 17.7 min | ETA: 35.3 min
+[12/33] Processing family: FROZEN FOODS
+   ✅ FROZEN FOODS done in 1.8 min | Total: 19.5 min | ETA: 34.1 min
+[13/33] Processing family: GROCERY I
+   ✅ GROCERY I done in 1.8 min | Total: 21.3 min | ETA: 32.7 min
+[14/33] Processing family: GROCERY II
+   ✅ GROCERY II done in 1.6 min | Total: 22.9 min | ETA: 31.1 min
+[15/33] Processing family: HARDWARE
+   ✅ HARDWARE done in 1.4 min | Total: 24.3 min | ETA: 29.1 min
+[16/33] Processing family: HOME AND KITCHEN I
+   ✅ HOME AND KITCHEN I done in 1.7 min | Total: 25.9 min | ETA: 27.6 min
+[17/33] Processing family: HOME AND KITCHEN II
+   ✅ HOME AND KITCHEN II done in 1.7 min | Total: 27.6 min | ETA: 26.0 min
+[18/33] Processing family: HOME APPLIANCES
+   ✅ HOME APPLIANCES done in 1.2 min | Total: 28.8 min | ETA: 24.0 min
+[19/33] Processing family: HOME CARE
+   ✅ HOME CARE done in 1.7 min | Total: 30.5 min | ETA: 22.5 min
+[20/33] Processing family: LADIESWEAR
+   ✅ LADIESWEAR done in 1.5 min | Total: 32.0 min | ETA: 20.8 min
+[21/33] Processing family: LAWN AND GARDEN
+   ✅ LAWN AND GARDEN done in 1.5 min | Total: 33.5 min | ETA: 19.1 min
+[22/33] Processing family: LINGERIE
+   ✅ LINGERIE done in 1.6 min | Total: 35.1 min | ETA: 17.6 min
+[23/33] Processing family: LIQUOR,WINE,BEER
+   ✅ LIQUOR,WINE,BEER done in 1.7 min | Total: 36.8 min | ETA: 16.0 min
+[24/33] Processing family: MAGAZINES
+   ✅ MAGAZINES done in 1.5 min | Total: 38.3 min | ETA: 14.4 min
+[25/33] Processing family: MEATS
+   ✅ MEATS done in 1.7 min | Total: 40.1 min | ETA: 12.8 min
+[26/33] Processing family: PERSONAL CARE
+   ✅ PERSONAL CARE done in 1.8 min | Total: 41.8 min | ETA: 11.3 min
+[27/33] Processing family: PET SUPPLIES
+   ✅ PET SUPPLIES done in 1.5 min | Total: 43.3 min | ETA: 9.6 min
+[28/33] Processing family: PLAYERS AND ELECTRONICS
+   ✅ PLAYERS AND ELECTRONICS done in 1.6 min | Total: 44.9 min | ETA: 8.0 min
+[29/33] Processing family: POULTRY
+   ✅ POULTRY done in 1.8 min | Total: 46.6 min | ETA: 6.4 min
+[30/33] Processing family: PREPARED FOODS
+   ✅ PREPARED FOODS done in 1.7 min | Total: 48.4 min | ETA: 4.8 min
+[31/33] Processing family: PRODUCE
+   ✅ PRODUCE done in 1.7 min | Total: 50.1 min | ETA: 3.2 min
+[32/33] Processing family: SCHOOL AND OFFICE SUPPLIES
+   ✅ SCHOOL AND OFFICE SUPPLIES done in 1.5 min | Total: 51.6 min | ETA: 1.6 min
+[33/33] Processing family: SEAFOOD
+   ✅ SEAFOOD done in 1.7 min | Total: 53.3 min | ETA: 0.0 min
+🏁 Modeling loop complete! Total time: 53.3 min (3197s)
+Finalizing submission...
+DONE! Saved to /kaggle/working/submission_tier127.csv

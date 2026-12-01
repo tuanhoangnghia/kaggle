@@ -1,0 +1,573 @@
+[{"stream_name":"stderr","time":0.59543619,"data":"/bin/bash: /kaggle/input/pm-110596440-at-02-25-2026-07-04-09/install_requirements.sh: No such file or directory\n"}
+,{"stream_name":"stderr","time":11.08809464,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.088132751,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.088137911,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.08814249,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.915451647,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.915492353,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.91550126,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.915505791,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.501762675,"data":"🐍 Python: 3.12.12 (main, Oct 10 2025, 08:52:57) [GCC 11.4.0]\n"}
+,{"stream_name":"stdout","time":13.501815943,"data":"\n"}
+,{"stream_name":"stdout","time":13.501820505,"data":"Package               Installed       Required\n"}
+,{"stream_name":"stdout","time":13.501823934,"data":"──────────────────────────────────────────────────────────────\n"}
+,{"stream_name":"stdout","time":13.501846998,"data":"❌  darts               NOT INSTALLED   \u003e= 0.29  (pip install needed)\n"}
+,{"stream_name":"stdout","time":25.267190914,"data":"✅  lightgbm            4.6.0           \u003e= 4.0\n"}
+,{"stream_name":"stdout","time":25.335001785,"data":"✅  xgboost             3.1.3           \u003e= 1.7\n"}
+,{"stream_name":"stdout","time":25.335045966,"data":"✅  pandas              2.3.3           \u003e= 1.5\n"}
+,{"stream_name":"stdout","time":25.335053348,"data":"✅  numpy               2.0.2           \u003e= 1.23\n"}
+,{"stream_name":"stdout","time":25.335058055,"data":"✅  sklearn             1.6.1           \u003e= 1.2\n"}
+,{"stream_name":"stdout","time":25.335061787,"data":"✅  tqdm                4.67.1          any\n"}
+,{"stream_name":"stdout","time":25.33506528,"data":"✅  matplotlib          3.10.0          any\n"}
+,{"stream_name":"stdout","time":25.335068834,"data":"\n"}
+,{"stream_name":"stdout","time":25.335072832,"data":"⚡ If darts ❌ → run the pip install cell below.\n"}
+,{"stream_name":"stdout","time":25.335078059,"data":"⚡ If all ✅  → skip pip install cell and go straight to Configuration.\n"}
+,{"stream_name":"stdout","time":27.797504776,"data":"Collecting numpy\u003c=2.0\r\n"}
+,{"stream_name":"stdout","time":27.848915049,"data":"  Downloading numpy-2.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)\r\n"}
+,{"stream_name":"stdout","time":27.848950601,"data":"\u001b[?25l     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/60.9 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m60.9/60.9 kB\u001b[0m \u001b[31m2.3 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":27.899384111,"data":"\u001b[?25hDownloading numpy-2.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (19.0 MB)\r\n"}
+,{"stream_name":"stdout","time":28.103019343,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/19.0 MB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[91m━\u001b[0m\u001b[91m╸\u001b[0m\u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.9/19.0 MB\u001b[0m \u001b[31m25.6 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━\u001b[0m\u001b[90m╺\u001b[0m\u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m5.7/19.0 MB\u001b[0m \u001b[31m83.0 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[90m╺\u001b[0m\u001b[90m━━━━━━━━━━━━━\u001b[0m \u001b[32m12.5/19.0 MB\u001b[0m \u001b[31m181.6 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m19.0/19.0 MB\u001b[0m \u001b[31m214.8 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m19.0/19.0 MB\u001b[0m \u001b[31m214.8 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m19.0/19.0 MB\u001b[0m \u001b[31m214.8 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m19.0/19.0 MB\u001b[0m \u001b[31m74.8 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":30.279846571,"data":"\u001b[?25hInstalling collected packages: numpy\r\n"}
+,{"stream_name":"stdout","time":30.279891371,"data":"  Attempting uninstall: numpy\r\n"}
+,{"stream_name":"stdout","time":30.583528797,"data":"    Found existing installation: numpy 2.0.2\r\n"}
+,{"stream_name":"stdout","time":30.735653849,"data":"    Uninstalling numpy-2.0.2:\r\n"}
+,{"stream_name":"stdout","time":32.305139763,"data":"      Successfully uninstalled numpy-2.0.2\r\n"}
+,{"stream_name":"stdout","time":34.485246358,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":34.485289484,"data":"bigframes 2.31.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\r\n"}
+,{"stream_name":"stdout","time":34.485298853,"data":"google-colab 1.0.0 requires jupyter-server==2.14.0, but you have jupyter-server 2.12.5 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":34.485304903,"data":"google-colab 1.0.0 requires pandas==2.2.2, but you have pandas 2.3.3 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":34.485311507,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":34.48531871,"data":"\u001b[0mSuccessfully installed numpy-2.0.0\r\n"}
+,{"stream_name":"stdout","time":35.949173782,"data":"Collecting darts==0.31.0\r\n"}
+,{"stream_name":"stdout","time":36.000094252,"data":"  Downloading darts-0.31.0-py3-none-any.whl.metadata (52 kB)\r\n"}
+,{"stream_name":"stdout","time":36.050573582,"data":"\u001b[?25l     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/52.0 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m52.0/52.0 kB\u001b[0m \u001b[31m1.5 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":36.050605694,"data":"\u001b[?25hRequirement already satisfied: lightgbm\u003e=4.0 in /usr/local/lib/python3.12/dist-packages (4.6.0)\r\n"}
+,{"stream_name":"stdout","time":36.050612176,"data":"Requirement already satisfied: xgboost\u003e=2.0 in /usr/local/lib/python3.12/dist-packages (3.1.3)\r\n"}
+,{"stream_name":"stdout","time":36.050616609,"data":"Requirement already satisfied: scikit-learn\u003e=1.3 in /usr/local/lib/python3.12/dist-packages (1.6.1)\r\n"}
+,{"stream_name":"stdout","time":36.050620588,"data":"Requirement already satisfied: holidays\u003e=0.11.1 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (0.88)\r\n"}
+,{"stream_name":"stdout","time":36.050625388,"data":"Requirement already satisfied: joblib\u003e=0.16.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (1.5.3)\r\n"}
+,{"stream_name":"stdout","time":36.050630167,"data":"Requirement already satisfied: matplotlib\u003e=3.3.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (3.10.0)\r\n"}
+,{"stream_name":"stdout","time":36.10146844,"data":"Collecting nfoursid\u003e=1.0.0 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":36.101495366,"data":"  Downloading nfoursid-1.0.2-py3-none-any.whl.metadata (1.9 kB)\r\n"}
+,{"stream_name":"stdout","time":36.557707648,"data":"Collecting numpy\u003c2.0.0,\u003e=1.19.0 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":36.608577899,"data":"  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)\r\n"}
+,{"stream_name":"stdout","time":36.608622835,"data":"\u001b[?25l     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/61.0 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m61.0/61.0 kB\u001b[0m \u001b[31m4.0 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":36.710090416,"data":"\u001b[?25hCollecting pmdarima\u003e=1.8.0 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":36.760519019,"data":"  Downloading pmdarima-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.5 kB)\r\n"}
+,{"stream_name":"stdout","time":36.811160133,"data":"Collecting pyod\u003e=0.9.5 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":36.811190043,"data":"  Downloading pyod-2.0.6-py3-none-any.whl.metadata (46 kB)\r\n"}
+,{"stream_name":"stdout","time":36.86188732,"data":"\u001b[?25l     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/46.3 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m46.3/46.3 kB\u001b[0m \u001b[31m2.4 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":36.861948107,"data":"\u001b[?25hRequirement already satisfied: requests\u003e=2.22.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (2.32.4)\r\n"}
+,{"stream_name":"stdout","time":36.861969361999996,"data":"Requirement already satisfied: scipy\u003e=1.3.2 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (1.16.3)\r\n"}
+,{"stream_name":"stdout","time":36.861975285,"data":"Requirement already satisfied: shap\u003e=0.40.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (0.50.0)\r\n"}
+,{"stream_name":"stdout","time":36.91254321,"data":"Collecting statsforecast\u003e=1.4 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":36.963272748,"data":"  Downloading statsforecast-2.0.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (29 kB)\r\n"}
+,{"stream_name":"stdout","time":36.963303176,"data":"Requirement already satisfied: statsmodels\u003e=0.14.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (0.14.6)\r\n"}
+,{"stream_name":"stdout","time":37.013894842,"data":"Collecting tbats\u003e=1.1.0 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":37.013920295,"data":"  Downloading tbats-1.1.3-py3-none-any.whl.metadata (3.8 kB)\r\n"}
+,{"stream_name":"stdout","time":37.064489756,"data":"Requirement already satisfied: tqdm\u003e=4.60.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (4.67.1)\r\n"}
+,{"stream_name":"stdout","time":37.064518105,"data":"Requirement already satisfied: typing-extensions in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (4.15.0)\r\n"}
+,{"stream_name":"stdout","time":37.064524975,"data":"Requirement already satisfied: xarray\u003e=0.17.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (2025.12.0)\r\n"}
+,{"stream_name":"stdout","time":37.064529074,"data":"Requirement already satisfied: pytorch-lightning\u003e=1.5.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (2.6.1)\r\n"}
+,{"stream_name":"stdout","time":37.115319437,"data":"Collecting tensorboardX\u003e=2.1 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":37.115342842,"data":"  Downloading tensorboardx-2.6.4-py3-none-any.whl.metadata (6.2 kB)\r\n"}
+,{"stream_name":"stdout","time":37.11534845,"data":"Requirement already satisfied: torch\u003e=1.8.0 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (2.9.0+cu126)\r\n"}
+,{"stream_name":"stdout","time":37.166071777,"data":"Requirement already satisfied: pandas\u003e=1.0.5 in /usr/local/lib/python3.12/dist-packages (from darts==0.31.0) (2.3.3)\r\n"}
+,{"stream_name":"stdout","time":37.166098156,"data":"Requirement already satisfied: nvidia-nccl-cu12 in /usr/local/lib/python3.12/dist-packages (from xgboost\u003e=2.0) (2.27.5)\r\n"}
+,{"stream_name":"stdout","time":37.216871842,"data":"Requirement already satisfied: threadpoolctl\u003e=3.1.0 in /usr/local/lib/python3.12/dist-packages (from scikit-learn\u003e=1.3) (3.6.0)\r\n"}
+,{"stream_name":"stdout","time":37.216892937,"data":"Requirement already satisfied: python-dateutil\u003c3,\u003e=2.9.0.post0 in /usr/local/lib/python3.12/dist-packages (from holidays\u003e=0.11.1-\u003edarts==0.31.0) (2.9.0.post0)\r\n"}
+,{"stream_name":"stdout","time":37.216898669,"data":"Requirement already satisfied: contourpy\u003e=1.0.1 in /usr/local/lib/python3.12/dist-packages (from matplotlib\u003e=3.3.0-\u003edarts==0.31.0) (1.3.3)\r\n"}
+,{"stream_name":"stdout","time":37.216903469,"data":"Requirement already satisfied: cycler\u003e=0.10 in /usr/local/lib/python3.12/dist-packages (from matplotlib\u003e=3.3.0-\u003edarts==0.31.0) (0.12.1)\r\n"}
+,{"stream_name":"stdout","time":37.216907968,"data":"Requirement already satisfied: fonttools\u003e=4.22.0 in /usr/local/lib/python3.12/dist-packages (from matplotlib\u003e=3.3.0-\u003edarts==0.31.0) (4.61.1)\r\n"}
+,{"stream_name":"stdout","time":37.216921967,"data":"Requirement already satisfied: kiwisolver\u003e=1.3.1 in /usr/local/lib/python3.12/dist-packages (from matplotlib\u003e=3.3.0-\u003edarts==0.31.0) (1.4.9)\r\n"}
+,{"stream_name":"stdout","time":37.216926411,"data":"Requirement already satisfied: packaging\u003e=20.0 in /usr/local/lib/python3.12/dist-packages (from matplotlib\u003e=3.3.0-\u003edarts==0.31.0) (25.0)\r\n"}
+,{"stream_name":"stdout","time":37.216930659,"data":"Requirement already satisfied: pillow\u003e=8 in /usr/local/lib/python3.12/dist-packages (from matplotlib\u003e=3.3.0-\u003edarts==0.31.0) (11.3.0)\r\n"}
+,{"stream_name":"stdout","time":37.216934946,"data":"Requirement already satisfied: pyparsing\u003e=2.3.1 in /usr/local/lib/python3.12/dist-packages (from matplotlib\u003e=3.3.0-\u003edarts==0.31.0) (3.3.1)\r\n"}
+,{"stream_name":"stdout","time":37.267545539,"data":"Requirement already satisfied: pytz\u003e=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas\u003e=1.0.5-\u003edarts==0.31.0) (2025.2)\r\n"}
+,{"stream_name":"stdout","time":37.267573845,"data":"Requirement already satisfied: tzdata\u003e=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas\u003e=1.0.5-\u003edarts==0.31.0) (2025.3)\r\n"}
+,{"stream_name":"stdout","time":37.26757957,"data":"Requirement already satisfied: Cython!=0.29.18,!=0.29.31,\u003e=0.29 in /usr/local/lib/python3.12/dist-packages (from pmdarima\u003e=1.8.0-\u003edarts==0.31.0) (3.0.12)\r\n"}
+,{"stream_name":"stdout","time":37.318448717,"data":"Requirement already satisfied: urllib3 in /usr/local/lib/python3.12/dist-packages (from pmdarima\u003e=1.8.0-\u003edarts==0.31.0) (2.5.0)\r\n"}
+,{"stream_name":"stdout","time":37.318474183,"data":"Requirement already satisfied: setuptools!=50.0.0,\u003e=42 in /usr/local/lib/python3.12/dist-packages (from pmdarima\u003e=1.8.0-\u003edarts==0.31.0) (75.2.0)\r\n"}
+,{"stream_name":"stdout","time":37.318480641,"data":"Requirement already satisfied: numba\u003e=0.51 in /usr/local/lib/python3.12/dist-packages (from pyod\u003e=0.9.5-\u003edarts==0.31.0) (0.60.0)\r\n"}
+,{"stream_name":"stdout","time":37.318485982,"data":"Requirement already satisfied: PyYAML\u003e5.4 in /usr/local/lib/python3.12/dist-packages (from pytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (6.0.3)\r\n"}
+,{"stream_name":"stdout","time":37.318491034,"data":"Requirement already satisfied: fsspec\u003e=2022.5.0 in /usr/local/lib/python3.12/dist-packages (from fsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (2025.3.0)\r\n"}
+,{"stream_name":"stdout","time":37.318496372,"data":"Requirement already satisfied: torchmetrics\u003e0.7.0 in /usr/local/lib/python3.12/dist-packages (from pytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (1.8.2)\r\n"}
+,{"stream_name":"stdout","time":37.369209493,"data":"Requirement already satisfied: lightning-utilities\u003e=0.10.0 in /usr/local/lib/python3.12/dist-packages (from pytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (0.15.2)\r\n"}
+,{"stream_name":"stdout","time":37.369254224,"data":"Requirement already satisfied: charset_normalizer\u003c4,\u003e=2 in /usr/local/lib/python3.12/dist-packages (from requests\u003e=2.22.0-\u003edarts==0.31.0) (3.4.4)\r\n"}
+,{"stream_name":"stdout","time":37.369265192,"data":"Requirement already satisfied: idna\u003c4,\u003e=2.5 in /usr/local/lib/python3.12/dist-packages (from requests\u003e=2.22.0-\u003edarts==0.31.0) (3.11)\r\n"}
+,{"stream_name":"stdout","time":37.36927051,"data":"Requirement already satisfied: certifi\u003e=2017.4.17 in /usr/local/lib/python3.12/dist-packages (from requests\u003e=2.22.0-\u003edarts==0.31.0) (2026.1.4)\r\n"}
+,{"stream_name":"stdout","time":37.4197811,"data":"INFO: pip is looking at multiple versions of shap to determine which version is compatible with other requirements. This could take a while.\r\n"}
+,{"stream_name":"stdout","time":37.520892712,"data":"Collecting shap\u003e=0.40.0 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":37.520917336,"data":"  Downloading shap-0.49.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)\r\n"}
+,{"stream_name":"stdout","time":37.571623881,"data":"Requirement already satisfied: slicer==0.0.8 in /usr/local/lib/python3.12/dist-packages (from shap\u003e=0.40.0-\u003edarts==0.31.0) (0.0.8)\r\n"}
+,{"stream_name":"stdout","time":37.572582059,"data":"Requirement already satisfied: cloudpickle in /usr/local/lib/python3.12/dist-packages (from shap\u003e=0.40.0-\u003edarts==0.31.0) (3.1.2)\r\n"}
+,{"stream_name":"stdout","time":37.622125505,"data":"Collecting coreforecast\u003e=0.0.12 (from statsforecast\u003e=1.4-\u003edarts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":37.672958901,"data":"  Downloading coreforecast-0.0.17-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.6 kB)\r\n"}
+,{"stream_name":"stdout","time":38.027336556,"data":"Collecting scipy\u003e=1.3.2 (from darts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":38.027363186,"data":"  Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)\r\n"}
+,{"stream_name":"stdout","time":38.027368527,"data":"\u001b[?25l     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/62.0 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K     \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m62.0/62.0 kB\u001b[0m \u001b[31m3.7 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":38.128563193,"data":"\u001b[?25hCollecting fugue\u003e=0.8.1 (from statsforecast\u003e=1.4-\u003edarts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":38.179248996,"data":"  Downloading fugue-0.9.7-py3-none-any.whl.metadata (18 kB)\r\n"}
+,{"stream_name":"stdout","time":38.229820569,"data":"Collecting utilsforecast\u003e=0.1.4 (from statsforecast\u003e=1.4-\u003edarts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":38.280585622,"data":"  Downloading utilsforecast-0.2.15-py3-none-any.whl.metadata (5.4 kB)\r\n"}
+,{"stream_name":"stdout","time":38.331504386,"data":"Requirement already satisfied: patsy\u003e=0.5.6 in /usr/local/lib/python3.12/dist-packages (from statsmodels\u003e=0.14.0-\u003edarts==0.31.0) (1.0.2)\r\n"}
+,{"stream_name":"stdout","time":38.331546176,"data":"Requirement already satisfied: protobuf\u003e=3.20 in /usr/local/lib/python3.12/dist-packages (from tensorboardX\u003e=2.1-\u003edarts==0.31.0) (5.29.5)\r\n"}
+,{"stream_name":"stdout","time":38.382333038,"data":"Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (3.20.3)\r\n"}
+,{"stream_name":"stdout","time":38.382360488,"data":"Requirement already satisfied: sympy\u003e=1.13.3 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (1.14.0)\r\n"}
+,{"stream_name":"stdout","time":38.382367567,"data":"Requirement already satisfied: networkx\u003e=2.5.1 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (3.6.1)\r\n"}
+,{"stream_name":"stdout","time":38.382372832,"data":"Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (3.1.6)\r\n"}
+,{"stream_name":"stdout","time":38.38237772,"data":"Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.6.77 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (12.6.77)\r\n"}
+,{"stream_name":"stdout","time":38.382398582,"data":"Requirement already satisfied: nvidia-cuda-runtime-cu12==12.6.77 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (12.6.77)\r\n"}
+,{"stream_name":"stdout","time":38.382403024,"data":"Requirement already satisfied: nvidia-cuda-cupti-cu12==12.6.80 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (12.6.80)\r\n"}
+,{"stream_name":"stdout","time":38.382407009,"data":"Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (9.10.2.21)\r\n"}
+,{"stream_name":"stdout","time":38.382411056,"data":"Requirement already satisfied: nvidia-cublas-cu12==12.6.4.1 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (12.6.4.1)\r\n"}
+,{"stream_name":"stdout","time":38.382415037,"data":"Requirement already satisfied: nvidia-cufft-cu12==11.3.0.4 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (11.3.0.4)\r\n"}
+,{"stream_name":"stdout","time":38.38241907,"data":"Requirement already satisfied: nvidia-curand-cu12==10.3.7.77 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (10.3.7.77)\r\n"}
+,{"stream_name":"stdout","time":38.382423193,"data":"Requirement already satisfied: nvidia-cusolver-cu12==11.7.1.2 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (11.7.1.2)\r\n"}
+,{"stream_name":"stdout","time":38.382428921,"data":"Requirement already satisfied: nvidia-cusparse-cu12==12.5.4.2 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (12.5.4.2)\r\n"}
+,{"stream_name":"stdout","time":38.38243322,"data":"Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (0.7.1)\r\n"}
+,{"stream_name":"stdout","time":38.38243976,"data":"Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (3.3.20)\r\n"}
+,{"stream_name":"stdout","time":38.382443598,"data":"Requirement already satisfied: nvidia-nvtx-cu12==12.6.77 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (12.6.77)\r\n"}
+,{"stream_name":"stdout","time":38.382448421,"data":"Requirement already satisfied: nvidia-nvjitlink-cu12==12.6.85 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (12.6.85)\r\n"}
+,{"stream_name":"stdout","time":38.382453222,"data":"Requirement already satisfied: nvidia-cufile-cu12==1.11.1.6 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (1.11.1.6)\r\n"}
+,{"stream_name":"stdout","time":38.382457674,"data":"Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.12/dist-packages (from torch\u003e=1.8.0-\u003edarts==0.31.0) (3.5.0)\r\n"}
+,{"stream_name":"stdout","time":38.534906604,"data":"Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.12/dist-packages (from fsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (3.13.3)\r\n"}
+,{"stream_name":"stdout","time":38.636278523,"data":"Collecting triad\u003e=1.0.1 (from fugue\u003e=0.8.1-\u003estatsforecast\u003e=1.4-\u003edarts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":38.636307386,"data":"  Downloading triad-1.0.2-py3-none-any.whl.metadata (6.6 kB)\r\n"}
+,{"stream_name":"stdout","time":38.686687895,"data":"Collecting adagio\u003e=0.2.6 (from fugue\u003e=0.8.1-\u003estatsforecast\u003e=1.4-\u003edarts==0.31.0)\r\n"}
+,{"stream_name":"stdout","time":38.686723929,"data":"  Downloading adagio-0.2.6-py3-none-any.whl.metadata (1.8 kB)\r\n"}
+,{"stream_name":"stdout","time":38.737552254,"data":"Requirement already satisfied: llvmlite\u003c0.44,\u003e=0.43.0dev0 in /usr/local/lib/python3.12/dist-packages (from numba\u003e=0.51-\u003epyod\u003e=0.9.5-\u003edarts==0.31.0) (0.43.0)\r\n"}
+,{"stream_name":"stdout","time":38.787927427,"data":"Requirement already satisfied: six\u003e=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil\u003c3,\u003e=2.9.0.post0-\u003eholidays\u003e=0.11.1-\u003edarts==0.31.0) (1.17.0)\r\n"}
+,{"stream_name":"stdout","time":38.787954736,"data":"Requirement already satisfied: mpmath\u003c1.4,\u003e=1.1.0 in /usr/local/lib/python3.12/dist-packages (from sympy\u003e=1.13.3-\u003etorch\u003e=1.8.0-\u003edarts==0.31.0) (1.3.0)\r\n"}
+,{"stream_name":"stdout","time":38.889349504,"data":"Requirement already satisfied: narwhals\u003e=2.0 in /usr/local/lib/python3.12/dist-packages (from utilsforecast\u003e=0.1.4-\u003estatsforecast\u003e=1.4-\u003edarts==0.31.0) (2.15.0)\r\n"}
+,{"stream_name":"stdout","time":38.889373871,"data":"Requirement already satisfied: MarkupSafe\u003e=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2-\u003etorch\u003e=1.8.0-\u003edarts==0.31.0) (3.0.3)\r\n"}
+,{"stream_name":"stdout","time":38.889379715,"data":"Requirement already satisfied: aiohappyeyeballs\u003e=2.5.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (2.6.1)\r\n"}
+,{"stream_name":"stdout","time":38.889384924,"data":"Requirement already satisfied: aiosignal\u003e=1.4.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (1.4.0)\r\n"}
+,{"stream_name":"stdout","time":38.889389637,"data":"Requirement already satisfied: attrs\u003e=17.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (25.4.0)\r\n"}
+,{"stream_name":"stdout","time":38.889393573,"data":"Requirement already satisfied: frozenlist\u003e=1.1.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (1.8.0)\r\n"}
+,{"stream_name":"stdout","time":38.889397548,"data":"Requirement already satisfied: multidict\u003c7.0,\u003e=4.5 in /usr/local/lib/python3.12/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (6.7.0)\r\n"}
+,{"stream_name":"stdout","time":38.889401878,"data":"Requirement already satisfied: propcache\u003e=0.2.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (0.4.1)\r\n"}
+,{"stream_name":"stdout","time":38.889406814,"data":"Requirement already satisfied: yarl\u003c2.0,\u003e=1.17.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003e=2022.5.0-\u003epytorch-lightning\u003e=1.5.0-\u003edarts==0.31.0) (1.22.0)\r\n"}
+,{"stream_name":"stdout","time":38.939796706,"data":"Requirement already satisfied: pyarrow\u003e=6.0.1 in /usr/local/lib/python3.12/dist-packages (from triad\u003e=1.0.1-\u003efugue\u003e=0.8.1-\u003estatsforecast\u003e=1.4-\u003edarts==0.31.0) (18.1.0)\r\n"}
+,{"stream_name":"stdout","time":38.990571587,"data":"Downloading darts-0.31.0-py3-none-any.whl (934 kB)\r\n"}
+,{"stream_name":"stdout","time":39.041304168,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/934.2 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m\u001b[90m━━\u001b[0m \u001b[32m880.6/934.2 kB\u001b[0m \u001b[31m29.4 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m934.2/934.2 kB\u001b[0m \u001b[31m17.5 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.041350183,"data":"\u001b[?25hDownloading nfoursid-1.0.2-py3-none-any.whl (18 kB)\r\n"}
+,{"stream_name":"stdout","time":39.092277418,"data":"Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)\r\n"}
+,{"stream_name":"stdout","time":39.24495786,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/18.0 MB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━\u001b[0m\u001b[90m╺\u001b[0m\u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m5.9/18.0 MB\u001b[0m \u001b[31m177.3 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[90m╺\u001b[0m\u001b[90m━━━━━━━━━━\u001b[0m \u001b[32m13.1/18.0 MB\u001b[0m \u001b[31m199.4 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m17.9/18.0 MB\u001b[0m \u001b[31m223.6 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m17.9/18.0 MB\u001b[0m \u001b[31m223.6 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m18.0/18.0 MB\u001b[0m \u001b[31m86.8 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.245011165,"data":"\u001b[?25hDownloading pmdarima-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (689 kB)\r\n"}
+,{"stream_name":"stdout","time":39.295466889,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/689.1 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m689.1/689.1 kB\u001b[0m \u001b[31m31.7 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.295506346,"data":"\u001b[?25hDownloading pyod-2.0.6-py3-none-any.whl (204 kB)\r\n"}
+,{"stream_name":"stdout","time":39.295511771,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/204.7 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m204.7/204.7 kB\u001b[0m \u001b[31m16.2 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.346445928,"data":"\u001b[?25hDownloading shap-0.49.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.0 MB)\r\n"}
+,{"stream_name":"stdout","time":39.346490184,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/1.0 MB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m1.0/1.0 MB\u001b[0m \u001b[31m46.5 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.34650126,"data":"\u001b[?25hDownloading statsforecast-2.0.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (354 kB)\r\n"}
+,{"stream_name":"stdout","time":39.397627137,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/354.6 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m354.6/354.6 kB\u001b[0m \u001b[31m19.6 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.397666905,"data":"\u001b[?25hDownloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.3 MB)\r\n"}
+,{"stream_name":"stdout","time":39.702307325,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/37.3 MB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━\u001b[0m\u001b[90m╺\u001b[0m\u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m6.8/37.3 MB\u001b[0m \u001b[31m205.1 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m\u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m13.8/37.3 MB\u001b[0m \u001b[31m200.5 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m\u001b[90m━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m22.1/37.3 MB\u001b[0m \u001b[31m229.3 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m\u001b[90m━━━━━━━\u001b[0m \u001b[32m30.4/37.3 MB\u001b[0m \u001b[31m236.8 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m37.3/37.3 MB\u001b[0m \u001b[31m245.0 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m37.3/37.3 MB\u001b[0m \u001b[31m245.0 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m37.3/37.3 MB\u001b[0m \u001b[31m245.0 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[91m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[91m╸\u001b[0m \u001b[32m37.3/37.3 MB\u001b[0m \u001b[31m245.0 MB/s\u001b[0m eta \u001b[36m0:00:01\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m37.3/37.3 MB\u001b[0m \u001b[31m55.6 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.753156974,"data":"\u001b[?25hDownloading tbats-1.1.3-py3-none-any.whl (44 kB)\r\n"}
+,{"stream_name":"stdout","time":39.753182488,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/44.0 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m44.0/44.0 kB\u001b[0m \u001b[31m2.3 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.753191724,"data":"\u001b[?25hDownloading tensorboardx-2.6.4-py3-none-any.whl (87 kB)\r\n"}
+,{"stream_name":"stdout","time":39.804162002,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/87.2 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m87.2/87.2 kB\u001b[0m \u001b[31m5.3 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.804190259,"data":"\u001b[?25hDownloading coreforecast-0.0.17-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (348 kB)\r\n"}
+,{"stream_name":"stdout","time":39.804195799,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/348.2 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m348.2/348.2 kB\u001b[0m \u001b[31m26.1 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.804202446,"data":"\u001b[?25hDownloading fugue-0.9.7-py3-none-any.whl (281 kB)\r\n"}
+,{"stream_name":"stdout","time":39.854757823,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/281.0 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m281.0/281.0 kB\u001b[0m \u001b[31m9.8 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.85478744,"data":"\u001b[?25hDownloading utilsforecast-0.2.15-py3-none-any.whl (40 kB)\r\n"}
+,{"stream_name":"stdout","time":39.905396299,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/40.3 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m40.3/40.3 kB\u001b[0m \u001b[31m2.2 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":39.905524544,"data":"\u001b[?25hDownloading adagio-0.2.6-py3-none-any.whl (19 kB)\r\n"}
+,{"stream_name":"stdout","time":39.956431664,"data":"Downloading triad-1.0.2-py3-none-any.whl (59 kB)\r\n"}
+,{"stream_name":"stdout","time":39.956462697,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/59.9 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m59.9/59.9 kB\u001b[0m \u001b[31m3.2 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":42.333515749,"data":"\u001b[?25hInstalling collected packages: numpy, tensorboardX, scipy, coreforecast, utilsforecast, triad, shap, pyod, pmdarima, nfoursid, adagio, tbats, fugue, statsforecast, darts\r\n"}
+,{"stream_name":"stdout","time":42.333549208,"data":"  Attempting uninstall: numpy\r\n"}
+,{"stream_name":"stdout","time":42.384085422,"data":"    Found existing installation: numpy 2.0.0\r\n"}
+,{"stream_name":"stdout","time":42.43481932,"data":"    Uninstalling numpy-2.0.0:\r\n"}
+,{"stream_name":"stdout","time":42.4348467,"data":"      Successfully uninstalled numpy-2.0.0\r\n"}
+,{"stream_name":"stdout","time":44.6132542,"data":"  Attempting uninstall: scipy\r\n"}
+,{"stream_name":"stdout","time":44.866218273,"data":"    Found existing installation: scipy 1.16.3\r\n"}
+,{"stream_name":"stdout","time":45.068708714,"data":"    Uninstalling scipy-1.16.3:\r\n"}
+,{"stream_name":"stdout","time":47.494544981,"data":"      Successfully uninstalled scipy-1.16.3\r\n"}
+,{"stream_name":"stdout","time":52.002905666,"data":"  Attempting uninstall: shap\r\n"}
+,{"stream_name":"stdout","time":52.205206199,"data":"    Found existing installation: shap 0.50.0\r\n"}
+,{"stream_name":"stdout","time":52.205240606,"data":"    Uninstalling shap-0.50.0:\r\n"}
+,{"stream_name":"stdout","time":85.123302119,"data":"      Successfully uninstalled shap-0.50.0\r\n"}
+,{"stream_name":"stdout","time":87.040674562,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":87.040721465,"data":"bigframes 2.31.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\r\n"}
+,{"stream_name":"stdout","time":87.040727977,"data":"cesium 0.12.4 requires numpy\u003c3.0,\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040733276,"data":"kaggle-environments 1.27.0 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040738286,"data":"google-colab 1.0.0 requires jupyter-server==2.14.0, but you have jupyter-server 2.12.5 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040743323,"data":"google-colab 1.0.0 requires pandas==2.2.2, but you have pandas 2.3.3 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040772388,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.04077895,"data":"jaxlib 0.7.2 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040783791,"data":"opencv-contrib-python 4.12.0.88 requires numpy\u003c2.3.0,\u003e=2; python_version \u003e= \"3.9\", but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040789064,"data":"opencv-python 4.12.0.88 requires numpy\u003c2.3.0,\u003e=2; python_version \u003e= \"3.9\", but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040794247,"data":"jax 0.7.2 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.04079897,"data":"rasterio 1.5.0 requires numpy\u003e=2, but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040816667,"data":"tobler 0.13.0 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040820485,"data":"opencv-python-headless 4.12.0.88 requires numpy\u003c2.3.0,\u003e=2; python_version \u003e= \"3.9\", but you have numpy 1.26.4 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":87.040824349,"data":"pytensor 2.36.3 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":87.040828264,"data":"\u001b[0mSuccessfully installed adagio-0.2.6 coreforecast-0.0.17 darts-0.31.0 fugue-0.9.7 nfoursid-1.0.2 numpy-1.26.4 pmdarima-2.1.1 pyod-2.0.6 scipy-1.15.3 shap-0.49.1 statsforecast-2.0.3 tbats-1.1.3 tensorboardX-2.6.4 triad-1.0.2 utilsforecast-0.2.15\r\n"}
+,{"stream_name":"stdout","time":87.283841871,"data":"🐍 Python: 3.12.12 (main, Oct 10 2025, 08:52:57) [GCC 11.4.0]\n"}
+,{"stream_name":"stdout","time":87.283882143,"data":"\n"}
+,{"stream_name":"stdout","time":87.283887914,"data":"Package               Installed       Required\n"}
+,{"stream_name":"stdout","time":87.283892365,"data":"──────────────────────────────────────────────────────────────\n"}
+,{"stream_name":"stdout","time":87.28389765,"data":"✅  darts               0.31.0          \u003e= 0.29  (pip install needed)\n"}
+,{"stream_name":"stdout","time":87.283902592,"data":"✅  lightgbm            4.6.0           \u003e= 4.0\n"}
+,{"stream_name":"stdout","time":87.283907185,"data":"✅  xgboost             3.1.3           \u003e= 1.7\n"}
+,{"stream_name":"stdout","time":87.283911097,"data":"✅  pandas              2.3.3           \u003e= 1.5\n"}
+,{"stream_name":"stdout","time":87.283914885,"data":"✅  numpy               2.0.2           \u003e= 1.23\n"}
+,{"stream_name":"stdout","time":87.283918534,"data":"✅  sklearn             1.6.1           \u003e= 1.2\n"}
+,{"stream_name":"stdout","time":87.283921999,"data":"✅  tqdm                4.67.1          any\n"}
+,{"stream_name":"stdout","time":87.283925591,"data":"✅  matplotlib          3.10.0          any\n"}
+,{"stream_name":"stdout","time":87.283929253,"data":"\n"}
+,{"stream_name":"stdout","time":87.283932727,"data":"⚡ If darts ❌ → run the pip install cell below.\n"}
+,{"stream_name":"stdout","time":87.283942095,"data":"⚡ If all ✅  → skip pip install cell and go straight to Configuration.\n"}
+,{"stream_name":"stderr","time":116.526923368,"data":"Exception ignored on calling ctypes callback function: \u003cfunction ThreadpoolController._find_libraries_with_dl_iterate_phdr.\u003clocals\u003e.match_library_callback at 0x7fafaedae980\u003e\n"}
+,{"stream_name":"stderr","time":116.52696938,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":116.526977011,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1005, in match_library_callback\n"}
+,{"stream_name":"stderr","time":116.526983079,"data":"    self._make_controller_from_path(filepath)\n"}
+,{"stream_name":"stderr","time":116.526988198,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1187, in _make_controller_from_path\n"}
+,{"stream_name":"stderr","time":116.526993657,"data":"    lib_controller = controller_class(\n"}
+,{"stream_name":"stderr","time":116.52699936,"data":"                     ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.527004466,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 114, in __init__\n"}
+,{"stream_name":"stderr","time":116.527010256,"data":"    self.dynlib = ctypes.CDLL(filepath, mode=_RTLD_NOLOAD)\n"}
+,{"stream_name":"stderr","time":116.527028768,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.527033376,"data":"  File \"/usr/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n"}
+,{"stream_name":"stderr","time":116.527048342,"data":"    self._handle = _dlopen(self._name, mode)\n"}
+,{"stream_name":"stderr","time":116.527052239,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.527056199,"data":"OSError: /usr/local/lib/python3.12/dist-packages/numpy.libs/libscipy_openblas64_-99b71e71.so: cannot open shared object file: No such file or directory\n"}
+,{"stream_name":"stderr","time":116.527060529,"data":"\n"}
+,{"stream_name":"stderr","time":116.527064289,"data":"Exception ignored on calling ctypes callback function: \u003cfunction ThreadpoolController._find_libraries_with_dl_iterate_phdr.\u003clocals\u003e.match_library_callback at 0x7fafaedae980\u003e\n"}
+,{"stream_name":"stderr","time":116.527069018,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":116.527073134,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1005, in match_library_callback\n"}
+,{"stream_name":"stderr","time":116.527077406,"data":"    self._make_controller_from_path(filepath)\n"}
+,{"stream_name":"stderr","time":116.527081191,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1187, in _make_controller_from_path\n"}
+,{"stream_name":"stderr","time":116.527084535,"data":"    lib_controller = controller_class(\n"}
+,{"stream_name":"stderr","time":116.52708782,"data":"                     ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.52709132,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 114, in __init__\n"}
+,{"stream_name":"stderr","time":116.52709515,"data":"    self.dynlib = ctypes.CDLL(filepath, mode=_RTLD_NOLOAD)\n"}
+,{"stream_name":"stderr","time":116.527098667,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.527102475,"data":"  File \"/usr/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n"}
+,{"stream_name":"stderr","time":116.52710646,"data":"    self._handle = _dlopen(self._name, mode)\n"}
+,{"stream_name":"stderr","time":116.52711025,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.527115909,"data":"OSError: /usr/local/lib/python3.12/dist-packages/numpy.libs/libscipy_openblas64_-99b71e71.so: cannot open shared object file: No such file or directory\n"}
+,{"stream_name":"stderr","time":116.531220027,"data":"Exception ignored on calling ctypes callback function: \u003cfunction ThreadpoolController._find_libraries_with_dl_iterate_phdr.\u003clocals\u003e.match_library_callback at 0x7fafaedae980\u003e\n"}
+,{"stream_name":"stderr","time":116.531249014,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":116.531254549,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1005, in match_library_callback\n"}
+,{"stream_name":"stderr","time":116.531259928,"data":"    self._make_controller_from_path(filepath)\n"}
+,{"stream_name":"stderr","time":116.531264602,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1187, in _make_controller_from_path\n"}
+,{"stream_name":"stderr","time":116.531269432,"data":"    lib_controller = controller_class(\n"}
+,{"stream_name":"stderr","time":116.531273839,"data":"                     ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.531278414,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 114, in __init__\n"}
+,{"stream_name":"stderr","time":116.531294032,"data":"    self.dynlib = ctypes.CDLL(filepath, mode=_RTLD_NOLOAD)\n"}
+,{"stream_name":"stderr","time":116.531299323,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.531303542,"data":"  File \"/usr/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n"}
+,{"stream_name":"stderr","time":116.531308339,"data":"    self._handle = _dlopen(self._name, mode)\n"}
+,{"stream_name":"stderr","time":116.531312702,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.531317189,"data":"OSError: /usr/local/lib/python3.12/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so: cannot open shared object file: No such file or directory\n"}
+,{"stream_name":"stderr","time":116.531322057,"data":"\n"}
+,{"stream_name":"stderr","time":116.531326917,"data":"Exception ignored on calling ctypes callback function: \u003cfunction ThreadpoolController._find_libraries_with_dl_iterate_phdr.\u003clocals\u003e.match_library_callback at 0x7fafaedae980\u003e\n"}
+,{"stream_name":"stderr","time":116.531332159,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":116.531336609,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1005, in match_library_callback\n"}
+,{"stream_name":"stderr","time":116.531341397,"data":"    self._make_controller_from_path(filepath)\n"}
+,{"stream_name":"stderr","time":116.531362704,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 1187, in _make_controller_from_path\n"}
+,{"stream_name":"stderr","time":116.53136756,"data":"    lib_controller = controller_class(\n"}
+,{"stream_name":"stderr","time":116.531371599,"data":"                     ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.531375851,"data":"  File \"/usr/local/lib/python3.12/dist-packages/threadpoolctl.py\", line 114, in __init__\n"}
+,{"stream_name":"stderr","time":116.531380654,"data":"    self.dynlib = ctypes.CDLL(filepath, mode=_RTLD_NOLOAD)\n"}
+,{"stream_name":"stderr","time":116.531385265,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.531414637,"data":"  File \"/usr/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n"}
+,{"stream_name":"stderr","time":116.531419494,"data":"    self._handle = _dlopen(self._name, mode)\n"}
+,{"stream_name":"stderr","time":116.531424131,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":116.531429626,"data":"OSError: /usr/local/lib/python3.12/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so: cannot open shared object file: No such file or directory\n"}
+,{"stream_name":"stdout","time":116.604125253,"data":"✅ All imports OK\n"}
+,{"stream_name":"stdout","time":116.645890984,"data":"[*] Configuration loaded\n"}
+,{"stream_name":"stdout","time":116.646613192,"data":"   Horizon     : 16 days\n"}
+,{"stream_name":"stdout","time":116.646627687,"data":"   Lags        : [63, 7, 365, 730]\n"}
+,{"stream_name":"stdout","time":116.646632663,"data":"   Zero window : 21 days\n"}
+,{"stream_name":"stdout","time":116.646636985,"data":"   2015 window : 2015-01-01\n"}
+,{"stream_name":"stdout","time":116.685846133,"data":"[*] Loading data...\n"}
+,{"stream_name":"stdout","time":119.481690023,"data":"[*] Train: 2013-01-01 → 2017-08-15 | Test: 2017-08-16 → 2017-08-31\n"}
+,{"stream_name":"stdout","time":119.632714011,"data":"   Train rows  : 3,000,888\n"}
+,{"stream_name":"stdout","time":119.632761699,"data":"   Test rows   : 28,512\n"}
+,{"stream_name":"stdout","time":119.632770862,"data":"   Stores      : 54\n"}
+,{"stream_name":"stdout","time":119.63279619,"data":"   Families    : 33\n"}
+,{"stream_name":"stdout","time":119.671774957,"data":"[*] Preprocessing: Handling missing dates...\n"}
+,{"stream_name":"stdout","time":121.209648035,"data":"   Train after reindex: 3,008,016 rows\n"}
+,{"stream_name":"stdout","time":121.233921772,"data":"[*] Preprocessing: Interpolating oil prices...\n"}
+,{"stream_name":"stdout","time":121.246808442,"data":"   Oil missing after interpolation: 0\n"}
+,{"stream_name":"stdout","time":121.271376764,"data":"[*] Preprocessing: Processing transactions...\n"}
+,{"stream_name":"stdout","time":121.521127393,"data":"[*] Preprocessing: Processing holidays...\n"}
+,{"stream_name":"stdout","time":121.617571959,"data":"   Holiday columns: ['date', 'nat_terremoto', 'nat_navidad', 'nat_dia la madre', 'nat_dia trabajo', 'nat_primer dia ano', 'nat_futbol', 'nat_dia difuntos']\n"}
+,{"stream_name":"stdout","time":121.665426586,"data":"[*] Merging all sources into 'data'...\n"}
+,{"stream_name":"stdout","time":124.837939519,"data":"[*] Final data shape: (3036528, 27)\n"}
+,{"stream_name":"stdout","time":125.037663981,"data":"✅ LGBM configs: 4 | XGB configs: 4\n"}
+,{"stream_name":"stdout","time":125.0376977,"data":"   Total fits per family: 16  (×2 windows)\n"}
+,{"stream_name":"stdout","time":125.062810902,"data":"   Total fits overall   : 528\n"}
+,{"stream_name":"stdout","time":125.090409565,"data":"✅ LGBM configs: 4 | XGB configs: 4\n"}
+,{"stream_name":"stdout","time":125.09042998,"data":"   Total fits per family: 16  (x2 windows)\n"}
+,{"stream_name":"stdout","time":125.142807695,"data":"[*] Starting modeling loop...\n"}
+,{"stream_name":"stdout","time":125.30899786,"data":"[*] [1/33] Processing family: AUTOMOTIVE\n"}
+,{"stream_name":"stderr","time":132.019800877,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.190698889,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.222090071,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.222128791,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.222133728,"data":"\n"}
+,{"stream_name":"stderr","time":132.222137573,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.222141364,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.355215999,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.44334898,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.557539491,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.55758029,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.557585553,"data":"\n"}
+,{"stream_name":"stderr","time":132.557606728,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.557611373,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.571584916,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.658265829,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.773730779,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.773775207,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.773780255,"data":"\n"}
+,{"stream_name":"stderr","time":132.773783856,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.773788218,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.784778128,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.899794299,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.987421777,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.987480423,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.987486343,"data":"\n"}
+,{"stream_name":"stderr","time":132.987490591,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":132.987495261,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.025958863,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.138770542,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.228756965,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.22879506,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.228802556,"data":"\n"}
+,{"stream_name":"stderr","time":133.228806268,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.228811831,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.265438445,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.38343877,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.468060949,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.468094801,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.468101276,"data":"\n"}
+,{"stream_name":"stderr","time":133.468104227,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.468106597,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.509559278,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.620461054,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.71203086,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.712068115,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.712074125,"data":"\n"}
+,{"stream_name":"stderr","time":133.712078428,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.71208272,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.743618091,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.861137556,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.946112354,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.946149756,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.946154521,"data":"\n"}
+,{"stream_name":"stderr","time":133.946158604,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.946162445,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":133.985518598,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.103778363,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.188244612,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.188284133,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.188291253,"data":"\n"}
+,{"stream_name":"stderr","time":134.188295226,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.188299465,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.23306489,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.346881415,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.435833516,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.435870663,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.435876801,"data":"\n"}
+,{"stream_name":"stderr","time":134.435880913,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.435885189,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.47211045,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.586280861,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.674868727,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.674907058,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.674913332,"data":"\n"}
+,{"stream_name":"stderr","time":134.674917614,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.674921895,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.712927637,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.837701603,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.915787408,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.915814996,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.915820141,"data":"\n"}
+,{"stream_name":"stderr","time":134.915824103,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.915827902,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":134.965116402,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.081066033,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.167838912,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.167886671,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.167892217,"data":"\n"}
+,{"stream_name":"stderr","time":135.167897794,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.167901403,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.207607272,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.328735374,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.410474457,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.410520242,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.410528055,"data":"\n"}
+,{"stream_name":"stderr","time":135.410532136,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.410536685,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.46541376,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.58968243,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.667723071,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.667775569,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.66778299,"data":"\n"}
+,{"stream_name":"stderr","time":135.667786842,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.667790509,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.714781599,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.885987908,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.917444727,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.917474279,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.917480133,"data":"\n"}
+,{"stream_name":"stderr","time":135.917484267,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":135.917488495,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":136.010883996,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":136.213888331,"data":"1 warning generated.\n"}
+,{"stream_name":"stderr","time":136.213920347,"data":"\n"}
+,{"stream_name":"stderr","time":136.213925467,"data":"1 warning generated.\n"}
+,{"stream_name":"stdout","time":228.876640621,"data":"[*]    ✅ AUTOMOTIVE done in 1.7 min | Total: 1.7 min | ETA: 55.2 min\n"}
+,{"stream_name":"stdout","time":228.877397231,"data":"[*] [2/33] Processing family: BABY CARE\n"}
+,{"stream_name":"stdout","time":290.697889734,"data":"[*]    ✅ BABY CARE done in 1.0 min | Total: 2.8 min | ETA: 42.7 min\n"}
+,{"stream_name":"stdout","time":290.698627258,"data":"[*] [3/33] Processing family: BEAUTY\n"}
+,{"stream_name":"stdout","time":387.149810119,"data":"[*]    ✅ BEAUTY done in 1.6 min | Total: 4.4 min | ETA: 43.6 min\n"}
+,{"stream_name":"stdout","time":387.150634508,"data":"[*] [4/33] Processing family: BEVERAGES\n"}
+,{"stream_name":"stdout","time":496.595726457,"data":"[*]    ✅ BEVERAGES done in 1.8 min | Total: 6.2 min | ETA: 44.9 min\n"}
+,{"stream_name":"stdout","time":496.596474169,"data":"[*] [5/33] Processing family: BOOKS\n"}
+,{"stream_name":"stdout","time":553.541151178,"data":"[*]    ✅ BOOKS done in 0.9 min | Total: 7.1 min | ETA: 40.0 min\n"}
+,{"stream_name":"stdout","time":553.541973441,"data":"[*] [6/33] Processing family: BREAD/BAKERY\n"}
+,{"stream_name":"stdout","time":661.139884507,"data":"[*]    ✅ BREAD/BAKERY done in 1.8 min | Total: 8.9 min | ETA: 40.2 min\n"}
+,{"stream_name":"stdout","time":661.140771192,"data":"[*] [7/33] Processing family: CELEBRATION\n"}
+,{"stream_name":"stdout","time":755.70483149,"data":"[*]    ✅ CELEBRATION done in 1.6 min | Total: 10.5 min | ETA: 39.0 min\n"}
+,{"stream_name":"stdout","time":755.705619528,"data":"[*] [8/33] Processing family: CLEANING\n"}
+,{"stream_name":"stdout","time":863.035132139,"data":"[*]    ✅ CLEANING done in 1.8 min | Total: 12.3 min | ETA: 38.4 min\n"}
+,{"stream_name":"stdout","time":863.035896842,"data":"[*] [9/33] Processing family: DAIRY\n"}
+,{"stream_name":"stdout","time":971.14453232,"data":"[*]    ✅ DAIRY done in 1.8 min | Total: 14.1 min | ETA: 37.6 min\n"}
+,{"stream_name":"stdout","time":971.145774835,"data":"[*] [10/33] Processing family: DELI\n"}
+,{"stream_name":"stdout","time":1079.980893711,"data":"[*]    ✅ DELI done in 1.8 min | Total: 15.9 min | ETA: 36.6 min\n"}
+,{"stream_name":"stdout","time":1079.981558927,"data":"[*] [11/33] Processing family: EGGS\n"}
+,{"stream_name":"stdout","time":1184.705995636,"data":"[*]    ✅ EGGS done in 1.7 min | Total: 17.7 min | ETA: 35.3 min\n"}
+,{"stream_name":"stdout","time":1184.706708894,"data":"[*] [12/33] Processing family: FROZEN FOODS\n"}
+,{"stream_name":"stdout","time":1292.957828598,"data":"[*]    ✅ FROZEN FOODS done in 1.8 min | Total: 19.5 min | ETA: 34.1 min\n"}
+,{"stream_name":"stdout","time":1292.958606756,"data":"[*] [13/33] Processing family: GROCERY I\n"}
+,{"stream_name":"stdout","time":1400.3973665,"data":"[*]    ✅ GROCERY I done in 1.8 min | Total: 21.3 min | ETA: 32.7 min\n"}
+,{"stream_name":"stdout","time":1400.398171488,"data":"[*] [14/33] Processing family: GROCERY II\n"}
+,{"stream_name":"stdout","time":1498.601805696,"data":"[*]    ✅ GROCERY II done in 1.6 min | Total: 22.9 min | ETA: 31.1 min\n"}
+,{"stream_name":"stdout","time":1498.602488621,"data":"[*] [15/33] Processing family: HARDWARE\n"}
+,{"stream_name":"stdout","time":1580.580062552,"data":"[*]    ✅ HARDWARE done in 1.4 min | Total: 24.3 min | ETA: 29.1 min\n"}
+,{"stream_name":"stdout","time":1580.580793454,"data":"[*] [16/33] Processing family: HOME AND KITCHEN I\n"}
+,{"stream_name":"stdout","time":1681.88610964,"data":"[*]    ✅ HOME AND KITCHEN I done in 1.7 min | Total: 25.9 min | ETA: 27.6 min\n"}
+,{"stream_name":"stdout","time":1681.886829632,"data":"[*] [17/33] Processing family: HOME AND KITCHEN II\n"}
+,{"stream_name":"stdout","time":1782.204389857,"data":"[*]    ✅ HOME AND KITCHEN II done in 1.7 min | Total: 27.6 min | ETA: 26.0 min\n"}
+,{"stream_name":"stdout","time":1782.205152122,"data":"[*] [18/33] Processing family: HOME APPLIANCES\n"}
+,{"stream_name":"stdout","time":1851.327171021,"data":"[*]    ✅ HOME APPLIANCES done in 1.2 min | Total: 28.8 min | ETA: 24.0 min\n"}
+,{"stream_name":"stdout","time":1851.327854725,"data":"[*] [19/33] Processing family: HOME CARE\n"}
+,{"stream_name":"stdout","time":1953.517846658,"data":"[*]    ✅ HOME CARE done in 1.7 min | Total: 30.5 min | ETA: 22.5 min\n"}
+,{"stream_name":"stdout","time":1953.518475349,"data":"[*] [20/33] Processing family: LADIESWEAR\n"}
+,{"stream_name":"stdout","time":2042.550159306,"data":"[*]    ✅ LADIESWEAR done in 1.5 min | Total: 32.0 min | ETA: 20.8 min\n"}
+,{"stream_name":"stdout","time":2042.550993996,"data":"[*] [21/33] Processing family: LAWN AND GARDEN\n"}
+,{"stream_name":"stdout","time":2134.076708216,"data":"[*]    ✅ LAWN AND GARDEN done in 1.5 min | Total: 33.5 min | ETA: 19.1 min\n"}
+,{"stream_name":"stdout","time":2134.077485722,"data":"[*] [22/33] Processing family: LINGERIE\n"}
+,{"stream_name":"stdout","time":2232.874620035,"data":"[*]    ✅ LINGERIE done in 1.6 min | Total: 35.1 min | ETA: 17.6 min\n"}
+,{"stream_name":"stdout","time":2232.875294929,"data":"[*] [23/33] Processing family: LIQUOR,WINE,BEER\n"}
+,{"stream_name":"stdout","time":2335.58852088,"data":"[*]    ✅ LIQUOR,WINE,BEER done in 1.7 min | Total: 36.8 min | ETA: 16.0 min\n"}
+,{"stream_name":"stdout","time":2335.589297907,"data":"[*] [24/33] Processing family: MAGAZINES\n"}
+,{"stream_name":"stdout","time":2424.3763219,"data":"[*]    ✅ MAGAZINES done in 1.5 min | Total: 38.3 min | ETA: 14.4 min\n"}
+,{"stream_name":"stdout","time":2424.377017065,"data":"[*] [25/33] Processing family: MEATS\n"}
+,{"stream_name":"stdout","time":2529.285153052,"data":"[*]    ✅ MEATS done in 1.7 min | Total: 40.1 min | ETA: 12.8 min\n"}
+,{"stream_name":"stdout","time":2529.28585125,"data":"[*] [26/33] Processing family: PERSONAL CARE\n"}
+,{"stream_name":"stdout","time":2636.12444105,"data":"[*]    ✅ PERSONAL CARE done in 1.8 min | Total: 41.8 min | ETA: 11.3 min\n"}
+,{"stream_name":"stdout","time":2636.125136078,"data":"[*] [27/33] Processing family: PET SUPPLIES\n"}
+,{"stream_name":"stdout","time":2724.874983061,"data":"[*]    ✅ PET SUPPLIES done in 1.5 min | Total: 43.3 min | ETA: 9.6 min\n"}
+,{"stream_name":"stdout","time":2724.875671208,"data":"[*] [28/33] Processing family: PLAYERS AND ELECTRONICS\n"}
+,{"stream_name":"stdout","time":2818.169917703,"data":"[*]    ✅ PLAYERS AND ELECTRONICS done in 1.6 min | Total: 44.9 min | ETA: 8.0 min\n"}
+,{"stream_name":"stdout","time":2818.170699592,"data":"[*] [29/33] Processing family: POULTRY\n"}
+,{"stream_name":"stdout","time":2923.544202101,"data":"[*]    ✅ POULTRY done in 1.8 min | Total: 46.6 min | ETA: 6.4 min\n"}
+,{"stream_name":"stdout","time":2923.544876007,"data":"[*] [30/33] Processing family: PREPARED FOODS\n"}
+,{"stream_name":"stdout","time":3028.24243218,"data":"[*]    ✅ PREPARED FOODS done in 1.7 min | Total: 48.4 min | ETA: 4.8 min\n"}
+,{"stream_name":"stdout","time":3028.243079559,"data":"[*] [31/33] Processing family: PRODUCE\n"}
+,{"stream_name":"stdout","time":3131.229703605,"data":"[*]    ✅ PRODUCE done in 1.7 min | Total: 50.1 min | ETA: 3.2 min\n"}
+,{"stream_name":"stdout","time":3131.230370033,"data":"[*] [32/33] Processing family: SCHOOL AND OFFICE SUPPLIES\n"}
+,{"stream_name":"stdout","time":3220.473685901,"data":"[*]    ✅ SCHOOL AND OFFICE SUPPLIES done in 1.5 min | Total: 51.6 min | ETA: 1.6 min\n"}
+,{"stream_name":"stdout","time":3220.474399761,"data":"[*] [33/33] Processing family: SEAFOOD\n"}
+,{"stream_name":"stdout","time":3322.23770431,"data":"[*]    ✅ SEAFOOD done in 1.7 min | Total: 53.3 min | ETA: 0.0 min\n"}
+,{"stream_name":"stdout","time":3322.238769164,"data":"[*] 🏁 Modeling loop complete! Total time: 53.3 min (3197s)\n"}
+,{"stream_name":"stdout","time":3322.293564473,"data":"[*] Finalizing submission...\n"}
+,{"stream_name":"stdout","time":3322.4841131,"data":"[*] DONE! Saved to /kaggle/working/submission_tier127.csv\n"}
+,{"stream_name":"stdout","time":3322.488059721,"data":"\n"}
+,{"stream_name":"stdout","time":3322.488098415,"data":"📊 Submission preview:\n"}
+,{"stream_name":"stdout","time":3322.491185122,"data":"   Shape       : (28512, 2)\n"}
+,{"stream_name":"stdout","time":3322.491206596,"data":"   Nulls       : 0\n"}
+,{"stream_name":"stdout","time":3322.491213653,"data":"   Min sales   : 0.0000\n"}
+,{"stream_name":"stdout","time":3322.491218548,"data":"   Max sales   : 13380.5193\n"}
+,{"stream_name":"stdout","time":3322.49122334,"data":"   Zero pct    : 7.13%\n"}
+,{"stream_name":"stdout","time":3322.562998605,"data":"Store 35 | HARDWARE\n"}
+,{"stream_name":"stdout","time":3322.563018213,"data":"      date    sales\n"}
+,{"stream_name":"stdout","time":3322.56302466,"data":"2017-08-16 0.354720\n"}
+,{"stream_name":"stdout","time":3322.563029334,"data":"2017-08-17 0.342126\n"}
+,{"stream_name":"stdout","time":3322.563033384,"data":"2017-08-18 0.326323\n"}
+,{"stream_name":"stdout","time":3322.563037338,"data":"2017-08-19 0.376747\n"}
+,{"stream_name":"stdout","time":3322.563041141,"data":"2017-08-20 0.266911\n"}
+,{"stream_name":"stdout","time":3322.563044876,"data":"2017-08-21 0.201629\n"}
+,{"stream_name":"stdout","time":3322.563048431,"data":"2017-08-22 0.178570\n"}
+,{"stream_name":"stdout","time":3322.563053636,"data":"2017-08-23 0.200414\n"}
+,{"stream_name":"stdout","time":3322.563056903,"data":"2017-08-24 0.193559\n"}
+,{"stream_name":"stdout","time":3322.563059302,"data":"2017-08-25 0.148078\n"}
+,{"stream_name":"stdout","time":3322.563061839,"data":"2017-08-26 0.217553\n"}
+,{"stream_name":"stdout","time":3322.563064155,"data":"2017-08-27 0.153242\n"}
+,{"stream_name":"stdout","time":3322.563066482,"data":"2017-08-28 0.106307\n"}
+,{"stream_name":"stdout","time":3322.56306892,"data":"2017-08-29 0.137587\n"}
+,{"stream_name":"stdout","time":3322.563071347,"data":"2017-08-30 0.135606\n"}
+,{"stream_name":"stdout","time":3322.563073691,"data":"2017-08-31 0.180751\n"}
+,{"stream_name":"stdout","time":3322.563076077,"data":"\n"}
+,{"stream_name":"stdout","time":3322.563078404,"data":"Store 39 | LADIESWEAR\n"}
+,{"stream_name":"stdout","time":3322.563080766,"data":"      date    sales\n"}
+,{"stream_name":"stdout","time":3322.563083152,"data":"2017-08-16 4.458113\n"}
+,{"stream_name":"stdout","time":3322.563085503,"data":"2017-08-17 3.794364\n"}
+,{"stream_name":"stdout","time":3322.563087898,"data":"2017-08-18 3.450151\n"}
+,{"stream_name":"stdout","time":3322.563090275,"data":"2017-08-19 8.943762\n"}
+,{"stream_name":"stdout","time":3322.563092621,"data":"2017-08-20 8.727911\n"}
+,{"stream_name":"stdout","time":3322.563094934,"data":"2017-08-21 4.024310\n"}
+,{"stream_name":"stdout","time":3322.56309725,"data":"2017-08-22 4.555438\n"}
+,{"stream_name":"stdout","time":3322.5630996,"data":"2017-08-23 3.666818\n"}
+,{"stream_name":"stdout","time":3322.563101912,"data":"2017-08-24 3.463612\n"}
+,{"stream_name":"stdout","time":3322.563104272,"data":"2017-08-25 3.008004\n"}
+,{"stream_name":"stdout","time":3322.563106623,"data":"2017-08-26 8.184801\n"}
+,{"stream_name":"stdout","time":3322.563108947,"data":"2017-08-27 8.618450\n"}
+,{"stream_name":"stdout","time":3322.563111263,"data":"2017-08-28 3.959115\n"}
+,{"stream_name":"stdout","time":3322.56311359,"data":"2017-08-29 3.845277\n"}
+,{"stream_name":"stdout","time":3322.56312493,"data":"2017-08-30 3.413318\n"}
+,{"stream_name":"stdout","time":3322.563127452,"data":"2017-08-31 3.182169\n"}
+,{"stream_name":"stdout","time":3322.563129842,"data":"\n"}
+,{"stream_name":"stdout","time":3322.563132112,"data":"Store 35 | BEAUTY\n"}
+,{"stream_name":"stdout","time":3322.563134478,"data":"      date    sales\n"}
+,{"stream_name":"stdout","time":3322.563136838,"data":"2017-08-16 1.409537\n"}
+,{"stream_name":"stdout","time":3322.563139196,"data":"2017-08-17 0.249895\n"}
+,{"stream_name":"stdout","time":3322.563142453,"data":"2017-08-18 0.216122\n"}
+,{"stream_name":"stdout","time":3322.563147732,"data":"2017-08-19 0.353762\n"}
+,{"stream_name":"stdout","time":3322.563151158,"data":"2017-08-20 0.393352\n"}
+,{"stream_name":"stdout","time":3322.56315517,"data":"2017-08-21 0.203729\n"}
+,{"stream_name":"stdout","time":3322.563159157,"data":"2017-08-22 0.241342\n"}
+,{"stream_name":"stdout","time":3322.563162976,"data":"2017-08-23 0.214769\n"}
+,{"stream_name":"stdout","time":3322.563167238,"data":"2017-08-24 0.310202\n"}
+,{"stream_name":"stdout","time":3322.563171268,"data":"2017-08-25 0.211730\n"}
+,{"stream_name":"stdout","time":3322.5631752,"data":"2017-08-26 0.379040\n"}
+,{"stream_name":"stdout","time":3322.563178697,"data":"2017-08-27 0.341916\n"}
+,{"stream_name":"stdout","time":3322.563182176,"data":"2017-08-28 0.913238\n"}
+,{"stream_name":"stdout","time":3322.563186052,"data":"2017-08-29 0.177395\n"}
+,{"stream_name":"stdout","time":3322.563189884,"data":"2017-08-30 0.219978\n"}
+,{"stream_name":"stdout","time":3322.563193448,"data":"2017-08-31 0.983556\n"}
+,{"stream_name":"stdout","time":3322.563198794,"data":"\n"}
+,{"stream_name":"stdout","time":3323.343350401,"data":"✅ Plot saved\n"}
+,{"stream_name":"stderr","time":3328.642866647,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3328.642898921,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3328.831724262,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3328.831775955,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3329.590795263,"data":"/usr/local/lib/python3.12/dist-packages/traitlets/traitlets.py:2915: FutureWarning: --Exporter.preprocessors=[\"remove_papermill_header.RemovePapermillHeader\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":3329.590828708,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":3329.648714775,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3330.011007613,"data":"[NbConvertApp] Writing 141831 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3332.619015441,"data":"/usr/local/lib/python3.12/dist-packages/traitlets/traitlets.py:2915: FutureWarning: --Exporter.preprocessors=[\"nbconvert.preprocessors.ExtractOutputPreprocessor\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":3332.619049776,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":3332.655884324,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3333.65288215,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":3333.652925466,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3333.65323011,"data":"[NbConvertApp] Writing 438563 bytes to __results__.html\n"}
+]

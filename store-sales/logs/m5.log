@@ -1,0 +1,8 @@
+[A] m5l2 RMSLE 0.39816  (zero-rule series 113)
+[T1] m5l2 RMSLE 0.40502  (zero-rule series 114)
+[A] m5hub RMSLE 0.40081  (zero-rule series 113)
+[T1] m5hub RMSLE 0.40435  (zero-rule series 114)
+A m5l2 single 0.39816 d to blend 0.0978 best add 0.0 -> 0.38549  base 0.38549
+A m5hub single 0.40081 d to blend 0.1075 best add 0.0 -> 0.38549  base 0.38549
+T1 m5l2 single 0.40502 d to blend 0.0967 best add 0.0 -> 0.38426  base 0.38426
+T1 m5hub single 0.40435 d to blend 0.0953 best add 0.0 -> 0.38426  base 0.38426
