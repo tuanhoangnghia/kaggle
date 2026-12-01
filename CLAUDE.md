@@ -23,7 +23,7 @@ python -m venv .venv                      # Python 3.12
 Chi tiết: `store-sales/PLAN.md` (kế hoạch, sự thật đã đo) và `store-sales/JOURNAL.md` (toàn bộ lập luận, mục 5.x). Log nộp bài: `store-sales/logs/submissions.csv`.
 
 ## Quy tắc làm việc
-- **KHÔNG BAO GIỜ tự nộp bài.** Claude chỉ chuẩn bị file + điểm dự đoán; người dùng tự nộp rồi dán điểm lại. Tối đa 5 lượt/ngày.
+- **KHÔNG BAO GIỜ tự nộp bài.** Claude chỉ chuẩn bị file + điểm dự đoán; người dùng tự nộp rồi dán điểm lại.
 - Ghi dự đoán vào `logs/submissions.csv` **trước** khi nộp và theo dõi tỉ lệ đoán đúng.
 - **Mỗi quyết định** (chọn/bỏ mô hình, đề xuất nộp, sửa dữ liệu, đổi kế hoạch) → thêm một mục vào `store-sales/JOURNAL.md` theo mẫu cuối file: tình huống → bằng chứng (số) → lập luận → quyết định → kết quả → bài học. Ghi rõ "tính chính xác" hay "ước đoán"; ghi cả sai lầm.
 - Đo khoảng cách d trên tập test trước khi đưa ra khoảng điểm dự đoán. Holdout A/T1 không đáng tin cho thay đổi < ~0.002.
