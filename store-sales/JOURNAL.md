@@ -483,6 +483,7 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 - **Suy luận:** so với 015 (≤ 0,36558) lợi thêm 0,00145. Khớp với tính tay chỉ trộn P20 + 014 (0,36520) cộng phần bù nhóm. P20 nhận trọng số gần một nửa vì vừa tốt ngang các mô hình của mình vừa khác hẳn chúng.
 - **Quyết định:** tạo `submissions/016_joint_neural.csv` (kiểm: 28.512 dòng, không NaN, không âm; d = 0,040 tới 014, 0,033 tới 015, 0,065 tới P20). Người dùng tự nộp. 016 thay 015 làm ứng viên chính; không cần nộp 015.
 - **Dự đoán ghi trước [tính chính xác, sai số làm tròn ~0,00001]:** **≤ 0,36413**, tức vượt hạng 1 (0,36611) khoảng 0,002.
+- **Cập nhật 02/12 [đo LB]:** hạng 1 đã xuống **amoogle 0,36294** (nộp 01/12 14:42), hạng 2 0,36363. 016 (≤ 0,36413) sẽ đứng **hạng 3**, chưa vượt. Cần thêm ~0,00086 MSE. Hướng còn lại: dò theo ngày P15–P19 (holdout ước lợi 0,0008–0,0013 MSE cho đủ 16 ngày) — giáp ranh.
 - **Kết quả:** _(chờ điểm)_
 
 

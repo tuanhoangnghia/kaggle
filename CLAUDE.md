@@ -14,7 +14,7 @@ python -m venv .venv                      # Python 3.12
 - `kaggle competitions submit` chạy được; `kaggle competitions submissions` lỗi HTTP 400 → đọc điểm qua MCP.
 
 ## Mục tiêu & trạng thái (cập nhật 2026-12-01)
-- Mục tiêu: vượt rank 1 trên leaderboard (RMSLE, thấp hơn là tốt hơn). Rank 1 gần nhất: 0.36611.
+- Mục tiêu: vượt rank 1 trên leaderboard (RMSLE, thấp hơn là tốt hơn). Rank 1 gần nhất: amoogle 0.36294 (kiểm 02/12).
 - Tốt nhất đã nộp: `014_joint_probe9` = 0.36631. Tốt nhất chỉ dùng mô hình tự xây (không probing, không file công khai): `008_OWN3` = 0.37008.
 - Đã sẵn sàng, chưa nộp: `submissions/015_joint_probe14.csv`, dự đoán ≤ 0.36558.
 - Đang làm: probe theo ngày P15–P19 (08-29, 08-28, 08-18, 08-19, 08-26). Khi có điểm: `python src/probe_groups.py fit 016_...`.
