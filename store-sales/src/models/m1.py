@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from features import CAT_COLS, FeatureBuilder, make_train  # noqa: E402
 from panel import di, load, p16fix  # noqa: E402
 
-WINDOWS = {"A": "2017-07-30", "B": "2016-08-15", "T1": "2017-07-25", "T2": "2017-06-27",
+WINDOWS = {"A": "2017-07-30", "B": "2016-08-15", "T1": "2017-07-25", "T2": "2017-06-27", "B15": "2015-08-15",
            "test": "2017-08-15"}
 PARAMS = dict(objective="regression", learning_rate=0.05, num_leaves=255, min_data_in_leaf=100,
               feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0,

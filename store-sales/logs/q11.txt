@@ -1,0 +1,6 @@
+logs/m19/m19_test.log .venv/bin/python -I src/models/m19.py test --seeds 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --name m19
+logs/m19/m19h_test.log .venv/bin/python -I src/models/m19.py test --seeds 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --name m19h --hurdle
+logs/m19/m19_B.log .venv/bin/python -I src/models/m19.py B --seeds 0,1,2,3,4,5,6,7 --name m19
+logs/m19/m19_T2.log .venv/bin/python -I src/models/m19.py T2 --seeds 0,1,2,3,4,5,6,7 --name m19
+logs/m19/m19h_B.log .venv/bin/python -I src/models/m19.py B --seeds 0,1,2,3,4,5,6,7 --name m19h --hurdle
+logs/m19/m19h_T2.log .venv/bin/python -I src/models/m19.py T2 --seeds 0,1,2,3,4,5,6,7 --name m19h --hurdle

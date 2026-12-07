@@ -1,0 +1,9 @@
+  [A] p_d96 seed 0 16s ens1 0.40046
+  [A] p_d96 seed 1 30s ens2 0.39474
+  [A] p_d96 seed 2 44s ens3 0.39546
+  [A] p_d96 seed 3 58s ens4 0.39625
+  [A] p_d96 seed 4 72s ens5 0.39491
+  [A] p_d96 seed 5 87s ens6 0.39490
+  [A] p_d96 seed 6 102s ens7 0.39376
+  [A] p_d96 seed 7 116s ens8 0.39360
+[A] p_d96 RMSLE 0.39360

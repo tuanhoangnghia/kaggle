@@ -1,0 +1,9 @@
+  [B] m11_hurdle seed 0 13s ens1 0.38884
+  [B] m11_hurdle seed 1 25s ens2 0.38818
+  [B] m11_hurdle seed 2 38s ens3 0.38687
+  [B] m11_hurdle seed 3 51s ens4 0.38503
+  [B] m11_hurdle seed 4 63s ens5 0.38411
+  [B] m11_hurdle seed 5 76s ens6 0.38365
+  [B] m11_hurdle seed 6 89s ens7 0.38380
+  [B] m11_hurdle seed 7 101s ens8 0.38334
+[B] m11_hurdle RMSLE 0.38334

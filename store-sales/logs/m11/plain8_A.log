@@ -1,0 +1,9 @@
+  [A] m11_plain seed 0 16s ens1 0.39981
+  [A] m11_plain seed 1 30s ens2 0.39707
+  [A] m11_plain seed 2 44s ens3 0.39733
+  [A] m11_plain seed 3 58s ens4 0.39622
+  [A] m11_plain seed 4 73s ens5 0.39553
+  [A] m11_plain seed 5 86s ens6 0.39533
+  [A] m11_plain seed 6 99s ens7 0.39476
+  [A] m11_plain seed 7 112s ens8 0.39501
+[A] m11_plain RMSLE 0.39501

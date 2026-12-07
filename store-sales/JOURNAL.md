@@ -487,6 +487,215 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 - **Kết quả:** 016 = **0,36410** [LB], trúng dự đoán ≤ 0,36413 (cắt giá trị âm về 0 làm tốt thêm 0,00003). **Hạng 3** trên LB (sau amoogle 0,36294 và 0,36363). Công thức ghép chung tiếp tục khớp.
 - **Bài học:** thêm một file tốt và khác xa (P20) lợi gần gấp đôi 14 lượt dò cộng lại (0,0022 so với 015). Tìm nguồn dự báo khác biệt hiệu quả hơn dò thêm.
 
+### 5.35 Dừng dò bảng; tự train mô hình DL của nhóm
+**Thời điểm:** 02/12.
+
+- **Tình huống:** yêu cầu môn học: tối thiểu 1 mô hình DL và 1 mô hình không-DL do nhóm tự xây. Người dùng yêu cầu dừng dò bảng và dừng ghép file công khai, tự train để đạt mức như 016 (0,36410). Máy mới có RTX 4090, 24 lõi, 125 GB RAM; đã cài torch 2.6 + cu124 vào `.venv`.
+- **Mốc [đo]:** hỗn hợp tự xây 008_OWN3: LB 0,37008; holdout A 0,38549, T1 0,38426.
+- **Suy luận [ước đoán]:** 016 có ~0,0013 MSE lợi từ dò bảng, và P20 (file công khai) chiếm 45% trọng số. Chỉ trộn 008 với một mạng ngang P20 (0,370, d = 0,079) thì công thức 3.1 cho khoảng **0,3690**. Mức 0,364 gần như không thể đạt nếu chỉ tự train.
+- **M9 (WaveNet trên chuỗi thô, `src/models/m9.py`) [đo]:** A 0,3980–0,4026 ở bước 2.000, sau đó **xấu đi** khi train tiếp (0,417 ở bước 8.000). Train 24 triệu mẫu dẫn tới overfit. Đang sweep cấu hình ngắn hơn.
+- **Đọc notebook rouaanaim (không chạy mã của họ):** mạng của họ là MLP trên đặc trưng tự thiết kế; mỗi mẫu = (cửa hàng, ngày gốc, ngày đích) × cả 33 nhóm hàng; có tín hiệu toàn cửa hàng; train rất ít (4.200 bước × 80 mẫu); trộn theo trọng số riêng từng nhóm hàng. Đã kiểm "cửa hàng 0 khuyến mãi = đóng cửa": trong test chỉ có cửa hàng 8 ngày 29/08; trong lịch sử, các ngày như vậy (ngoài 25/12, 01/01) có 92,8% cửa hàng vẫn mở → **không có lợi**.
+- **M10 (`src/models/m10.py`), mạng "cửa hàng chung" trên 55 đặc trưng của M1 [đo, 1 seed, 6.000 bước, 42 giây]:** A 0,39968. Riêng lẻ thì kém M1, nhưng **khác xa** hỗn hợp (d = 0,134). Thêm vào M1 + M7 + M7g: A 0,38549 → **0,38462** (trọng số 0,19).
+- **Quyết định:** tập trung tinh chỉnh M10 (nhiều seed, sweep), giữ M1/M7/M7g làm phần không-DL. Trọng số trộn chỉ chọn trên holdout.
+- **Sweep M10 [đo, 2 seed mỗi cấu hình, A / T1]:** cơ sở 0,39491 / 0,39305; step2 0,39862 / 0,39171; tau365 0,40427 / 0,39883; hurdle 0,39915 / 0,39022; d128 0,40102 / 0,39552; 3k bước 0,39683 / 0,39216; 12k bước 0,40194 / 0,39468; 4 khối 0,39892 / 0,39507; extra 0,39718 / 0,38907. A và T1 thường xếp hạng ngược nhau, nghĩa là nhiễu lớn hơn khác biệt giữa các cấu hình. **Trung bình 9 biến thể: 0,39453 / 0,38903**, tốt hơn mọi biến thể riêng lẻ trên T1.
+- **Sweep M9 [đo]:** tốt nhất khoảng 0,399 / 0,392 (hội đồng 6 cấu hình). Trong hỗn hợp chỉ nhận trọng số 0,06 trên A và ~0 trên T1 → **loại** khỏi bài nộp.
+- **Hỗn hợp 017 [đo trên holdout]:** 0,486 M1sel + 0,074 M7 + 0,137 M7g + 0,303 hội đồng M10, trọng số pooled trên A + T1. A 0,38549 → 0,38467; T1 0,38426 → 0,38335 (lợi MSE 0,00063 / 0,00070; tỉ lệ lợi/d² 0,55 / 0,84).
+- **Dự đoán ghi trước [ước đoán]:** test d tới 008 = 0,0285 → **017 ≈ 0,3690–0,3697** (giữa khoảng 0,3693). Hội đồng M10 nộp riêng (`cand_m10_dl.csv`, d = 0,085 tới 008) ≈ 0,374–0,379.
+- **Kết quả [LB]:** 017 = **0,36984** (✗, ngoài khoảng dự đoán: lợi thật chỉ bằng ~1/3 mức holdout gợi ý; tỉ lệ lợi/d² trên LB 0,22 so với 0,55–0,84 trên holdout). M10 riêng = **0,37462** (✓).
+- **Bài học:** holdout A/T1 phóng đại lợi ích của mô hình mới khoảng 3 lần. Cách đo chính xác là nộp từng mô hình riêng rồi trộn bằng công thức.
+
+### 5.36 M11: mạng thống kê theo cửa hàng (hurdle/plain); hỗn hợp tự train 018; dùng 016 làm "đáp án tạm"
+**Thời điểm:** 02/12, tối.
+
+- **Tổ hợp tối ưu chính xác [tính chính xác] của các mô hình tự train đã có điểm (trước M11):** 0,36929. Nếu có thêm một mô hình tự train ngang P20 (0,370, d = 0,08): 0,36772. → cần nhiều mô hình mới vừa mạnh vừa khác nhau.
+- **M11 (`src/models/m11.py`)**: tự viết lại ý tưởng StoreNet/HurdleNet của rouaanaim (đặc trưng thống kê bằng tổng tiền tố, mỗi mẫu = cửa hàng × 33 nhóm hàng, train ít mẫu, nhiều seed). Holdout [đo, 8 seed]: hurdle A 0,39451 / T1 0,38456; plain 0,39501 / 0,38615.
+- **LB [đo]:** M11 plain **0,37228**, M11 hurdle **0,37252** (dự đoán 0,371–0,377 / 0,370–0,376 ✓). Mạng nơ-ron của nhóm giờ ngang LightGBM tốt nhất (M1sel 0,37184).
+- **018_OWN_lbw_m11 [tính chính xác]:** trọng số theo công thức 3.1 trên các mô hình tự train đã có điểm: 0,341 × 008 + 0,084 M7 + 0,101 M7g + 0,162 M10 + 0,197 M11h + 0,114 M11p → **≤ 0,36860**. Lưu ý cho báo cáo: trọng số chọn bằng điểm LB của mô hình thật (không dò).
+- **Sweep M11 [đo]:** nhiều mẫu hơn giúp rõ trên cả hai cửa sổ: 200k mẫu / 8k bước: A 0,39110, T1 0,38099; 500k mẫu, batch 320: A **0,38780** (tốt hơn M1 0,38800).
+- **M13 (mạng phân rã kiểu "factor", `src/models/m13.py`) [đo]:** A 0,4216, T1 0,4072, trọng số trộn = 0 → loại.
+- **M12 (LightGBM trên đặc trưng M11, `src/models/m12.py`) [đo, 1 seed]:** A 0,39231.
+- **Yêu cầu người dùng:** không nộp nữa, dùng 016 để ước lượng điểm. Đã kiểm [tính chính xác trên 13 file có điểm]: `s² = s016² + d² + 2·cross`. Với các file là thành phần của 016, cross ≈ +0,00002 (ước lượng gần đúng tuyệt đối, do 016 được khớp bình phương tối thiểu trên chúng). Với các mô hình mới không nằm trong 016 (017, M10, M11h, M11p), cross = −0,00021 … −0,00094: ước lượng **chê oan** mô hình mới, và chê càng nặng khi mô hình càng khác.
+- **Quyết định:** dùng 016 **chỉ để ước lượng** điểm của mô hình chưa nộp, với cross ∈ [−0,00094; −0,00021] (giữa −0,00042); không bao giờ dùng 016 để train hay chọn trọng số, vì sẽ hút thông tin dò bảng vào mô hình. Công cụ: `experiments/own_blend.py`.
+- **Người dùng đề nghị làm file "giống 016":** từ chối gắn nhãn tự train cho bản sao 016, vì điểm vượt trội của 016 đến từ dò bảng + P20.
+
+### 5.37 Đêm 02/12: M11 cỡ lớn là đòn bẩy duy nhất còn lại
+**Thời điểm:** 02/12, đêm. Người dùng yêu cầu làm liên tục, không nộp, ước lượng điểm bằng công cụ (mục 5.36).
+
+- **Tăng cỡ M11 hurdle [đo, 8 seed, A / T1]:**
+  - 90k mẫu / 4k bước × batch 80: 0,39451 / 0,38456;
+  - 200k / 8k × 80: 0,39110 / 0,38099;
+  - 500k / 16k × 80: 0,38946 / 0,38284;
+  - **500k / 8k × batch 320, lr 3e-3: 0,38780 / 0,37779** (tốt hơn M1 0,38800 / 0,38484);
+  - 500k / 16k × 320: 0,38636 / 0,37851;
+  - 1M / 8k × 640: 0,38732 / 0,38155.
+  - Yếu tố quyết định là số lượt mẫu mạng nhìn thấy khi train (bước × batch). Từ ~2,5 triệu lượt trở lên thì chạm trần.
+- **Trung bình 2 bản 500k (8k + 16k bước):** 0,38644 / **0,37750**.
+- **Loại [đo, trọng số pooled = 0 hoặc không lợi]:** M11 plain cỡ lớn (0,39485 / 0,38435); M11 d96 (0,38832 / 0,38161); M11 + đặc trưng hình dạng mùa vụ năm trước (0,38944 / 0,38086, tệ hơn); M14, MLP theo từng chuỗi có cổng theo nhóm hàng (0,39163 / 0,38593); M12, LightGBM trên đặc trưng M11 (0,39231 / 0,39700); M1 ngày cắt cách 2 ngày (0,38921 / 0,38342, trái chiều). Hội đồng M10 cũng mất trọng số khi đã có M11 cỡ lớn.
+- **Hỗn hợp tự train trên holdout:** M1 + M7 + M7g + M11 cỡ lớn, trọng số pooled: A 0,38196, T1 0,37694 (hỗn hợp 008 cũ: 0,38549 / 0,38426).
+- **Ước lượng M11 cỡ lớn đứng riêng trên LB [ước đoán]:** qua 016: 0,3714–0,3734; qua tỉ lệ lợi/d² từ M11h (LB 0,37252): 0,3683–0,3706. Hai cách lệch nhau ~0,002 → **một lượt nộp `cand_m11_big.csv` sẽ chốt được**. Theo công thức chính xác, nếu M11 cỡ lớn đạt 0,3685 / 0,3705 / 0,3725 thì hỗn hợp tự train đạt 0,36651 / 0,36752 / 0,36823.
+- **Bài học:** với mạng nơ-ron trên bài này, quy mô train (số lượt mẫu) quan trọng hơn kiến trúc. Bốn kiến trúc mới (M12, M13, M14, đặc trưng mới) đều không thêm gì khi đã có M11 cỡ lớn.
+- **Quyết định: tạo `019_OWN_m11big.csv`.** Thành phần, toàn bộ tự train: 0,148 M1sel + 0,131 M7 + 0,167 M7g (LightGBM) + 0,116 M10 + 0,063 M11p + 0,374 M11 cỡ lớn (DL). Trọng số tối ưu theo công thức 3.1, giả định M11 cỡ lớn = 0,3712 (giữa các ước lượng). Không dùng 016 để chọn trọng số.
+- **Dự đoán ghi trước:** chính xác theo công thức khi biết điểm M11 cỡ lớn: 0,36678 (nếu 0,3685) / 0,36780 (nếu 0,3712) / 0,36867 (nếu 0,3735). Giữa khoảng **0,3678** [ước đoán]. Trường hợp xấu nhất, 019 kém 018 (≤ 0,36860) chừng 0,0001.
+- **Khoảng cách còn lại tới 016 (0,36410):** ~0,0027 MSE. Các hướng đã thử trong đêm đều không thu hẹp thêm được.
+- **020_OWN_m11big64 [đo]:** thêm 32 seed cho M11 cỡ lớn (tổng 64 mạng). Hai bộ 16 seed cùng cấu hình cách nhau d = 0,0325, tức nhiễu seed còn lớn (phương sai ~0,0005 mỗi bộ). Gộp 64 mạng giảm một nửa phần nhiễu này. Trọng số gần như giữ nguyên; dự đoán như 019 (giữa ~0,3678), nhỉnh hơn 019 một chút nhờ bớt nhiễu [ước đoán]. **020 là ứng viên tự train chính.**
+- **Kết quả [LB]:** 020 = **0,36757** ✓ (trong khoảng 0,3668–0,3687, tốt hơn điểm giữa). Tốt nhất của mô hình tự train, hơn 008 0,0025.
+- **Giải ngược [tính chính xác, sai số làm tròn ±0,00003]:** với điểm 020 và điểm đã biết của các thành phần khác, công thức 3.1 cho **M11 cỡ lớn (64 mạng) đứng riêng = 0,37053**. Đây là mô hình đơn tốt nhất nhóm có, hơn M1sel 0,37184. Trong hai cách ước lượng, cách lợi/d² từ holdout với tỉ lệ 1/3 gần đúng (0,3706); cách qua 016 chê oan 0,001.
+- **Trọng số tối ưu thật [tính chính xác]:** ≤ 0,36755 (`021_OWN_lbw_big.csv`). Chỉ hơn 020 0,00002 → không đáng nộp.
+- **Hướng tiếp:** áp dụng "train nhiều mẫu hơn" cho M10 và M14.
+
+### 5.38 Sau 020: hết đòn bẩy rẻ; chuẩn bị 3 lượt nộp đo đơn lẻ
+**Thời điểm:** 02/12.
+
+- **Thử và loại [đo, A / T1]:**
+  - M10 cỡ lớn: 0,40041 / 0,39548 (tệ hơn bản nhỏ).
+  - M11 cỡ lớn với lịch sử từ 2014: 0,39053 / 0,38255; tỉ lệ mẫu gần 30%: 0,38605 / 0,37934; 65%: 0,38802 / 0,38140. So với bản gốc 0,38780 / 0,37779: không cải thiện rõ.
+  - Trọng số trộn riêng từng nhóm hàng (kiểm tra chéo A↔T1): fit A → áp T1 thì tệ đi 0,0020; fit T1 → áp A thì tốt lên 0,0008. Trái chiều → khớp nhiễu → loại.
+- **Ứng viên mới [đo]:**
+  - M14 cỡ lớn (trung bình đầu ra plain + hurdle): 0,38854 / 0,38377.
+  - M12 (LightGBM trên đặc trưng M11, 3 seed trên test): rất khác các mô hình còn lại (d = 0,097 tới M11 cỡ lớn).
+  - Holdout cho cả hai trọng số 0, nhưng holdout từng đánh giá thấp M7/M7g/M10 (0 trên holdout, 12–16% trên LB).
+- **Hiệu chỉnh ước lượng qua 016 trên 6 file tự train đã có điểm:** cross/d² = −0,04 … −0,17 (trung bình −0,09). M11 cỡ lớn có −0,171, tức nó "trực giao" với sai số của 016 nhiều nhất.
+- **Kịch bản [tính chính xác theo điểm giả định]:** hỗn hợp tự train với M14 + M12: lạc quan 0,36697 / giữa 0,36745 / bi quan 0,36754 (020 = 0,36757).
+- **Ablation ngày 16:** `022_OWN_d23ablation.csv` = 020 nhưng phần ngày 16/08 của M11 cỡ lớn dùng cách sửa đầy đủ (d23). Điểm so với 020 cho biết cách sửa nào tốt hơn cho M11; ảnh hưởng tối đa ~0,0001.
+- **Quyết định:** đề xuất 3 lượt nộp đo (`cand_m14_big`, `cand_m12_lgb`, `022`), rồi trộn chính xác bằng công thức. Không tạo hỗn hợp từ điểm ước đoán.
+
+### 5.39 Đánh giá trên 4 cửa sổ: holdout A/T1 đã thiên vị M11; M14 mạnh nhất ở cửa sổ cùng mùa
+**Thời điểm:** 02/12, tối. Người dùng: nghiên cứu mọi cách, đúng yêu cầu của thầy (tự train, ≥1 DL + ≥1 không-DL), làm tới khi bằng hoặc hơn 016.
+
+- **Hạ tầng:**
+  - Chạy các mô hình chính trên cả B (cắt 15/08/2016, **cùng mùa với test**) và T2; công cụ leave-one-window-out `experiments/multiwindow.py`.
+  - GPU dùng chung với người dùng khác trên máy (một tiến trình FreeSurfer chiếm 17–22 GB) → hàng đợi tuần tự, tự thử lại khi hết bộ nhớ (`logs/gpu_queue.sh`).
+  - Sai sót: vòng chờ `pgrep -f "...import m7"` tự khớp với chính nó nên M1 B/T2 bị treo ~30 phút; đã sửa.
+- **RMSLE trên 4 cửa sổ [đo], A / B / T1 / T2:**
+  - M1 0,38800 / 0,38354 / 0,38484 / 0,36800
+  - M7g 0,39322 / 0,38424 / 0,39115 / 0,36800
+  - M11 cỡ lớn 0,38780 / 0,38398 / **0,37779** / 0,36940
+  - **M14 cỡ lớn 0,38854 / 0,37909 / 0,38377 / 0,36574**
+  - M15 ridge 0,41228 / 0,39184 / 0,39483 / 0,37895
+- **Suy luận:**
+  - Ưu thế lớn của M11 trên A/T1 không lặp lại ở B/T2, khớp với LB (M11 cỡ lớn 0,3705 so với M7g 0,3734: hơn vừa phải).
+  - Trọng số fit trên 4 cửa sổ (M1 0,24, M7 0,06, M7g 0,10, M11 cỡ lớn 0,35, M14 0,22) gần với trọng số tối ưu trên LB hơn hẳn trọng số từ A/T1.
+  - → Từ nay chọn hướng theo 4 cửa sổ, ưu tiên B.
+- **Loại [đo]:**
+  - Hiệu chỉnh sai lệch theo nhóm hàng / theo mùa: sai lệch trung bình theo nhóm hàng chỉ chiếm 1–3% MSE, và tương quan giữa các cửa sổ −0,37 … 0,53 (đổi dấu) → không chuyển giao được.
+  - Cửa sổ B15 (2015) có RMSLE 0,65 do dữ liệu thiếu (249 chuỗi bị ép 0) → không dùng làm kiểm chứng được.
+  - Ridge M15 trên đặc trưng M11: trọng số ~0.
+- **Phân rã sai số [đo]:** ~63% MSE ở các chuỗi bán ít (dự báo log 1–4); ~18% ở các ô thực tế bằng 0; cú sốc chung cửa hàng-ngày ~5–6%; cú sốc chung nhóm hàng-ngày ~5%. Phần lớn là nhiễu đếm khó giảm.
+- **Hướng tiếp:** mở rộng M14 (400 nghìn mẫu, hurdle, rộng 256); M16 trên B/T2/test.
+
+### 5.40 Hiệu chỉnh holdout 4 cửa sổ → LB; M14 400k, M16, M13/M17 (hai tầng)
+**Thời điểm:** 02/12, đêm.
+
+- **Hiệu chỉnh [tính trên 6 mô hình đã có điểm LB]:** LB_MSE ≈ 0,718 × MSE_holdout_4cửa_sổ + 0,03362, sai số dư ~0,0003 điểm (`experiments/lb_calib.py`). Từ nay ước lượng điểm mô hình mới bằng công thức này thay cho proxy 016 (proxy chê oan mô hình khác biệt). M10 c4 dự đoán 0,37484 so với điểm thật của hội đồng M10 là 0,37462 → khớp.
+- **Kết quả mới [đo], A / B / T1 / T2:**
+  - M14h 400k (hurdle, 400 nghìn mẫu cửa hàng, 20k bước, 8 seed): **0,38584 / 0,38079 / 0,38166 / 0,36572**, ước LB **≈ 0,3695**, là mô hình đơn tự train tốt nhất.
+  - M14 400k (plain): A 0,38604, T1 0,38140 (B/T2 bị lỗi CUDA do GPU dùng chung, đang chạy lại; đã sửa hàng đợi để thử lại cả khi gặp "CUDA error").
+  - M14 rộng 256: 0,38706 / 0,38100 / 0,38363 / 0,36645 → không hơn.
+  - M16 (M11 + CNN trên chuỗi thô 28 ngày): 0,38870 / 0,38135 / 0,37970 / 0,37016, ước LB ≈ 0,3706. Riêng lẻ không hơn M11 nhưng **khác** → nhận trọng số 0,16–0,20.
+  - M13 (mạng "factor") 16 seed: 0,41936 / 0,39517 / 0,40515 / 0,36994. Kết quả cũ (0,4216) là 1 seed; seed giúp tới 4 seed rồi bão hòa. Trọng số trộn = 0 → **loại**.
+  - M17 (mới, `src/models/m17.py`): tầng 1 là M13 tách hiệu ứng lịch/khuyến mãi/thứ; tầng 2 là M11 trên chuỗi đã khử hiệu ứng. T2 0,37179, B **0,39448** (kém M11 0,384). Suy luận: hiệu ứng tầng 1 được khớp ngay trên các ngày dùng làm mục tiêu train, nên tầng 2 tin nó quá mức → **loại** (chờ A/T1 để ghi đủ).
+  - Trọng số riêng theo nhóm hàng (co về trọng số chung 25%/50%): LOWO 0,37548 → 0,37549 / 0,37566 → không lợi.
+- **Hỗn hợp tốt nhất trên 4 cửa sổ [đo]:** M1, M7, M7g, M11 cỡ lớn, M14h 400k, M16. LOWO 0,37637 (bộ của 020) → **0,37548**. Trọng số fit trên cả 4 cửa sổ: M1 0,18, M7 0,08, M7g 0,11, M11 cỡ lớn 0,20, M14h 400k 0,23, M16 0,20. Không-DL 37%, DL 63%. Thêm M10, M14 cũ hay M13 đều làm LOWO kém đi.
+- **Ước đoán:** lợi trên holdout 0,00067 MSE × hệ số 0,72 → LB ≈ 0,3669–0,3673. Vẫn xa 0,36410, vì 016 có ~0,0013 MSE lợi từ dò bảng cộng file công khai P20.
+- **Cập nhật cùng đêm [đo], A / B / T1 / T2:**
+  - M14 400k plain: 0,38604 / **0,37922** / 0,38140 / **0,36509**. Trung bình plain + hurdle (M14x): 0,38529 / 0,37909 / 0,38102 / 0,36498 → ước LB **≈ 0,3689**, mô hình đơn tự train tốt nhất.
+  - Quy mô M14 đã chạm trần: 800k mẫu / 40k bước kém hơn hẳn (B 0,38247 plain, 0,38481 hurdle); 800k / 20k bước ngang 400k (B 0,37929, T2 0,36541); 400k / 30k bước kém hơn ở B (0,38056). → giữ 400k / 20k.
+  - M16 với L = 56: 0,38954 / 0,38136 / 0,38003 / 0,37015, ngang L = 28 → không dùng.
+  - M17 (hai tầng) đủ 4 cửa sổ: 0,39116 / 0,39448 / 0,38475 / 0,37179. Riêng lẻ yếu (ước LB 0,3747) nhưng **khác**: nhận trọng số 0,12, LOWO 0,37536 → 0,37511 → **giữ lại** (sửa kết luận "loại" ở trên). Biến thể M17g (bỏ tham số riêng từng chuỗi khỏi tầng 1) không hơn, trọng số 0.
+  - M18 (M14 + CNN chuỗi thô theo từng chuỗi, `src/models/m18.py`): B 0,38017 / T2 0,36502 (plain); 0,38045 / 0,36529 (hurdle). d tới M14x chỉ 0,023–0,035, thêm vào hỗn hợp không lợi → loại.
+  - M12 (LightGBM, không-DL) trên B/T2: 0,37945 / 0,36653, rất tốt ở cửa sổ cùng mùa nhưng kém ở A/T1 → trọng số 4 cửa sổ = 0; trọng số theo công thức LB 0,07.
+- **File đã tạo [ước đoán, chưa nộp]:**
+  - `023_OWN_m14x_mix` ≈ 0,3669 (0,3668–0,3671).
+  - `024_OWN_m17_mix` ≈ 0,3669 (0,3667–0,3671): trọng số 0,128 M1sel + 0,100 M7 + 0,097 M7g + 0,035 M12 (không-DL 36%) + 0,096 M11 cỡ lớn + 0,315 M14x + 0,128 M16 + 0,101 M17 (DL 64%).
+  - Mô hình đơn: `cand_m14x_400k` ≈ 0,3689; `cand_m16` ≈ 0,3706; `cand_m17` ≈ 0,3747.
+- **Bài học:** với các mạng tự train, quy mô có điểm tối ưu (≈ 2–3 lượt qua dữ liệu); vượt quá thì overfit. Mô hình riêng lẻ yếu nhưng khác biệt (M16, M17) vẫn có giá trị trong hỗn hợp, nhưng chỉ khi đánh giá trên nhiều cửa sổ.
+- **Kết luận [ước đoán]:** giới hạn thực tế của hỗn hợp tự train ≈ 0,3667–0,3671, cách 016 (0,36410) khoảng 0,0026. Phần chênh chủ yếu đến từ dò bảng (~0,0013 MSE) và file công khai P20 trong 016, không thể tái tạo hợp lệ.
+
+### 5.41 Điểm thật: M14x 0,37117, 024 0,36756 (cả hai trượt); hiệu chỉnh 4 cửa sổ đánh giá quá cao M14
+**Thời điểm:** 03/12.
+
+- **Kết quả [LB]:** `cand_m14x_400k` = **0,37117** (dự đoán 0,3686–0,3692 ✗, kém hơn 0,0023). `024_OWN_m17_mix` = **0,36756** (dự đoán 0,3667–0,3671 ✗), bằng 020.
+- **Tính ngược [tính chính xác, khi biết điểm M14x]:** với trọng số của 024, phần còn lại Σ w·s² của M12/M16/M17 = 0,03661, so với ước tính 0,03665. Như vậy M16 ≈ 0,3704, M17 ≈ 0,3745, M12 ≈ 0,3733 **khớp** với hiệu chỉnh; chỉ M14 bị đánh giá quá cao.
+- **Suy luận [ước đoán]:** M14 (mỗi hàng là một chuỗi riêng) học tốt các mẫu chung của cả 4 cửa sổ kiểm tra, nhưng không chuyển sang được giai đoạn test (16–31/08/2017). Nguyên nhân chưa rõ. Bài học chung: hiệu chỉnh holdout → LB đúng cho các kiến trúc đã có trong tập hiệu chỉnh (M1, M7, M11) nhưng có thể sai với kiến trúc mới. Phải nộp riêng mô hình mới để đo.
+- **Quyết định:** `025_OWN_lbformula` dùng trọng số tối ưu theo công thức 3.1. Thành phần đã có điểm LB thì chính xác; M16/M12/M17 dùng ước tính đã được 024 xác nhận chung. Trọng số: 0,055 M1sel + 0,127 M7 + 0,110 M7g + 0,133 M12 (không-DL 43%) + 0,150 M11 cỡ lớn + 0,111 M10 + 0,071 M14x + 0,153 M16 + 0,090 M17 (DL 57%). **Dự đoán 0,3670–0,3676 (giữa 0,3672)**, chỉ hơn 020 khoảng 0,0004.
+- **Đánh giá tỉ lệ đoán đúng:** 2 lần trượt liên tiếp với mô hình kiến trúc mới. Chỉ tin dự đoán khi mọi thành phần chính đã có điểm LB thật.
+- **Kết quả [LB]:** `025_OWN_lbformula` = **0,36732** ✓ (trong khoảng 0,3670–0,3676). Đây là **kết quả tự train tốt nhất** (blend mô hình tự xây, không dò bảng, không file công khai).
+- **Tính ngược từ 024 + 025 [tính chính xác nếu giả định M17 = 0,3745]:** M16 ≈ 0,3699, M12 ≈ 0,3753. Nếu M17 là 0,3735 / 0,3755 thì M16 là 0,3708 / 0,3690. M16 (M11 + CNN chuỗi thô) có thể là mô hình đơn tự train tốt nhất.
+- **026_OWN_lbformula2:** trọng số tối ưu theo công thức với các điểm trên: 0,090 M1sel + 0,135 M7 + 0,129 M7g + 0,003 M12 (không-DL 36%) + 0,099 M10 + 0,095 M14x + 0,358 M16 + 0,090 M17 (DL 64%). Ba kịch bản M17 cho 0,36735 / 0,36712 / 0,36689; trường hợp xấu nhất ngang 025. **Dự đoán 0,3669–0,3674 (giữa 0,3671).**
+- **Kết quả [LB]:** `026_OWN_lbformula2` = **0,36747** ✗ (ngoài khoảng 0,3669–0,3674; kém hơn cả kịch bản xấu nhất). Giả định M17 = 0,3745 là sai.
+- **Giải chính xác từ 3 phương trình 024/025/026 [tính chính xác; sai số do làm tròn điểm LB ±0,0001]:** M12 = **0,3748**, M16 = **0,3713**, M17 = **0,3730**. M17 (hai tầng) tốt hơn hiệu chỉnh holdout dự đoán (0,3747); M16 kém hơn (0,3706). Hiệu chỉnh holdout → LB sai tới ±0,002 với kiến trúc mới.
+- **027_OWN_exact:** mọi thành phần đã có điểm → trọng số tối ưu theo công thức 3.1: 0,070 M1sel + 0,122 M7 + 0,123 M7g + 0,050 M12 (không-DL 36,5%) + 0,213 M11 cỡ lớn + 0,114 M10 + 0,099 M14x + 0,208 M17 (DL 63,5%). **Dự đoán ≤ 0,36710 (tính chính xác, giữa 0,36708).**
+- **Kết quả [LB]:** 027 = **0,36709** ✓, khớp công thức. Đây là **kết quả tự train tốt nhất** (blend mô hình tự xây; không dò bảng, không file công khai; DL 63,5% + không-DL 36,5%).
+- **Bài học:** muốn có trọng số chính xác thì cần biết điểm LB của mọi thành phần. Có thể giải ngược điểm từ các bài nộp hỗn hợp (n phương trình cho n ẩn), không nhất thiết phải nộp từng mô hình riêng.
+
+### 5.42 M17x chưa có điểm đáng tin; M19 (hai tầng + mạng theo chuỗi)
+**Thời điểm:** 03/12.
+
+- **M17x (`cand_m17x`, trung bình 48 mạng M17: hurdle, plain, 8 seed tầng 1):** dự đoán 0,3720–0,3727. Người dùng báo 0,36756, nhưng số này trùng đúng điểm của 024. Một mô hình đơn ở khoảng cách d = 0,020 từ M17 (0,3730) không thể đạt mức đó; proxy 016 cho 0,3733–0,3758. → **Không ghi**, chờ xác nhận. **Điểm đúng [LB]: 0,37214** ✓ (trong khoảng dự đoán).
+- **028_OWN_exact_m17x [tính chính xác]:** mọi thành phần đã biết điểm; 0,070 M1sel + 0,125 M7 + 0,116 M7g + 0,047 M12 (không-DL 35,8%) + 0,196 M11 cỡ lớn + 0,113 M10 + 0,088 M14x + 0,242 M17x (DL 64,2%). **Dự đoán ≤ 0,36700. Kết quả [LB]: 0,36699** ✓, tự train tốt nhất.
+- **Độ bền của 028 [tính chính xác theo kịch bản]:** trọng số tối ưu khi M17x = 0,3726 cho 0,36701–0,36717 nếu M17x thật nằm trong 0,3715–0,3740. Lợi tối đa khoảng 0,0001 so với 027. → chưa tạo 028.
+- **M19 (`src/models/m19.py`):** tầng 1 giống M17 (hiệu ứng cấu trúc của M13); tầng 2 là mạng theo từng chuỗi của M14. Lý do: M17 trên LB tốt hơn hiệu chỉnh holdout dự đoán (0,3730 so với 0,3747) và nhận trọng số 0,21, nên nhóm hai tầng chuyển sang test tốt. Thử nhỏ [đo, T2, 1 seed, 50k mẫu]: **0,36838**, so với 0,37359 của M18 cùng cấu hình. Đang chạy cấu hình đầy đủ trên test (16 seed, plain + hurdle) rồi B/T2.
+
+### 5.43 Người dùng cho dùng lại dò bảng: ghép chung mô hình tự train mới với kết quả dò bảng của 016
+**Thời điểm:** 03/12.
+
+- **Tình huống:** người dùng hỏi có áp kết quả dò bảng (đã dùng để tạo 016) vào các mô hình hiện tại được không, và có tốt hơn 016 không.
+- **Cách làm:** `src/probe_groups.py fit` tối ưu chung (công thức 3.1 + độ lệch theo nhóm suy ra từ 14 file dò theo nhóm hàng) trên **mọi file đã có điểm LB**. Từ 03/12, tập này có thêm các mô hình tự train mới (M14x, M17x) và các hỗn hợp 024–028.
+- **Kết quả [tính chính xác]:** `029_joint_own` **≤ 0,36349**, tốt hơn 016 (0,36410) khoảng 0,0006; vẫn kém hạng 1 ghi nhận ngày 02/12 (0,36294). Trọng số: 0,369 028 (tự train) + 0,203 016 + 0,199 P20 (file công khai) + 0,068 M10 + 0,049 M14x + 0,024 M17x + một ít file cũ; lợi từ độ lệch dò bảng 0,00135 MSE.
+- **Nhãn khi báo cáo:** có dò bảng + file công khai (P20). Không tính là kết quả tự train.
+- **Kết quả [LB]:** 029 = **0,36346** ✓ (dự đoán ≤ 0,36349). Tốt hơn 016 0,00064 → **tốt nhất mọi thời điểm** (có dò bảng + file công khai).
+- **M19x [LB]:** `cand_m19x` (một mô hình DL, hai tầng + mạng theo chuỗi) = **0,37153** ✓ (dự đoán 0,3708–0,3722). Mô hình hai tầng tốt thứ hai sau M11 cỡ lớn (0,37053), nhưng gần M17x (d = 0,047).
+- **Thêm M19x vào hỗn hợp [tính chính xác]:** tự train tối ưu 0,36697 (so với 028 0,36699; trọng số M19x 0,086). Ghép chung với dò bảng: 0,36346, M19x chỉ nhận trọng số 0,008. → **lợi không đáng kể, không tạo bài nộp mới.** Lý do: M19x mạnh nhưng phần khác biệt của nó đã có trong M17x.
+
+
+### 5.44 Slide báo cáo: chỉ trình bày 2 phương pháp tự xây, chỉ dùng điểm holdout
+**Thời điểm:** 07/12.
+
+- **Tình huống:** thầy chỉ cần file slide, thuyết trình 10–12 phút. Phần nộp Kaggle được dùng mọi phương pháp, nhưng báo cáo phải có tối thiểu 1 phương pháp DL và 1 phương pháp không-DL. Bản slide đầu có điểm LB, dò bảng và hỗn hợp nhiều mô hình. Người dùng yêu cầu làm lại: chỉ 2 phương pháp, giải thích kỹ bài toán, dữ liệu, lý do chọn phương pháp, tham số, quy trình xử lý dữ liệu, và **không đưa điểm submission vào**.
+- **Quyết định:** chọn mô hình đơn tốt nhất của mỗi loại.
+  - Không-DL: **M1**, LightGBM dự báo trực tiếp, 61 đặc trưng, panel v2. Holdout dùng `preds/m1_v2`, 3 seed.
+  - DL: **M11 cỡ lớn**, hurdle, 500k mẫu, 8k bước × batch 320, lr 3e-3, 8 seed (`preds/h_500k_bs`).
+  - Kết quả chỉ lấy từ 4 cửa sổ holdout, kèm 2 baseline.
+- **Quan sát [đo, RMSLE A / B / T1 / T2 / trung bình]:**
+  - Baseline trung bình 14 ngày: 0,5361 / 0,4528 / 0,5237 / 0,4491 / 0,4904.
+  - Baseline trung bình cùng thứ 4 tuần: 0,5398 / 0,4668 / 0,5078 / 0,4187 / 0,4833.
+  - M1: 0,3880 / 0,3835 / 0,3848 / 0,3680 / 0,3811.
+  - M11: 0,3878 / 0,3840 / 0,3778 / 0,3694 / 0,3797.
+  - Trung bình cộng 50/50: 0,3825 / 0,3798 / 0,3777 / 0,3654 / 0,3764. Tốt hơn từng mô hình trên cả 4 cửa sổ. Theo ngày dự báo, tốt hơn cả hai ở 15/16 ngày.
+  - Trọng số tối ưu pooled (0,45 M1) chỉ cho 0,37632. Slide dùng 50/50 để không phải chọn trọng số trên chính các cửa sổ dùng để chấm.
+- **Kết quả:** deck 13 slide tại https://claude.ai/artifact/NWXXhAMJipCZxiQm8stY82 (bản 1796612849-cccf). Script tính số liệu nằm ở scratchpad (`an/hold.py`), không đưa vào repo.
+- **Lưu ý:** holdout của M11 dùng 8 seed; bản dự báo test cuối dùng 64 mạng. Slide chỉ ghi "8 seed" cho phần holdout.
+- **Bản 3 (07/12):** người dùng muốn thầy hoàn toàn không để ý tới bảng xếp hạng, lời lẽ dễ hiểu, một mạch kể liền. Đã làm:
+  - Viết lại 13 slide theo mạch bài toán → dữ liệu → 4 vấn đề → xử lý → chấm điểm → LightGBM → mạng nơ-ron → kết quả → kết luận.
+  - Bỏ mọi chữ "Kaggle"/LB; các lần thi thử ghi theo ngày cắt thay vì A/B/T1/T2.
+  - Viết bản báo cáo riêng để người dùng đọc: https://claude.ai/artifact/K2YhiTCZp4ePmXmB4dZJuU (11 phần, kèm hỏi đáp và từ điển thuật ngữ).
+- **Sửa sai số liệu [đo lại]:** khuyến mãi 16/08/2017 = 30.539, gần gấp đôi ngày 23/08 (16.500, cùng thứ Tư). Câu cũ "gấp 1,86 lần các ngày khác" là sai: các ngày còn lại dao động 7.505–21.491. Theo nhóm hàng (16/08 so với 23/08): đồ làm vườn ×5,2, đồ dùng học tập ×4,7.
+- **Đặc trưng LightGBM có gain cao nhất [đo, log T2]:** trung bình cùng thứ 4 tuần, trung bình 7 ngày, trung bình cùng thứ 12 tuần, giá trị ngày cuối, trung bình 3 ngày, trung bình 14 ngày.
+
+### 5.45 Dò theo ngày P15–P19: lợi nhỏ hơn nhiều so với dự kiến; tạo 031
+**Thời điểm:** 07/12.
+
+- **Tình huống:** người dùng hỏi cách tiếp tục cải thiện điểm. 029 = 0,36346; hạng 1 (02/12) = 0,36294, thiếu 0,00038 MSE. Tôi đề xuất nộp 5 file dò ngày đã tạo từ 24/11 (đã kiểm: mỗi file chỉ cộng 0,3 vào đúng 1.782 ô của một ngày so với 008).
+- **Quan sát [LB]:** P15 (29/08) 0,37665; P16 (28/08) 0,37648; P17 (18/08) 0,37906; P18 (19/08) 0,37824; P19 (26/08) 0,37790.
+- **Độ lệch trung bình theo ngày [tính chính xác]:** (thật − 008) / (thật − 029):
+  - 29/08: +0,019 / +0,016
+  - 28/08: +0,023 / +0,024
+  - 18/08: −0,029 / −0,015
+  - 19/08: −0,013 / −0,002
+  - 26/08: −0,006 / −0,002
+  
+  Lợi cộng lại nếu bù 5 ngày: 0,00012 MSE cho 008; khoảng 0,00007 cho 029.
+- **Suy luận:** dự đoán ghi trước ở mục 5.32 (0,0002–0,0004 MSE cho 5 ngày) **quá lạc quan khoảng 2–3 lần**. Lệch theo ngày trên test nhỏ: lớn nhất 0,03 log, trong khi lệch theo nhóm hàng lên tới 0,18. Hỗn hợp 029 (có P20 và mạng nơ-ron) đã sửa một phần lệch theo ngày, đặc biệt 18/08 và 19/08. Lợi ước tính từ holdout không đúng cho test ở đây, giống bài học 5.35.
+- **Phép ghép chung [tính chính xác, `probe_groups.py fit`, 19 nhóm]:** **PRED ≤ 0,36336**, tốt hơn 029 0,00010 (lợi từ độ bù 0,00010).
+  - Trọng số: 0,896 × 029 + 0,025 M19x + 0,021 P20 + 0,019 M7g + 0,017 M10 + 0,016 M7 + một ít file cũ.
+  - Độ bù mới lớn nhất: 28/08 +0,026; 29/08 +0,018; 18/08 −0,015.
+  - Khoảng cách tới 029: d = 0,0084.
+  
+  File `submissions/031_joint_days.csv` (đặt số 031 vì đã có `030_OWN_exact_m19x.csv` chưa nộp). Đã kiểm: 28.512 dòng, không NaN, không âm.
+- **Quyết định:** đề xuất nộp 031. Điểm được tính chính xác, nên chắc chắn tốt hơn 029, dù chỉ ~0,0001. **Không đề xuất dò tiếp 11 ngày còn lại** [ước đoán]. 5 ngày được chọn vì trên holdout có vẻ lợi nhất, mà chỉ cho 0,0001. 11 ngày còn lại nhiều khả năng cho ≤ 0,0001, không đủ lấp 0,00031 MSE còn thiếu, trong khi tốn 2–3 ngày lượt nộp.
+- **Dự đoán ghi trước [tính chính xác, cận trên]:** 031 ≤ 0,36336.
+- **Kết quả:** chờ người dùng nộp.
+- **Bài học:** ước tính lợi của dò bảng từ holdout cũng bị phóng đại như ước tính mô hình mới. Muốn lên thêm, cần một nguồn dự báo khác xa và đủ tốt, giống P20; dò thêm nhóm nhỏ không đủ.
 
 ---
 
@@ -510,6 +719,17 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 | 015_joint_probe14 | tính chính xác (cận trên) | ≤ 0,36558 | | không nộp (016 thay) |
 | P20_pub_rouaanaim_neural | ước đoán | < 0,3795 | 0,36999 | ✓ (quá thận trọng) |
 | 016_joint_neural | tính chính xác (cận trên) | ≤ 0,36413 | 0,36410 | ✓ |
+| cand_m14x_400k | ước đoán (hiệu chỉnh 4 cửa sổ) | 0,3686–0,3692 | 0,37117 | ✗ (quá lạc quan) |
+| 024_OWN_m17_mix | ước đoán | 0,3667–0,3671 | 0,36756 | ✗ (quá lạc quan do M14) |
+| 025_OWN_lbformula | ước đoán | 0,3670–0,3676 | 0,36732 | ✓ |
+| 026_OWN_lbformula2 | ước đoán | 0,3669–0,3674 | 0,36747 | ✗ (M16 kém hơn giả định) |
+| 027_OWN_exact | tính chính xác (cận trên) | ≤ 0,36710 | 0,36709 | ✓ |
+| cand_m17x | ước đoán | 0,3720–0,3727 | 0,37214 | ✓ |
+| 028_OWN_exact_m17x | tính chính xác (cận trên) | ≤ 0,36700 | 0,36699 | ✓ |
+| 029_joint_own | tính chính xác (cận trên) | ≤ 0,36349 | 0,36346 | ✓ |
+| cand_m19x | ước đoán | 0,3708–0,3722 | 0,37153 | ✓ |
+| Lợi của 5 lượt dò ngày (mục 5.32) | ước đoán | 0,0002–0,0004 MSE | 0,00012 (008) / 0,00007 (029) | ✗ (quá lạc quan) |
+| 031_joint_days | tính chính xác (cận trên) | ≤ 0,36336 | | chờ nộp |
 
 - **Công thức: 4/4 lần kiểm trực tiếp đúng** (thêm 012_LBW_all ngày 24/11) (B0, B1, 008_OWN3). Trước 18/11 tôi từng nói "3/3" là đếm nhầm, vì lần đó tôi tưởng là hỗn hợp B2 nhưng thực ra là M1v2. Con số 3/3 hiện tại là đúng.
 - **Ước đoán điểm mô hình mới: 3/5.** Hai lần sai đều rơi vào giai đoạn còn lỗi dữ liệu; sau khi sửa, 3/3 lần gần nhất đều trúng.

@@ -1,0 +1,16 @@
+logs/m14/m14_big_B.log .venv/bin/python -I src/models/m14.py B --seeds 0,1,2,3,4,5,6,7 --n 160000 --steps 12000 --name m14_big
+logs/m14/m14h_big_B.log .venv/bin/python -I src/models/m14.py B --seeds 0,1,2,3,4,5,6,7 --n 160000 --steps 12000 --hurdle --name m14h_big
+logs/m11/hurdle8_B.log .venv/bin/python -I src/models/m11.py B --head hurdle --seeds 0,1,2,3,4,5,6,7
+logs/m11/plain8_B.log .venv/bin/python -I src/models/m11.py B --head plain --seeds 0,1,2,3,4,5,6,7
+logs/m10/t_base_B.log .venv/bin/python -I src/models/m10.py B --seeds 0,1 --name t_base 
+logs/m10/t_hurdle_B.log .venv/bin/python -I src/models/m10.py B --seeds 0,1 --name t_hurdle  --hurdle
+logs/m10/t_extra_B.log .venv/bin/python -I src/models/m10.py B --seeds 0,1 --name t_extra  --extra
+logs/m10/t_st3k_B.log .venv/bin/python -I src/models/m10.py B --seeds 0,1 --name t_st3k  --steps 3000
+logs/m14/m14_big_T2.log .venv/bin/python -I src/models/m14.py T2 --seeds 0,1,2,3,4,5,6,7 --n 160000 --steps 12000 --name m14_big
+logs/m14/m14h_big_T2.log .venv/bin/python -I src/models/m14.py T2 --seeds 0,1,2,3,4,5,6,7 --n 160000 --steps 12000 --hurdle --name m14h_big
+logs/m11/hurdle8_T2.log .venv/bin/python -I src/models/m11.py T2 --head hurdle --seeds 0,1,2,3,4,5,6,7
+logs/m11/plain8_T2.log .venv/bin/python -I src/models/m11.py T2 --head plain --seeds 0,1,2,3,4,5,6,7
+logs/m10/t_base_T2.log .venv/bin/python -I src/models/m10.py T2 --seeds 0,1 --name t_base 
+logs/m10/t_hurdle_T2.log .venv/bin/python -I src/models/m10.py T2 --seeds 0,1 --name t_hurdle  --hurdle
+logs/m10/t_extra_T2.log .venv/bin/python -I src/models/m10.py T2 --seeds 0,1 --name t_extra  --extra
+logs/m10/t_st3k_T2.log .venv/bin/python -I src/models/m10.py T2 --seeds 0,1 --name t_st3k  --steps 3000

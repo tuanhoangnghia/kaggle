@@ -1,0 +1,10 @@
+  stage 1 done; E sd 0.317
+  [B] m19h seed 0 87s rows 12,731,664 ens1 0.40469
+  [B] m19h seed 1 143s rows 12,733,413 ens2 0.40009
+  [B] m19h seed 2 198s rows 12,726,978 ens3 0.39542
+  [B] m19h seed 3 251s rows 12,736,350 ens4 0.39307
+  [B] m19h seed 4 305s rows 12,729,189 ens5 0.39140
+  [B] m19h seed 5 359s rows 12,736,647 ens6 0.39190
+  [B] m19h seed 6 412s rows 12,722,556 ens7 0.39185
+  [B] m19h seed 7 467s rows 12,729,783 ens8 0.39232
+[B] m19h RMSLE 0.39232

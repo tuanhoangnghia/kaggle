@@ -1,0 +1,9 @@
+  [T1] b_lo500 seed 0 54s ens1 0.39663
+  [T1] b_lo500 seed 1 105s ens2 0.38786
+  [T1] b_lo500 seed 2 149s ens3 0.38607
+  [T1] b_lo500 seed 3 191s ens4 0.38594
+  [T1] b_lo500 seed 4 233s ens5 0.38304
+  [T1] b_lo500 seed 5 277s ens6 0.38391
+  [T1] b_lo500 seed 6 320s ens7 0.38317
+  [T1] b_lo500 seed 7 359s ens8 0.38255
+[T1] b_lo500 RMSLE 0.38255

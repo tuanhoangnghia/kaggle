@@ -1,0 +1,9 @@
+  [A] h_500k_bs_d96 seed 0 48s ens1 0.40566
+  [A] h_500k_bs_d96 seed 1 86s ens2 0.40222
+  [A] h_500k_bs_d96 seed 2 125s ens3 0.39849
+  [A] h_500k_bs_d96 seed 3 162s ens4 0.39603
+  [A] h_500k_bs_d96 seed 4 196s ens5 0.39347
+  [A] h_500k_bs_d96 seed 5 230s ens6 0.39225
+  [A] h_500k_bs_d96 seed 6 265s ens7 0.39015
+  [A] h_500k_bs_d96 seed 7 301s ens8 0.38832
+[A] h_500k_bs_d96 RMSLE 0.38832

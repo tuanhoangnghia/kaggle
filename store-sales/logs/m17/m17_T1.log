@@ -1,0 +1,6 @@
+  [T1] stage 1 done 33s; E sd 0.275
+  [T1] m17 seed 0 74s ens1 0.39438
+  [T1] m17 seed 1 114s ens2 0.38695
+  [T1] m17 seed 2 154s ens3 0.38669
+  [T1] m17 seed 3 208s ens4 0.38475
+[T1] m17 RMSLE 0.38475

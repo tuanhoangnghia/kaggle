@@ -1,0 +1,9 @@
+  [A] h_500k seed 0 110s ens1 0.39974
+  [A] h_500k seed 1 243s ens2 0.39700
+  [A] h_500k seed 2 367s ens3 0.39326
+  [A] h_500k seed 3 491s ens4 0.39213
+  [A] h_500k seed 4 628s ens5 0.39168
+  [A] h_500k seed 5 762s ens6 0.39103
+  [A] h_500k seed 6 888s ens7 0.39027
+  [A] h_500k seed 7 1002s ens8 0.38946
+[A] h_500k RMSLE 0.38946

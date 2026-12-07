@@ -1,0 +1,9 @@
+  [T1] b_rf65 seed 0 50s ens1 0.39206
+  [T1] b_rf65 seed 1 103s ens2 0.38652
+  [T1] b_rf65 seed 2 145s ens3 0.38536
+  [T1] b_rf65 seed 3 187s ens4 0.38492
+  [T1] b_rf65 seed 4 229s ens5 0.38313
+  [T1] b_rf65 seed 5 270s ens6 0.38264
+  [T1] b_rf65 seed 6 311s ens7 0.38148
+  [T1] b_rf65 seed 7 352s ens8 0.38140
+[T1] b_rf65 RMSLE 0.38140

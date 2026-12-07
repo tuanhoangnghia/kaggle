@@ -1,0 +1,9 @@
+  [T2] m14h_big seed 0 35s rows 5,097,576 ens1 0.37403
+  [T2] m14h_big seed 1 70s rows 5,094,309 ens2 0.36943
+  [T2] m14h_big seed 2 107s rows 5,094,309 ens3 0.36764
+  [T2] m14h_big seed 3 141s rows 5,094,903 ens4 0.36702
+  [T2] m14h_big seed 4 169s rows 5,098,170 ens5 0.36661
+  [T2] m14h_big seed 5 197s rows 5,099,688 ens6 0.36629
+  [T2] m14h_big seed 6 223s rows 5,097,345 ens7 0.36630
+  [T2] m14h_big seed 7 249s rows 5,095,002 ens8 0.36608
+[T2] m14h_big RMSLE 0.36608

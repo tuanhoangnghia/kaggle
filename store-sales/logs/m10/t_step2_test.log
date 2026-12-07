@@ -1,0 +1,3 @@
+[test] train store-samples 384,912 feats 55 build 20s
+  [test] seed 0 17s
+  [test] seed 1 19s

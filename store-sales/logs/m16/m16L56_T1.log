@@ -1,0 +1,9 @@
+  [T1] m16L56 seed 0 97s ens1 0.39608
+  [T1] m16L56 seed 1 194s ens2 0.38682
+  [T1] m16L56 seed 2 285s ens3 0.38446
+  [T1] m16L56 seed 3 370s ens4 0.38128
+  [T1] m16L56 seed 4 464s ens5 0.38058
+  [T1] m16L56 seed 5 536s ens6 0.38051
+  [T1] m16L56 seed 6 640s ens7 0.38009
+  [T1] m16L56 seed 7 712s ens8 0.38003
+[T1] m16L56 RMSLE 0.38003

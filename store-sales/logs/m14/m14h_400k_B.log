@@ -1,0 +1,9 @@
+  [B] m14h_400k seed 0 56s rows 12,731,664 ens1 0.39182
+  [B] m14h_400k seed 1 114s rows 12,733,413 ens2 0.38679
+  [B] m14h_400k seed 2 171s rows 12,726,978 ens3 0.38345
+  [B] m14h_400k seed 3 228s rows 12,736,350 ens4 0.38243
+  [B] m14h_400k seed 4 285s rows 12,729,189 ens5 0.38207
+  [B] m14h_400k seed 5 340s rows 12,736,647 ens6 0.38193
+  [B] m14h_400k seed 6 396s rows 12,722,556 ens7 0.38153
+  [B] m14h_400k seed 7 453s rows 12,729,783 ens8 0.38079
+[B] m14h_400k RMSLE 0.38079

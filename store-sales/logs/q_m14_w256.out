@@ -1,0 +1,7 @@
+20:10:34 done: logs/m14/m14_w256_B.log
+20:10:42 OOM retry 1: logs/m14/m14_w256_T2.log
+20:13:59 OOM retry 2: logs/m14/m14_w256_T2.log
+20:21:09 done: logs/m14/m14_w256_T2.log
+20:25:12 done: logs/m14/m14_w256_A.log
+20:29:15 done: logs/m14/m14_w256_T1.log
+QUEUE DONE

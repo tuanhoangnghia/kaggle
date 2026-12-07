@@ -1,0 +1,9 @@
+  [T1] h_1m_bs640 seed 0 47s ens1 0.39288
+  [T1] h_1m_bs640 seed 1 93s ens2 0.38616
+  [T1] h_1m_bs640 seed 2 139s ens3 0.38535
+  [T1] h_1m_bs640 seed 3 184s ens4 0.38369
+  [T1] h_1m_bs640 seed 4 229s ens5 0.38300
+  [T1] h_1m_bs640 seed 5 274s ens6 0.38317
+  [T1] h_1m_bs640 seed 6 317s ens7 0.38191
+  [T1] h_1m_bs640 seed 7 360s ens8 0.38155
+[T1] h_1m_bs640 RMSLE 0.38155

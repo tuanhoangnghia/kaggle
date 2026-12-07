@@ -17,14 +17,16 @@ python -m venv .venv                      # Python 3.12
 - Mục tiêu: vượt rank 1 trên leaderboard (RMSLE, thấp hơn là tốt hơn). Rank 1 gần nhất: amoogle 0.36294 (kiểm 02/12).
 - Tốt nhất đã nộp: `014_joint_probe9` = 0.36631. Tốt nhất chỉ dùng mô hình tự xây (không probing, không file công khai): `008_OWN3` = 0.37008.
 - Đã sẵn sàng, chưa nộp: `submissions/015_joint_probe14.csv`, dự đoán ≤ 0.36558.
-- Đang làm: probe theo ngày P15–P19 (08-29, 08-28, 08-18, 08-19, 08-26). Khi có điểm: `python src/probe_groups.py fit 016_...`.
+- 2026-12-07: đã nộp dò ngày P15–P19, nhưng lợi nhỏ (lệch theo ngày ≤ 0,03 log). Đã tạo **`submissions/031_joint_days.csv`, dự đoán ≤ 0,36336** (chính xác), chờ người dùng nộp. Không dò tiếp 11 ngày còn lại (JOURNAL 5.45). Hướng còn lại: nguồn dự báo mới khác xa (như P20).
 - 2026-12-01: notebook nơ-ron mới `rouaanaim/store-sales-neural-demand-forecasts` (`ext/pub/rouaanaim_*`), rất khác các mô hình cây (d = 0,088 tới 014). P20 (bản gốc) LB = 0,36999. Phép ghép chung → **`submissions/016_joint_neural.csv` = 0,36410 trên LB** (dự đoán ≤ 0,36413), hạng 3 ngày 02/12. 015 không nộp (JOURNAL 5.33–5.34).
+- 2026-12-03: **tốt nhất mọi loại: `029_joint_own` = 0,36346** (dò bảng + P20 + mô hình tự train mới, `probe_groups.py fit`; hạng 1 ngày 02/12: 0,36294). M19x (hai tầng + M14) = 0,37153 nhưng không thêm lợi cho hỗn hợp.
+- 2026-12-03: tự train (≥1 DL + ≥1 không-DL, không dò bảng/file công khai) tốt nhất: **`028_OWN_exact_m17x` = 0,36699** (027 = 0,36709, 025 = 0,36732). 026 = 0,36747. Điểm mô hình đơn (đo/suy ra chính xác): M11big 0,37053, M14x 0,37117, M16 0,3713, M1sel 0,37184, M17x 0,37214, M17 0,3730, M12 0,3748. Công cụ: `experiments/final_blend.py`, `lb_calib.py`; mô hình mới M14/M16/M17 (JOURNAL 5.39–5.41). Hiệu chỉnh holdout→LB đánh giá quá cao kiến trúc mới (M14: dự đoán 0,3689, thật 0,37117).
 - Từ 2026-11-24 người dùng cho phép: LB probing (`src/probe.py`, `src/probe_groups.py`) và dùng file dự báo công khai trong blend. Khi báo điểm luôn nói rõ đó là **một mô hình**, **blend mô hình tự xây**, hay **có probing / file công khai**.
 
 Chi tiết: `store-sales/PLAN.md` (kế hoạch, sự thật đã đo) và `store-sales/JOURNAL.md` (toàn bộ lập luận, mục 5.x). Log nộp bài: `store-sales/logs/submissions.csv`.
 
 ## Yêu cầu môn học
-Thầy cho phép mọi phương pháp, nhưng bài phải có **tối thiểu 1 phương pháp DL và 1 phương pháp không-DL** do nhóm tự xây. Hiện mọi mô hình tự xây (`src/models/`) đều không-DL; dự báo DL duy nhất (P20) là của notebook công khai, không tính là của nhóm.
+Thầy cho phép mọi phương pháp, nhưng bài phải có **tối thiểu 1 phương pháp DL và 1 phương pháp không-DL** do nhóm tự xây. Từ 02/12 đã đáp ứng: DL tự xây = M10, M11, M14, M16, M17, M19 (PyTorch, `src/models/`); không-DL = M1, M7, M7g (LightGBM), M12. P20 là notebook công khai, không tính là của nhóm.
 
 ## Quy tắc làm việc
 - **KHÔNG BAO GIỜ tự nộp bài.** Claude chỉ chuẩn bị file + điểm dự đoán; người dùng tự nộp rồi dán điểm lại.

@@ -1,0 +1,4 @@
+    step 2000 loss 0.1532 eval 0.40259  141s
+    step 4000 loss 0.1371 eval 0.39963  282s
+    step 6000 loss 0.1232 eval 0.41690  423s
+    step 8000 loss 0.1119 eval 0.41824  564s

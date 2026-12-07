@@ -1,0 +1,12 @@
+[B] train rows 1,905,832  feats 61  build 2s
+  seed 0 done 64s
+  seed 1 done 64s
+  seed 2 done 63s
+[B] m1_v2 RMSLE 0.38484  (zero-rule series 178)
+  top gain: dow4, mean_7, last, mean_3, dow12, mean_14, dow52, dow52_m112, store_nbr, family, d_7_28, promo_next16, dom, dow4_m28, doy
+[T2] train rows 3,103,086  feats 61  build 3s
+  seed 0 done 90s
+  seed 1 done 94s
+  seed 2 done 92s
+[T2] m1_v2 RMSLE 0.36800  (zero-rule series 121)
+  top gain: dow4, mean_7, dow12, last, mean_3, mean_14, dow52, family, store_nbr, dow52_m112, promo_rel, dom, doy, y_t364, promo_next16

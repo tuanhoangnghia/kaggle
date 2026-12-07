@@ -1,0 +1,9 @@
+  [T1] h_span seed 0 16s ens1 0.38799
+  [T1] h_span seed 1 32s ens2 0.38677
+  [T1] h_span seed 2 48s ens3 0.38617
+  [T1] h_span seed 3 63s ens4 0.38575
+  [T1] h_span seed 4 79s ens5 0.38530
+  [T1] h_span seed 5 94s ens6 0.38542
+  [T1] h_span seed 6 108s ens7 0.38429
+  [T1] h_span seed 7 121s ens8 0.38456
+[T1] h_span RMSLE 0.38456

@@ -1,0 +1,15 @@
+20:07:01 OOM retry 1: logs/m14/m14_400k_B.log
+20:15:06 OOM retry 2: logs/m14/m14_400k_B.log
+20:18:26 OOM retry 3: logs/m14/m14_400k_B.log
+20:21:45 OOM retry 4: logs/m14/m14_400k_B.log
+20:25:05 OOM retry 5: logs/m14/m14_400k_B.log
+20:28:25 OOM retry 6: logs/m14/m14_400k_B.log
+20:31:45 OOM retry 7: logs/m14/m14_400k_B.log
+20:35:03 OOM retry 8: logs/m14/m14_400k_B.log
+20:38:23 done: logs/m14/m14_400k_B.log
+20:38:43 done: logs/m14/m14_400k_T2.log
+20:39:02 OOM retry 1: logs/m14/m14_400k_A.log
+20:42:20 OOM retry 2: logs/m14/m14_400k_A.log
+20:52:05 done: logs/m14/m14_400k_A.log
+20:59:21 done: logs/m14/m14_400k_T1.log
+QUEUE DONE

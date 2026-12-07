@@ -1,0 +1,9 @@
+  [T2] m18 seed 0 66s rows 12,746,778 ens1 0.37218
+  [T2] m18 seed 1 129s rows 12,741,267 ens2 0.36887
+  [T2] m18 seed 2 191s rows 12,741,300 ens3 0.36678
+  [T2] m18 seed 3 255s rows 12,742,092 ens4 0.36634
+  [T2] m18 seed 4 318s rows 12,741,564 ens5 0.36560
+  [T2] m18 seed 5 381s rows 12,741,663 ens6 0.36519
+  [T2] m18 seed 6 445s rows 12,739,122 ens7 0.36513
+  [T2] m18 seed 7 506s rows 12,744,039 ens8 0.36502
+[T2] m18 RMSLE 0.36502

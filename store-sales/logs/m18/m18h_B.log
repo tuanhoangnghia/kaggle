@@ -1,0 +1,9 @@
+  [B] m18h seed 0 65s rows 12,731,664 ens1 0.38915
+  [B] m18h seed 1 130s rows 12,733,413 ens2 0.38583
+  [B] m18h seed 2 197s rows 12,726,978 ens3 0.38408
+  [B] m18h seed 3 263s rows 12,736,350 ens4 0.38266
+  [B] m18h seed 4 326s rows 12,729,189 ens5 0.38127
+  [B] m18h seed 5 391s rows 12,736,647 ens6 0.38139
+  [B] m18h seed 6 455s rows 12,722,556 ens7 0.38100
+  [B] m18h seed 7 522s rows 12,729,783 ens8 0.38045
+[B] m18h RMSLE 0.38045

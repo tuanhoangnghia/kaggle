@@ -1,0 +1,4 @@
+logs/m16/m16L56_B.log .venv/bin/python -I src/models/m16.py B --seeds 0,1,2,3,4,5,6,7 --L 56 --name m16L56
+logs/m16/m16L56_T2.log .venv/bin/python -I src/models/m16.py T2 --seeds 0,1,2,3,4,5,6,7 --L 56 --name m16L56
+logs/m16/m16L56_A.log .venv/bin/python -I src/models/m16.py A --seeds 0,1,2,3,4,5,6,7 --L 56 --name m16L56
+logs/m16/m16L56_T1.log .venv/bin/python -I src/models/m16.py T1 --seeds 0,1,2,3,4,5,6,7 --L 56 --name m16L56

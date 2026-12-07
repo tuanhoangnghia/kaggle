@@ -1,0 +1,8 @@
+[B15] train rows 1,944,617  feats 61  build 2s
+  seed 0 done 63s
+  seed 1 done 58s
+  seed 2 done 64s
+[B15] m1_v2 RMSLE 0.65336  (zero-rule series 249)
+  top gain: mean_7, mean_3, last, dow12, dow52, dom, dow4, promo_next16, dow52_m112, mean_14, dow12_m28, family, dow4_m28, month, doy
+[B15] m7g 74s RMSLE 0.65163
+[B15] m7 136s RMSLE 0.65252

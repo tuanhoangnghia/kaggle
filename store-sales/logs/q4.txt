@@ -1,0 +1,4 @@
+logs/m14/m14_400k_B.log .venv/bin/python -I src/models/m14.py B --seeds 0,1,2,3,4,5,6,7 --name m14_400k --n 400000 --steps 20000
+logs/m14/m14_400k_T2.log .venv/bin/python -I src/models/m14.py T2 --seeds 0,1,2,3,4,5,6,7 --name m14_400k --n 400000 --steps 20000
+logs/m14/m14h_400k_test.log .venv/bin/python -I src/models/m14.py test --seeds 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --name m14h_400k --n 400000 --steps 20000 --hurdle
+logs/m14/m14_400k_test.log .venv/bin/python -I src/models/m14.py test --seeds 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --name m14_400k --n 400000 --steps 20000

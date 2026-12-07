@@ -1,0 +1,17 @@
+  [B] m13s16 seed 0 22s ens1 0.40523
+  [B] m13s16 seed 1 41s ens2 0.39936
+  [B] m13s16 seed 2 59s ens3 0.39768
+  [B] m13s16 seed 3 77s ens4 0.39531
+  [B] m13s16 seed 4 87s ens5 0.39591
+  [B] m13s16 seed 5 109s ens6 0.39582
+  [B] m13s16 seed 6 134s ens7 0.39561
+  [B] m13s16 seed 7 156s ens8 0.39528
+  [B] m13s16 seed 8 177s ens9 0.39514
+  [B] m13s16 seed 9 198s ens10 0.39533
+  [B] m13s16 seed 10 220s ens11 0.39559
+  [B] m13s16 seed 11 242s ens12 0.39539
+  [B] m13s16 seed 12 264s ens13 0.39544
+  [B] m13s16 seed 13 285s ens14 0.39503
+  [B] m13s16 seed 14 305s ens15 0.39512
+  [B] m13s16 seed 15 324s ens16 0.39517
+[B] m13s16 RMSLE 0.39517

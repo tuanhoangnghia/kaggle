@@ -1,0 +1,9 @@
+  [T1] hx_500k_bs seed 0 45s ens1 0.38807
+  [T1] hx_500k_bs seed 1 89s ens2 0.38288
+  [T1] hx_500k_bs seed 2 131s ens3 0.38205
+  [T1] hx_500k_bs seed 3 176s ens4 0.38165
+  [T1] hx_500k_bs seed 4 219s ens5 0.38057
+  [T1] hx_500k_bs seed 5 262s ens6 0.38025
+  [T1] hx_500k_bs seed 6 307s ens7 0.38003
+  [T1] hx_500k_bs seed 7 350s ens8 0.38086
+[T1] hx_500k_bs RMSLE 0.38086

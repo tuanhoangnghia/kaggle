@@ -1,0 +1,9 @@
+  [T1] b_rf30 seed 0 55s ens1 0.38683
+  [T1] b_rf30 seed 1 106s ens2 0.38159
+  [T1] b_rf30 seed 2 149s ens3 0.38000
+  [T1] b_rf30 seed 3 192s ens4 0.37953
+  [T1] b_rf30 seed 4 235s ens5 0.37940
+  [T1] b_rf30 seed 5 277s ens6 0.37935
+  [T1] b_rf30 seed 6 321s ens7 0.37919
+  [T1] b_rf30 seed 7 361s ens8 0.37934
+[T1] b_rf30 RMSLE 0.37934

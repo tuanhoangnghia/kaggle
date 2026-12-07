@@ -1,0 +1,9 @@
+  [B] m14_w256 seed 0 37s rows 5,093,814 ens1 0.39137
+  [B] m14_w256 seed 1 70s rows 5,094,705 ens2 0.38674
+  [B] m14_w256 seed 2 98s rows 5,089,524 ens3 0.38468
+  [B] m14_w256 seed 3 127s rows 5,094,177 ens4 0.38375
+  [B] m14_w256 seed 4 157s rows 5,095,101 ens5 0.38226
+  [B] m14_w256 seed 5 185s rows 5,094,903 ens6 0.38159
+  [B] m14_w256 seed 6 214s rows 5,091,636 ens7 0.38177
+  [B] m14_w256 seed 7 246s rows 5,091,834 ens8 0.38100
+[B] m14_w256 RMSLE 0.38100

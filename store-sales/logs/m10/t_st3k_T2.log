@@ -1,0 +1,4 @@
+[T2] train store-samples 103,356 feats 55 build 5s
+  [T2] seed 0 7s ens1 0.37022
+  [T2] seed 1 7s ens2 0.36849
+[T2] t_st3k RMSLE 0.36849

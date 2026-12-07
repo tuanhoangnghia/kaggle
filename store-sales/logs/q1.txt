@@ -1,0 +1,4 @@
+logs/m16/m16_A.log .venv/bin/python -I src/models/m16.py A --seeds 0,1,2,3,4,5,6,7 --name m16
+logs/m11/h_500k_bs_B.log .venv/bin/python -I src/models/m11.py B --name h_500k_bs --head hurdle --n 500000 --steps 8000 --bs 320 --lr 3e-3 --seeds 0,1,2,3,4,5,6,7
+logs/m16/m16_T1.log .venv/bin/python -I src/models/m16.py T1 --seeds 0,1,2,3,4,5,6,7 --name m16
+logs/m11/h_500k_bs_T2.log .venv/bin/python -I src/models/m11.py T2 --name h_500k_bs --head hurdle --n 500000 --steps 8000 --bs 320 --lr 3e-3 --seeds 0,1,2,3,4,5,6,7

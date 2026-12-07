@@ -1,0 +1,9 @@
+  [B] m16 seed 0 95s ens1 0.40133
+  [B] m16 seed 1 165s ens2 0.38836
+  [B] m16 seed 2 235s ens3 0.38473
+  [B] m16 seed 3 316s ens4 0.38358
+  [B] m16 seed 4 399s ens5 0.38254
+  [B] m16 seed 5 466s ens6 0.38116
+  [B] m16 seed 6 536s ens7 0.38124
+  [B] m16 seed 7 606s ens8 0.38135
+[B] m16 RMSLE 0.38135

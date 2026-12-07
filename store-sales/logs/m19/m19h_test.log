@@ -1,0 +1,17 @@
+  stage 1 done; E sd 0.345
+  [test] m19h seed 0 96s rows 12,813,372
+  [test] m19h seed 1 151s rows 12,812,184
+  [test] m19h seed 2 206s rows 12,810,765
+  [test] m19h seed 3 261s rows 12,808,092
+  [test] m19h seed 4 314s rows 12,808,785
+  [test] m19h seed 5 368s rows 12,811,458
+  [test] m19h seed 6 424s rows 12,806,046
+  [test] m19h seed 7 476s rows 12,807,366
+  [test] m19h seed 8 530s rows 12,806,838
+  [test] m19h seed 9 587s rows 12,818,157
+  [test] m19h seed 10 638s rows 12,813,834
+  [test] m19h seed 11 693s rows 12,812,844
+  [test] m19h seed 12 747s rows 12,810,897
+  [test] m19h seed 13 799s rows 12,809,412
+  [test] m19h seed 14 853s rows 12,813,933
+  [test] m19h seed 15 908s rows 12,810,039

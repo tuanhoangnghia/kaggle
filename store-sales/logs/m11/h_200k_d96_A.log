@@ -1,0 +1,9 @@
+  [A] h_200k_d96 seed 0 38s ens1 0.40018
+  [A] h_200k_d96 seed 1 106s ens2 0.39651
+  [A] h_200k_d96 seed 2 173s ens3 0.39336
+  [A] h_200k_d96 seed 3 236s ens4 0.39230
+  [A] h_200k_d96 seed 4 296s ens5 0.39177
+  [A] h_200k_d96 seed 5 355s ens6 0.39107
+  [A] h_200k_d96 seed 6 417s ens7 0.39031
+  [A] h_200k_d96 seed 7 478s ens8 0.39086
+[A] h_200k_d96 RMSLE 0.39086
