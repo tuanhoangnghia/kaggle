@@ -1,0 +1,58 @@
+[{"stream_name":"stderr","time":8.72175544,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.721801767,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.721806619,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.721809386,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.462670442,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.462706944,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.462713113,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.462717333,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.154347572,"data":"Loaded 7 verified log1p anchor tensors, shape = (16, 1782)\n"}
+,{"stream_name":"stdout","time":12.603076356999999,"data":"{\n"}
+,{"stream_name":"stdout","time":12.603107545,"data":"  \"r23_verified_lb_036248\": {\n"}
+,{"stream_name":"stdout","time":12.603112949,"data":"    \"file\": \"submission_r23_champ_036248.csv\",\n"}
+,{"stream_name":"stdout","time":12.603116388,"data":"    \"rows\": 28512,\n"}
+,{"stream_name":"stdout","time":12.603119042,"data":"    \"zeros\": 1957,\n"}
+,{"stream_name":"stdout","time":12.603122774,"data":"    \"mean_sales\": 436.643,\n"}
+,{"stream_name":"stdout","time":12.60312658,"data":"    \"d1_mean\": 455.176,\n"}
+,{"stream_name":"stdout","time":12.603130101,"data":"    \"d16_mean\": 382.966,\n"}
+,{"stream_name":"stdout","time":12.603133604,"data":"    \"weights_3d\": [\n"}
+,{"stream_name":"stdout","time":12.60313707,"data":"      0.1244,\n"}
+,{"stream_name":"stdout","time":12.603140476,"data":"      0.7781,\n"}
+,{"stream_name":"stdout","time":12.603143751,"data":"      0.9618\n"}
+,{"stream_name":"stdout","time":12.603146902,"data":"    ],\n"}
+,{"stream_name":"stdout","time":12.603150576,"data":"    \"cond_G3\": 1.108,\n"}
+,{"stream_name":"stdout","time":12.603154143,"data":"    \"step_rmsd\": 0.013181,\n"}
+,{"stream_name":"stdout","time":12.603157642,"data":"    \"exact_pred_lb\": 0.362479,\n"}
+,{"stream_name":"stdout","time":12.603161153,"data":"    \"mc_p05\": 0.36247,\n"}
+,{"stream_name":"stdout","time":12.603164645,"data":"    \"mc_p50\": 0.36248,\n"}
+,{"stream_name":"stdout","time":12.603168063,"data":"    \"mc_p99\": 0.36249\n"}
+,{"stream_name":"stdout","time":12.603171237,"data":"  },\n"}
+,{"stream_name":"stdout","time":12.603174449,"data":"  \"r24_predicted_lb_036240\": {\n"}
+,{"stream_name":"stdout","time":12.603178176,"data":"    \"file\": \"submission_r24_champ_036240.csv\",\n"}
+,{"stream_name":"stdout","time":12.603181666,"data":"    \"rows\": 28512,\n"}
+,{"stream_name":"stdout","time":12.60318518,"data":"    \"zeros\": 1975,\n"}
+,{"stream_name":"stdout","time":12.603188749,"data":"    \"mean_sales\": 436.472,\n"}
+,{"stream_name":"stdout","time":12.603192388,"data":"    \"d1_mean\": 453.795,\n"}
+,{"stream_name":"stdout","time":12.603195909,"data":"    \"d16_mean\": 384.57,\n"}
+,{"stream_name":"stdout","time":12.6032224,"data":"    \"weights_3d\": [\n"}
+,{"stream_name":"stdout","time":12.603226775,"data":"      0.4402,\n"}
+,{"stream_name":"stdout","time":12.603245872,"data":"      -0.4002,\n"}
+,{"stream_name":"stdout","time":12.603260182,"data":"      -0.3411\n"}
+,{"stream_name":"stdout","time":12.603264228,"data":"    ],\n"}
+,{"stream_name":"stdout","time":12.603267552,"data":"    \"cond_G3\": 1.002,\n"}
+,{"stream_name":"stdout","time":12.603271095,"data":"    \"step_rmsd\": 0.007533,\n"}
+,{"stream_name":"stdout","time":12.60327489,"data":"    \"exact_pred_lb\": 0.362402,\n"}
+,{"stream_name":"stdout","time":12.603278734,"data":"    \"mc_p05\": 0.36239,\n"}
+,{"stream_name":"stdout","time":12.603282539,"data":"    \"mc_p50\": 0.3624,\n"}
+,{"stream_name":"stdout","time":12.603286593,"data":"    \"mc_p99\": 0.36241\n"}
+,{"stream_name":"stdout","time":12.603290587,"data":"  }\n"}
+,{"stream_name":"stdout","time":12.603294023,"data":"}\n"}
+,{"stream_name":"stderr","time":16.00311385,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16.003153908,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16.175291941,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16.175324981,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17.137801057,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":17.236509536,"data":"[NbConvertApp] Writing 548130 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":20.592904338,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21.551371331,"data":"[NbConvertApp] Writing 911963 bytes to __results__.html\n"}
+]

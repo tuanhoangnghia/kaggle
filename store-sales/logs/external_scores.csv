@@ -1,0 +1,11 @@
+file,lb,source
+P21_pub_truong259_r23.csv,0.36248,"truong259/store-sales-final-champion-r23-0-36248 output submission_r23_champ_036248.csv; LB claimed 'verified' by author (not submitted by us)"
+A0_pub_t259_r22_5_champ.csv,0.36272,"truong259 R23 notebook embedded anchor r22_5_champ (ANCHOR_LBS); claimed"
+A1_pub_t259_r22_5_s1_sea.csv,0.36284,"truong259 R23 notebook embedded anchor r22_5_s1_sea; claimed"
+A2_pub_t259_r22_5_s2_rpc.csv,0.36263,"truong259 R23 notebook embedded anchor r22_5_s2_rpc; claimed"
+A3_pub_t259_r22_5_s3_fxd.csv,0.36258,"truong259 R23 notebook embedded anchor r22_5_s3_fxd; claimed"
+A4_pub_t259_r23_s1_d1mp.csv,0.3625,"truong259 R23 notebook embedded anchor r23_s1_d1mp; claimed"
+A5_pub_t259_r23_s2_sf1.csv,0.36278,"truong259 R23 notebook embedded anchor r23_s2_sf1; claimed"
+A6_pub_t259_r23_s3_dow.csv,0.36276,"truong259 R23 notebook embedded anchor r23_s3_dow; claimed"
+B0_pub_t259_anchor_036701.csv,0.36701,"truong259 R14/R15/R16 notebooks embedded anchor_036701 (name = LB); claimed"
+B1_pub_t259_v75f_d62.csv,0.36752,"truong259 R14 code: 0.533*0.36701^2 + 0.467*0.36752^2 -> v75f_d62 = 0.36752; claimed"

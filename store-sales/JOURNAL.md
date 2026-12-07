@@ -697,6 +697,39 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 - **Kết quả:** chờ người dùng nộp.
 - **Bài học:** ước tính lợi của dò bảng từ holdout cũng bị phóng đại như ước tính mô hình mới. Muốn lên thêm, cần một nguồn dự báo khác xa và đủ tốt, giống P20; dò thêm nhóm nhỏ không đủ.
 
+### 5.46 Notebook công khai truong259 (R23 = 0,36248 kèm 9 anchor có điểm) → ghép affine 032
+**Thời điểm:** 07/12 tối.
+
+- **Tình huống:** người dùng hỏi điểm cao nhất và cách nhanh nhất lên hạng 1. LB đã thay đổi: hạng 1 **0,35989** (vuong sonhien), rồi 0,36060 (amoogle), 0,36068, 0,36081, 0,36084, 0,36092. Có 6 đội cùng ở mức ~0,3606, dấu hiệu của một nguồn công khai mới. Tốt nhất của nhóm vẫn là 029 = 0,36346 (031 chưa nộp, ≤ 0,36336).
+- **Quan sát:**
+  - Tác giả công khai **truong259** đăng ~27 notebook (06–07/12).
+  - Notebook `store-sales-final-champion-r23-0-36248` cho output `submission_r23_champ_036248.csv`, LB 0,36248 (tác giả ghi "verified", #2 ngày 06/12). Notebook còn **nhúng 7 tensor log1p (16×1782) kèm điểm LB**: 0,36272 / 0,36284 / 0,36263 / 0,36258 / 0,36250 / 0,36278 / 0,36276.
+  - Các notebook R14/R15/R16 nhúng thêm `anchor_036701` (0,36701) và `v75f_d62` (0,36752, suy ra từ dòng công thức trong code).
+  - Tôi giải mã bằng `ast` (không chạy code notebook) ra `submissions/A0–A6_*`, `B0–B1_*`, `P21_pub_truong259_r23.csv`. Điểm ghi ở file mới `logs/external_scores.csv`, tách khỏi log nộp bài.
+- **Kiểm tính nhất quán [tính chính xác]:** R23 = A0 + (0,127; 0,775; 0,959)·(A1−A0, A2−A0, A3−A0), phần dư rms 0,0004; trọng số tác giả công bố là 0,124; 0,778; 0,962. Điểm suy ra từ 4 anchor = **0,36248**, khớp điểm "verified". Nếu R23 thật sự đã được nộp kiểm thì điểm các anchor đúng.
+- **Khoảng cách [tính chính xác]:** d(R23, 029) = 0,053; d(R23, P20) = 0,084. Rất khác các file của nhóm, nên ghép có lợi lớn: chỉ 0,6·R23 + 0,4·029 đã cho 0,36194.
+- **Phép ghép chung (`probe_groups.py fit`, 43 file + 19 nhóm dò) [tính chính xác nếu điểm công bố đúng]:**
+  - w ≥ 0: 0,36152
+  - w ≥ −0,2: 0,36090
+  - **w ≥ −0,3: 0,36083** (tổng |w| = 12,6; MC làm tròn điểm ±5e-6: p99 0,36085)
+  - w ≥ −0,5: 0,36079
+  - Thêm 4 mô hình tự xây chưa nộp với điểm giải từ 024–026: chỉ lợi 0,00002, bỏ.
+  - Code: `fit <name> [lo]` cho phép trọng số âm. Công thức MSE vẫn đúng với mọi trọng số affine có tổng 1. Việc cắt log1p < 0 về 0 chỉ làm giảm lỗi (truth ≥ 0), nên PRED vẫn là cận trên.
+- **Ép 0:** sau phép ghép, 032 chỉ có 758 ô bằng 0 (R23 có 1.957, 008 có 2.032). Tôi đặt 0 cho 1.230 ô mà **cả** quy tắc ép 0 của 008 (mục 5.25) lẫn R23 đều cho 0. Giá trị cũ ở đó rất nhỏ (log trung bình 0,017), nên lợi tối đa 0,00005, chỉ khi truth = 0 [ước đoán].
+- **Quyết định:** đề xuất nộp `submissions/032_joint_t259.csv`, PRED ≤ 0,36083. Nếu điểm khớp, tức là xác nhận các điểm truong259 công bố, và 032 vào khoảng hạng 5. Chọn cận −0,3 thay vì −0,5: thêm 0,00004 không đáng để tổng |w| tăng từ 12,6 lên 17,4 (nhạy hơn với sai số điểm công bố).
+- **Bước sau (ước đoán):** khoảng cách tới hạng 1 tính theo MSE là 0,36083² − 0,35989² ≈ 0,00068.
+  - Proxy giá trị dò = n·(trung bình lệch 029−R23 trong nhóm)²/N. Tổng proxy: mọi nhóm hàng 0,00058; mọi cửa hàng 0,00027; mọi ngày 0,00012.
+  - Đã tạo 5 file dò có proxy cao nhất chưa dò: LINGERIE (1,1e-4), cửa hàng 18 (8,2e-5), LIQUOR,WINE,BEER (5e-5), SEAFOOD (4,4e-5), ngày 20/08 (4,2e-5). Đó là `probe_20…24`; `probe_groups.py make` hỗ trợ thêm tag `S<store>`.
+  - Lợi thật có lẽ ≈ 0,0001–0,0002 MSE, tức 032 đi tới ~0,3605–0,3606. **Không đủ lên hạng 1** nếu không có thêm nguồn mới (theo dõi notebook truong259 và các notebook mới).
+- **Dự đoán ghi trước:** 032 ≤ 0,36083 [tính chính xác, với giả định điểm công bố đúng]. Mỗi file dò "trung tính" ~0,37375 / 0,37233 / 0,3775.
+- **Kết quả (08/12):** 032 **LB = 0,36087**, **trượt** 0,00004 (ngoài cả p99 làm tròn 0,36085).
+  - Phân tích [tính chính xác nếu điểm công bố đúng]: bản trước khi ép 0 có PRED ∈ [0,360825; 0,360835]. Vậy bước ép 0 **làm MSE tăng** 2,2–3,6e-5, thay vì giảm tới 3,9e-5 như kỳ vọng. Nghĩa là Σ 2·v·truth / N ≈ 6–7,5e-5: ở một phần trong 1.230 ô, truth > 0.
+  - Khả năng khác: một điểm công bố của truong259 lệch nhẹ. Một con số không tách được hai nguyên nhân.
+  - Ghép lại có 032 (44 file, cận −0,3): PRED ≤ 0,36079, chỉ lợi 0,00008, **không nộp riêng**. Chờ điểm 5 file dò `probe_20…24` rồi ghép một lần.
+  - Bảng LB 08/12: 0,36087 
+- **Bài học (thêm):** đừng gắn một bước heuristic chưa đo (ép 0) vào một file có điểm "tính chính xác": nó làm mất tính cận trên. Nên tách thành hai file, hoặc để phép ghép tự học hướng đó.
+- **Bài học:** nguồn lợi lớn nhất lại đến từ việc theo dõi notebook công khai mới (lần trước P20, lần này truong259). Nên quét notebook theo ngày chạy mỗi lần bắt đầu phiên. Điểm LB tác giả công bố có thể kiểm chéo nội bộ (anchor ↔ file tổng hợp) trước khi tin.
+
 ---
 
 ## 6. Theo dõi độ chính xác của dự đoán
@@ -730,6 +763,7 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 | cand_m19x | ước đoán | 0,3708–0,3722 | 0,37153 | ✓ |
 | Lợi của 5 lượt dò ngày (mục 5.32) | ước đoán | 0,0002–0,0004 MSE | 0,00012 (008) / 0,00007 (029) | ✗ (quá lạc quan) |
 | 031_joint_days | tính chính xác (cận trên) | ≤ 0,36336 | | chờ nộp |
+| 032_joint_t259 | tính chính xác (cận trên, nếu điểm công bố của truong259 đúng) | ≤ 0,36083 | 0,36087 | ✗ (lệch 0,00004; bước ép 0 thêm sau phép ghép làm hại) |
 
 - **Công thức: 4/4 lần kiểm trực tiếp đúng** (thêm 012_LBW_all ngày 24/11) (B0, B1, 008_OWN3). Trước 18/11 tôi từng nói "3/3" là đếm nhầm, vì lần đó tôi tưởng là hỗn hợp B2 nhưng thực ra là M1v2. Con số 3/3 hiện tại là đúng.
 - **Ước đoán điểm mô hình mới: 3/5.** Hai lần sai đều rơi vào giai đoạn còn lỗi dữ liệu; sau khi sửa, 3/3 lần gần nhất đều trúng.

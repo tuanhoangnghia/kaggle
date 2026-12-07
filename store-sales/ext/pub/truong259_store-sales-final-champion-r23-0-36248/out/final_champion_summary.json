@@ -1,0 +1,40 @@
+{
+  "r23_verified_lb_036248": {
+    "file": "submission_r23_champ_036248.csv",
+    "rows": 28512,
+    "zeros": 1957,
+    "mean_sales": 436.643,
+    "d1_mean": 455.176,
+    "d16_mean": 382.966,
+    "weights_3d": [
+      0.1244,
+      0.7781,
+      0.9618
+    ],
+    "cond_G3": 1.108,
+    "step_rmsd": 0.013181,
+    "exact_pred_lb": 0.362479,
+    "mc_p05": 0.36247,
+    "mc_p50": 0.36248,
+    "mc_p99": 0.36249
+  },
+  "r24_predicted_lb_036240": {
+    "file": "submission_r24_champ_036240.csv",
+    "rows": 28512,
+    "zeros": 1975,
+    "mean_sales": 436.472,
+    "d1_mean": 453.795,
+    "d16_mean": 384.57,
+    "weights_3d": [
+      0.4402,
+      -0.4002,
+      -0.3411
+    ],
+    "cond_G3": 1.002,
+    "step_rmsd": 0.007533,
+    "exact_pred_lb": 0.362402,
+    "mc_p05": 0.36239,
+    "mc_p50": 0.3624,
+    "mc_p99": 0.36241
+  }
+}

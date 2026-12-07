@@ -13,9 +13,10 @@ python -m venv .venv                      # Python 3.12
 - Kaggle CLI / MCP cần token ở `~/.kaggle/access_token` (không có trong repo). Đặt `PYTHONIOENCODING=utf-8` để tránh lỗi encoding.
 - `kaggle competitions submit` chạy được; `kaggle competitions submissions` lỗi HTTP 400 → đọc điểm qua MCP.
 
-## Mục tiêu & trạng thái (cập nhật 2026-12-01)
-- Mục tiêu: vượt rank 1 trên leaderboard (RMSLE, thấp hơn là tốt hơn). Rank 1 gần nhất: amoogle 0.36294 (kiểm 02/12).
-- Tốt nhất đã nộp: `014_joint_probe9` = 0.36631. Tốt nhất chỉ dùng mô hình tự xây (không probing, không file công khai): `008_OWN3` = 0.37008.
+## Mục tiêu & trạng thái (cập nhật 2026-12-07)
+- Mục tiêu: vượt rank 1 trên leaderboard (RMSLE, thấp hơn là tốt hơn). Rank 1 gần nhất: vuong sonhien **0.35989** (kiểm 07/12; #2 amoogle 0.36060, ~6 đội ở 0.3606–0.3609).
+- **2026-12-07: `submissions/032_joint_t259.csv` LB = 0,36087** (dự đoán ≤ 0,36083, trượt 0,00004 do bước ép 0 thêm sau phép ghép); hiện ghi dưới đội "Dean Martin", hạng 6 ngày 08/12. Ghép lại có 032: ≤ 0,36079 (chưa nộp, chờ điểm probe_20…24). Dùng notebook công khai truong259 (R23 = 0,36248 + 9 anchor nhúng kèm điểm LB, giải mã ra `submissions/A*_pub_t259_*`, `B*_…`, điểm ở `logs/external_scores.csv`) + ghép affine `probe_groups.py fit <name> -0.3`. Đã tạo 5 file dò `probe_20…24` (LINGERIE, cửa hàng 18, LIQUOR, SEAFOOD, ngày 20/08; `probe_groups.py make` hỗ trợ tag `S<store>`). JOURNAL 5.46. Mỗi phiên: quét notebook mới theo ngày chạy (`search_notebooks` sortBy DateRun).
+- Tốt nhất đã nộp: `029_joint_own` = 0.36346. Tốt nhất chỉ dùng mô hình tự xây (không probing, không file công khai): `008_OWN3` = 0.37008.
 - Đã sẵn sàng, chưa nộp: `submissions/015_joint_probe14.csv`, dự đoán ≤ 0.36558.
 - 2026-12-07: đã nộp dò ngày P15–P19, nhưng lợi nhỏ (lệch theo ngày ≤ 0,03 log). Đã tạo **`submissions/031_joint_days.csv`, dự đoán ≤ 0,36336** (chính xác), chờ người dùng nộp. Không dò tiếp 11 ngày còn lại (JOURNAL 5.45). Hướng còn lại: nguồn dự báo mới khác xa (như P20).
 - 2026-12-01: notebook nơ-ron mới `rouaanaim/store-sales-neural-demand-forecasts` (`ext/pub/rouaanaim_*`), rất khác các mô hình cây (d = 0,088 tới 014). P20 (bản gốc) LB = 0,36999. Phép ghép chung → **`submissions/016_joint_neural.csv` = 0,36410 trên LB** (dự đoán ≤ 0,36413), hạng 3 ngày 02/12. 015 không nộp (JOURNAL 5.33–5.34).
