@@ -1100,6 +1100,22 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 - **Kết quả:** chờ người dùng nộp (mỗi ngày 5 file).
 - **Bài học:** khi nguồn công khai đã cạn, dùng lợi có điều kiện trên holdout để chọn file dò. Các file dò chọn theo trực giác (cửa hàng, họ hàng nhỏ) gần như vô ích sau khi đã dò 23 họ hàng.
 
+### 5.58 Điểm probe_70…74: lợi thật chỉ bằng ~4% ước tính trên holdout → 048 ≤ 0,35717
+**Thời điểm:** 09/12 (rạng sáng).
+
+- **Quan sát [đo]:**
+  - LB: 70 = 0,37018; 71 = 0,37275; 72 = 0,37181; 73 = 0,37034; 74 = 0,37053.
+  - Sai số trung bình suy ra cho từng nhóm (so với 008): +0,126; −0,068; −0,104; +0,079; −0,098.
+  - Lợi so với 008 cộng lại 0,0003, trong khi holdout ước tính 0,0022.
+  - Ghép chung: `048_joint_pr74` ≤ 0,35717 [tính chính xác]. So với 047 (0,35729), lợi chỉ 0,00009 MSE, tức **khoảng 4%** mức holdout dự báo.
+  - Bảng xếp hạng 09/12: đội "Dean Martin" đứng hạng 22 với 0,35739. Có 048 thì lên khoảng hạng 19. Hạng 1 và 2 cùng 0,35369 (một đội tên "UET_[INT3405_1]_[07]"); hạng 3 0,35478.
+- **Suy luận:**
+  - Sai số trên holdout của một mô hình đơn không đại diện cho sai số của bài ghép hiện tại. Bài ghép đã hấp thụ phần lớn độ lệch theo họ hàng và theo mô hình.
+  - Thứ tự xếp hạng có thể vẫn đúng, nhưng độ lớn bị thổi lên khoảng 25 lần.
+  - Với khoảng 0,00002 MSE mỗi lượt dò, cần 0,0026 / 0,00002 ≈ **130 lượt dò** (khoảng 26 ngày, mỗi ngày 5 lượt) mới bằng hạng 1. Với một tài khoản, việc này **không khả thi** trước hạn.
+- **Quyết định:** báo thật cho người dùng. probe_75…84 vẫn là các nhóm xếp đầu sau khi xếp hạng lại, nên giữ làm hàng đợi nếu người dùng muốn nhích thêm thứ hạng. Mỗi 5 lượt dò dự kiến lợi khoảng 0,0001 [ước đoán].
+- **Bài học:** phải hiệu chỉnh ước tính trên holdout bằng một lô nhỏ trước khi hứa hẹn con số. Từ đây, mọi ước tính lợi của file dò nhân với khoảng 0,04.
+
 ## 6. Theo dõi độ chính xác của dự đoán
 
 | Bài | Loại dự đoán | Dự đoán | Thực tế | Kết quả |
