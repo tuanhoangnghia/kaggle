@@ -1,0 +1,15 @@
+logs/m20/bins_A_full.log: [A] m20_bins RMSLE 0.38429
+logs/m20/bins_T2_full.log: [T2] m20_bins RMSLE 0.36648
+logs/m20/zinb_A_full.log: [A] m20_zinb RMSLE 0.38313
+logs/m20/zinb_T2_full.log: [T2] m20_zinb RMSLE 0.36610
+logs/m23/tw_A.log: phi 1.562; mean Jensen correction 0.0724
+logs/m23/tw_A.log: [A] m23_tweedie RMSLE 0.39473 (log1p(mu) without correction 0.40875)
+logs/m23/tw_test.log: phi 1.578; mean Jensen correction 0.0727
+TESTDONE m23_tweedie
+logs/m22/zinb_A.log: [A] m22_zinb RMSLE 0.38500
+TESTDONE m20_zinb_s16
+logs/m24/A.log: phi 1.199; mean Jensen correction 0.0541
+logs/m24/A.log: [A] m24 RMSLE 0.39170
+logs/m24/test.log: phi 1.204; mean Jensen correction 0.0540
+TESTDONE m24
+TESTDONE m22_zinb

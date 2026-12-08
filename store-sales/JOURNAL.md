@@ -730,7 +730,197 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 - **Bài học (thêm):** đừng gắn một bước heuristic chưa đo (ép 0) vào một file có điểm "tính chính xác": nó làm mất tính cận trên. Nên tách thành hai file, hoặc để phép ghép tự học hướng đó.
 - **Bài học:** nguồn lợi lớn nhất lại đến từ việc theo dõi notebook công khai mới (lần trước P20, lần này truong259). Nên quét notebook theo ngày chạy mỗi lần bắt đầu phiên. Điểm LB tác giả công bố có thể kiểm chéo nội bộ (anchor ↔ file tổng hợp) trước khi tin.
 
----
+### 5.47 Người khác tạo nguồn mạnh bằng cách nào: đọc mã truong259
+**Thời điểm:** 08/12.
+
+- **Tình huống:** người dùng hỏi vì sao không tìm hiểu người khác làm gì để tự tạo nguồn như vậy, thay vì chờ notebook công khai. Lời phê bình đúng: từ 5.33 tới 5.46 tôi coi file công khai là "may mắn" để ghép, chưa phân tích cách họ tạo ra nó.
+- **Cách làm:** giải mã (zlib/base64, không chạy) các script nhúng trong 27 notebook `ext/pub/t259_src`. Bản giải mã nằm ở scratchpad, không đưa vào repo.
+- **Quan sát [đọc mã]:**
+  - **Không có mô hình đơn nào vượt trội.** Mô hình đơn tốt nhất của họ là PatchTST-XL, CV 0,37980, ngang M11 của mình (trung bình 4 cửa sổ 0,3797).
+  - **Họ có độ rộng:** 66 mô hình thuộc 5 họ:
+    - cây MinMax theo nhóm hàng + hurdle (ExtraTrees, XGB, CatBoost);
+    - DL chuỗi (PatchTST, Transformer xuyên cửa hàng, BiGRU, DLinear, TCN);
+    - **mô hình phân phối đếm** (ZINB, softmax 17/25 lớp đếm, Tweedie/Poisson, quantile), dự báo E[log1p Y], tức tối ưu Bayes cho RMSLE;
+    - tuyến tính theo từng chuỗi trong 1.782 chuỗi (EWMA ridge, Bayes thứ bậc, Fourier ridge, Holt-Winters);
+    - chế độ chỉ dữ liệu 2017.
+  - **Cách xếp chồng:** trọng số xếp chồng theo nhóm horizon (ngày 1 / 2–7 / 8–15 / 16), học trên 3 cửa sổ backtest. Mỗi hướng mới được trừ trung bình theo ngày, để không mang thêm lệch ngày.
+  - **Mỗi vòng:** nộp, rồi tối ưu chính xác 2D/3D bằng công thức LB, giống công thức 3.1 của mình.
+- **Đường đi của họ [số họ ghi trong mã]:**
+  - 0,36752 → 0,36674 (R10) → 0,36541 (R15.5).
+  - 0,36521 → 0,36434 → 0,36423, nhờ mô hình đếm.
+  - ZINB 0,36384 → … → 0,36272 → 0,36248.
+  - Tổng khoảng 0,0043 qua khoảng 10 vòng. Bước nhảy lớn nhất đến từ **họ mô hình đếm**, loại mà mình **chưa có**: grep `tweedie|poisson|zinb` trong `src/models` không ra gì.
+- **Suy luận [ước đoán]:** lợi thế của họ là số lượng hướng khác biệt đã được đo trên LB, chứ không phải mô hình giỏi hơn. Phần này mình tự làm được, và nó vừa giúp LB vừa giúp hỗn hợp tự train (môn học). Tuy vậy 032 đã chứa các anchor của họ, nên mô hình mới của mình chỉ có lợi ở phần khác cả với họ. Lợi kỳ vọng mỗi họ mới thật sự khác: 0,0002–0,0008 RMSLE trong phép ghép chung. Cần khoảng 0,001 để lên hạng 1.
+- **Đề xuất (chờ người dùng):**
+  1. Mô hình phân phối đếm (ZINB/NB trên mạng M11, dự báo E[log1p Y]).
+  2. Tuyến tính/ETS theo từng chuỗi (CPU, chạy song song).
+  3. Xếp chồng theo nhóm horizon trên 4 cửa sổ.
+  
+  Mỗi mô hình nộp riêng một lần để đo, rồi ghép chung.
+
+### 5.48 M20: đầu ra phân phối (bins / ZINB) trên M11 → mô hình đơn tốt nhất của nhóm trên holdout
+**Thời điểm:** 08/12.
+
+- **Tình huống:** người dùng duyệt kế hoạch 5.47 và yêu cầu cách tốt nhất, nhanh nhất để lên hạng 1.
+- **Mô hình [code `src/models/m20.py`]:** giữ nguyên đặc trưng, thân mạng và cách lấy mẫu của M11; chỉ thay đầu ra.
+  - `bins`: softmax trên 49 khoảng log1p (khoảng 0 = đúng bằng 0, độ rộng 0,25). Huấn luyện bằng cross-entropy với nhãn "two-hot". Dự báo = Σ p·tâm khoảng.
+  - `zinb`: NLL của negative binomial có lạm phát 0, trên doanh số gốc. Dự báo = E[log1p Y], cộng chính xác trên các số đếm.
+  - Hai đầu ra cùng tối ưu cho RMSLE, nhưng thiên lệch quy nạp khác hẳn hồi quy MSE trên log1p.
+- **Đo [holdout, cấu hình M11 cỡ lớn: 500k mẫu, 8k bước, bs 320, lr 3e-3]:**
+  - Với 2 seed: bins A 0,38592 / T2 0,36880; zinb 0,38766 / 0,36751; M11 cùng 2 seed: 0,39473 / 0,37122.
+  - Với 8 seed: **bins A 0,38429 / T2 0,36648; zinb A 0,38313 / T2 0,36610.** M11 8 seed: 0,38780 / 0,36940; M14x: 0,38529 / 0,36498.
+- **Lợi trong hỗn hợp [đo, in-sample, 2 seed, trên 9 mô hình tự train]:**
+  - A: lợi 0,00061 MSE (bins, trọng số 0,28); 0,00068 (cả hai).
+  - T2: ~0.
+  - d tới hỗn hợp: 0,07–0,09.
+- **Trộn theo khoảng ngày dự báo [đo, LOWO 4 cửa sổ]:** 0,37553–0,37593 so với trọng số chung 0,37557. **Không lợi** → bỏ.
+- **File test [16 seed]:**
+  - `cand_m20_bins.csv`: d tới 032 = 0,099; tới M11big64 = 0,066; trung bình log thấp hơn 032 0,020.
+  - `cand_m20_zinb.csv`: d tới 032 = 0,090; tới bins = 0,056.
+- **Kịch bản ghép chung [tính chính xác theo điểm giả định, `experiments/scenario_fit.py`, cận −0,3; hiện tại 0,36079]:**
+  - bins LB 0,369 / 0,370 / 0,371 / 0,372 / 0,373 → 0,35865 / 0,35937 / 0,35994 / 0,36036 / 0,36064.
+  - zinb riêng LB 0,369 / 0,370 / 0,371 → 0,35984 / 0,36035 / 0,36066.
+  - Hạng 1: 0,35989. Vượt được nếu bins ≤ ~0,3709.
+  - Trường hợp xấu nhất, M20 không có thông tin mới so với 032: bins ≈ 0,3744.
+- **Dự đoán ghi trước [ước đoán]:** bins 0,3695–0,3725 (giữa 0,3708); zinb 0,3690–0,3720 (giữa 0,3703). Cách suy: theo quan hệ holdout→LB của M11, nới rộng vì bài học M14 (holdout đánh giá quá cao kiến trúc mới).
+- **Quyết định:** đề xuất nộp bins rồi zinb. Đồng thời train M22 (thân M14 + đầu ra phân phối, `src/models/m22.py`) và giao cho agent M21 (tuyến tính theo từng chuỗi, CPU).
+- **Kết quả [LB]:** zinb **0,37095** ✓ (trong khoảng); bins **0,37395** ✗ (kém hơn khoảng, sát mức "không có thông tin mới" 0,3744).
+- **Thông tin mới so với 032 [tính chính xác]:** c = (S032² + d² − LB²)/2.
+  - zinb: c = +0,00040 (c/d² = 0,049).
+  - bins: c = +0,00011 (0,011).
+  - M11big64: c ≈ 0, vì nó đã nằm trong tổ hợp.
+- **Ghép chung 033 (46 file, cận −0,3) [tính chính xác]:** ≤ **0,36065**, chỉ lợi 0,00014 so với 0,36079. zinb nhận trọng số +0,24; bins ~0. File `033_joint_m20.csv`, chưa đề xuất nộp: gộp cùng các nguồn đang chờ rồi nộp một lần.
+- **Bài học:**
+  1. Holdout lại đánh giá quá cao kiến trúc mới. Bins tốt hơn zinb trên A nhưng kém hẳn trên LB.
+  2. Thước đo đúng là c/d² so với file tốt nhất. Hàm mất mát NB (đếm) mang thông tin mới; bins thì không.
+  3. Nhiễu seed chỉ chiếm ~5% d², nên tăng seed lợi ít. Tôi đã ước quá cao lợi này lúc đầu.
+  4. Để lên hạng 1 cần thêm ~0,00055 MSE, tức nhiều mô hình kiểu zinb, khác nhau.
+  5. *(Cập nhật 5.49: 036 LB = 0,36037, hạng 2.)* Đã dừng các luồng bins; chạy M22 zinb (thân M14), thêm 32 seed zinb, và M23 (LightGBM Tweedie, không-DL).
+
+### 5.49 M21 (ridge theo chuỗi, empirical Bayes; agent viết) → LB 0,37940, lợi rất nhỏ
+**Thời điểm:** 08/12.
+
+- **M21 [đo, holdout]:** A 0,40974 / B 0,39299 / T1 0,39668 / T2 0,37174.
+  - Trộn với 0,5 M1 + 0,5 M11: trọng số 0,09, lợi 0,00015 MSE.
+  - Hỏng ở nhóm đồ dùng học tập (mùa tựu trường theo khuyến mãi). Bỏ nhóm này thì trọng số 0,19.
+  - Dữ liệu làm sạch (chuỗi 0 dài, ngày cả nhóm hàng = 0, gãy chế độ) là yếu tố chính: B 0,432 → 0,389.
+- **Kiểm thước đo holdout c/d² (so với hỗn hợp 9 mô hình tự train):**
+  - zinb: A 0,37 / T2 0,03; bins: 0,30 / 0,10. Trên LB lại là zinb 0,049 so với bins 0,011.
+  - **Holdout không xếp hạng được giá trị trên LB**, phóng đại khoảng 7 lần. Chỉ đo được bằng nộp.
+- **`cand_m21x` (M21, riêng nhóm học tập lấy từ 032) [LB]: 0,37940** ✗. Kém hơn mức "không thông tin" 0,3777, tức c = −0,00063 (hướng ngược).
+- **Ghép 034 [tính chính xác]:** ≤ **0,36060** (từ 0,36065); M21x nhận trọng số −0,07.
+- **M23 (LightGBM Tweedie p = 1,3 trên đặc trưng M1, hiệu chỉnh Jensen; `src/models/m23.py`) [LB]: 0,37745** ✗ (dự đoán 0,3735–0,3765). Mức "không thông tin" là 0,37604 → c < 0.
+  - Holdout A (1 seed): 0,39473. Không hiệu chỉnh Jensen: 0,40875.
+  - Ghép 035 [tính chính xác]: ≤ **0,36048**; M23 trọng số −0,17, M20 zinb +0,25.
+  - Cả M21 và M23 đều có c < 0 với 032: hướng "rời xa mô hình cây/tuyến tính của nhóm" là hướng tốt. Phép ghép affine khai thác được hướng này.
+- **Đo 4 mô hình cũ chưa từng nộp (không train thêm) [LB]:**
+
+  | Mô hình | Điểm LB | Mức "không thông tin" | c |
+  |---|---|---|---|
+  | M13s16 | 0,37793 | 0,37756 | < 0 |
+  | M6 CatBoost | 0,37508 | 0,37338 | < 0 |
+  | M15 ridge | 0,38301 | 0,38173 | < 0 |
+  | M2 ridge | 0,38646 | 0,38556 | < 0 |
+
+  Cả 4 đều kém hơn mức "không thông tin" một chút, tức c < 0, giống M21/M23.
+- **Ghép 036 [tính chính xác]:** ≤ **0,36036** (từ 0,36048). Trọng số: M6 −0,15, M15 −0,04, M13 +0,02, M2 −0,01. File `036_joint_old4.csv`, d tới 032 = 0,018, không có bước ép 0 sau phép ghép. **Đề xuất nộp để chốt hạng** (hạng 2 bảng 07/12 là 0,36060). **Kết quả [LB]: 0,36037** ✓ (sai số làm tròn, p99 0,36038) → **hạng 2** trên LB.
+- **Dò `probe_20…24` [LB]:** LINGERIE 0,37319; S18 0,37140; LIQUOR 0,37489; SEAFOOD 0,37181; 20/08 0,37683.
+  - Độ lệch (thật − 008): SEAFOOD +0,079, S18 +0,062, LIQUOR −0,047, LINGERIE +0,023, 20/08 +0,016.
+  - **Ghép 037 [tính chính xác]: ≤ 0,36009** (từ 0,36036). Đợt dò này lợi gấp đôi 4 lượt mô hình.
+  - Còn thiếu 0,00014 MSE để lên hạng 1.
+- **Chọn nhóm dò tiếp:**
+  - Proxy "độ bất đồng giữa các nguồn" và proxy "lệch lịch sử trên holdout" đều **không dự đoán được** độ lệch thật của PR20–24 (SEAFOOD proxy thấp nhưng lệch lớn; LIQUOR ngược lại).
+  - Vì vậy chọn theo lý do cấu trúc:
+    - ngày 16/08 (khuyến mãi bất thường);
+    - S25 (cửa hàng mùa biển);
+    - S52 (mở 2017);
+    - S44 (lệch lịch sử lớn nhất);
+    - MEATS.
+  - File `probe_25…29` [ước đoán, mỗi file ~0,0000–0,0001 MSE].
+- **Kết quả PR25–29 [LB]:** 0,37729 / 0,37257 / 0,37325 / 0,37223 / 0,37307.
+  - Độ lệch: 16/08 +0,006; S25 −0,016; **S52 −0,062**; S44 +0,006; MEATS +0,028.
+  - **038 [tính chính xác]: ≤ 0,36004** (từ 0,36009). Còn thiếu 0,00011 MSE.
+  - Lý do cấu trúc chỉ trúng 1/5 (S52). Ngày 16/08 gần như không lệch: cách sửa khuyến mãi hiện tại đã đúng.
+- **Đợt tiếp:** đồ tươi còn lại (`probe_30…34`: POULTRY, PRODUCE, BREAD/BAKERY, EGGS, PREPARED FOODS). Lý do: hai nhóm đồ tươi đã dò (SEAFOOD, MEATS) đều bị dự báo thấp.
+- **Kết quả PR30–34 [LB]:** POULTRY 0,37533 / PRODUCE 0,37398 / BREAD 0,37400 / EGGS 0,37425 / PREPARED 0,37439.
+  - Độ lệch: **POULTRY −0,065**, PRODUCE −0,010, BREAD −0,010, EGGS −0,021, PREPARED −0,027.
+  - Đồ tươi **không** lệch cùng chiều; giả thuyết "đồ tươi bị dự báo thấp" sai.
+  - **039 [tính chính xác]: ≤ 0,35994**, cách hạng 1 (0,35989) chỉ 0,00005.
+  - Đã tạo `probe_35…39` (BEVERAGES, GROCERY I, FROZEN FOODS, PERSONAL CARE, CELEBRATION) để dùng nếu M22/M24 chưa đủ.
+- **M24 (LightGBM Tweedie trên đặc trưng M11, `src/models/m24.py`) [LB]: 0,37434**, gần đúng mức "không thông tin" 0,37431. Ghép: 0,35994 → 0,35993.
+- **M22 zinb (thân M14 + đầu ra ZINB, `src/models/m22.py`, 16 seed) [LB]: 0,37025** (dự đoán 0,3701–0,3716 ✓) → **mô hình đơn tốt nhất của nhóm** (M11big 0,37053).
+- **Ghép 041 [tính chính xác]: ≤ 0,35986** (p99 làm tròn 0,35988) < hạng 1 ngày 07/12 (0,35989). M22 nhận trọng số +0,19. File `041_joint_m22.csv`, không có bước ép 0. → **Đề xuất nộp.**
+- **Kiểm "có phải do thứ tự không" [tính chính xác]:** trên nền 029, 9 mô hình mới của nhóm lợi 0,00048; 10 file truong259 lợi 0,00214. Sau khi đã có file truong259, mô hình của nhóm vẫn lợi 0,00046.
+  - Vậy không phải do thứ tự. File của họ là đầu ra của 66 mô hình cộng nhiều vòng đo trên LB; mỗi mô hình của mình chỉ mang thông tin của 1 lượt nộp.
+- **Tự train (môn học):** `042_OWN_exact_m22.csv` ≤ **0,36673** [tính chính xác], từ 0,36699. Trọng số chính: M11big64 0,36, M17x 0,23, M22 zinb 0,23.
+- **Đánh giá:** mỗi mô hình mới chỉ thêm 0,00005–0,00015. Còn thiếu ~0,0005 MSE để lên hạng 1, nên cần nhiều lượt nộp nữa (mô hình đếm mới + dò bảng).
+
+
+### 5.50 Phiên đêm 07→08/12: tạo hàng loạt file để nộp (mô hình đếm mới + 30 file dò)
+**Thời điểm:** 07/12 20:00 → 08/12 sáng. Người dùng yêu cầu "đẻ ra thật nhiều cái có ích", chưa nộp, chỉ ước lượng trước.
+
+- **Tình huống:** 041 ≤ 0,35986 (chưa nộp), hạng 1 07/12 là 0,35989. Mỗi lượt nộp gần đây chỉ lợi 0,00003–0,00015. Vì vậy cần nhiều lượt nộp mang thông tin mới.
+- **Việc đã làm (mọi file nằm trong `submissions/`, đã ghi vào `logs/submissions.csv` trước khi nộp):**
+  1. **Dò bảng:**
+     - Vector có cấu trúc `probe_40…49` (lastyear, promo, typeC, level_x_h, typeD, cityQuito, typeB, promo_x_h, trend_x_h, low). Mỗi file là 008 + 0,3·v; v được xây bằng `experiments/vec_probes.py` và chọn theo giá trị tương tự trên holdout. Bổ sung `probe_65…69`: typeE, level, typeA, cityGuayaquil, dormant.
+     - 5 họ hàng cuối `probe_50…54` (BABY CARE, BOOKS, HARDWARE, PET SUPPLIES, PLAYERS) → sau đợt này đã đủ cả 33 họ hàng.
+     - 10 cửa hàng `probe_55…64` (S20, S21, S22, S29, S42, S53 là các cửa hàng mở muộn; S45, S47, S3, S49 là cửa hàng lớn).
+     - `probe_groups.py` thêm chế độ `vec` (tag `V<name>`, n = Σv²; vẫn chính xác vì v được cắt để 008 + 0,3v ≥ 0).
+  2. **Mô hình đếm mới (tự train):**
+
+     | File | Loại | Mô hình | d tới 032 | LB ước đoán |
+     |---|---|---|---|---|
+     | `cand_m20_nb` | DL | M20 + NB | 0,092 | 0,3713–0,3735 |
+     | `cand_m20_poisson` | DL | M20 + Poisson | 0,113 | 0,3767–0,3804 |
+     | `cand_m20_zinb_x` | DL | M20 zinb, thêm đặc trưng | 0,091 | 0,3711–0,3733 |
+     | `cand_m20_zinb17` | DL | M20 zinb, chỉ train trên 2017 | 0,113 | 0,3767–0,3800 |
+     | `cand_m22_nb` | DL | M22 + NB | 0,088 | 0,3705–0,3725 |
+     | `cand_m22_poisson` | DL | M22 + Poisson | 0,114 | 0,3770–0,3802 |
+     | `cand_m22_zinb17` | DL | M22 zinb, chỉ train trên 2017 | 0,105 | 0,3747–0,3788 |
+     | `cand_m25_zinb` | DL | M25 = thân CNN chuỗi của M16 + ZINB, mới (`src/models/m25.py`) | 0,090 | 0,3710–0,3731 |
+     | `cand_m25_nb` | DL | M25 + NB | 0,090 | 0,3709–0,3730 |
+     | `cand_m25_zinb_L56` | DL | M25, chuỗi đầu vào 56 ngày | 0,091 | 0,3712–0,3734 |
+     | `cand_m25_zinb17` | DL | M25, chỉ train trên 2017 | 0,115 | 0,3772–0,3805 |
+     | `cand_m23_poisson` | không-DL | LightGBM Poisson, đặc trưng M1 | 0,108 | 0,3753–0,3813 |
+     | `cand_m23_tw15` | không-DL | Tweedie p = 1,5 | 0,102 | 0,3738–0,3800 |
+     | `cand_m23_tw_recent` | không-DL | Tweedie, train từ 06/2016 | 0,102 | 0,3738–0,3818 |
+
+     | `cand_m22_zinb_w256` | DL | M22 zinb, độ rộng 256 | 0,087 | 0,3704–0,3724 |
+     | `cand_m22_bins` | DL | M22 + bins | 0,088 | 0,3704–0,3724 |
+     | `cand_m22_poisson17` | DL | M22 Poisson, chỉ train trên 2017 | 0,118 | 0,3782–0,3829 |
+     | `cand_m20_poisson17` | DL | M20 Poisson, chỉ train trên 2017 | 0,117 | 0,3778–0,3815 |
+
+     Ghi chú: ở `cand_m23_poisson`, hiệu chỉnh Jensen ban đầu dùng phương sai Poisson với φ = 8,5, khiến hiệu chỉnh trung bình 0,22 và d tới 032 lên 0,265 (rõ là sai). Đã đổi sang dùng phương sai Tweedie đã ước lượng (φ 1,578, p 1,3); hiệu chỉnh trung bình còn 0,072.
+  3. **M26 ETS (Holt-Winters theo chuỗi, `src/models/m26.py`) [đo, holdout A]:** 0,520; dùng tham số chung tốt nhất cũng chỉ 0,500 (mô hình cây khoảng 0,38). **Bỏ, không tạo file nộp.** Không có khuyến mãi và ngày lễ thì quá yếu để nhận trọng số.
+- **Cách ước lượng (`experiments/night_eval.py`) [ước đoán]:**
+  - LB² = 0,36087² + d²(1 − 2q). q = c/d² được hiệu chỉnh trên 10 mô hình tự train đã có điểm: phân vị 10/50/90 = −0,053 / −0,015 / +0,043.
+  - Ước lượng thứ hai neo vào file đã có điểm gần nhất.
+  - Lợi trong phép ghép chung được tính bằng `scenario_fit.solve` tại từng mức LB giả định. Kết quả theo từng file dao động 0 → 0,0006 (có trường hợp 0,0016), tức là **phụ thuộc hoàn toàn vào việc điểm thật lệch khỏi dự đoán của phép ghép**.
+  - Thực tế các lần trước: mỗi mô hình mới lợi 0,00003–0,00014. Đó là kỳ vọng hợp lý nhất.
+- **Khoảng cách giữa các file mới [đo]:**
+  - Cụm M20 ZINB/NB, M25 ZINB/NB/L56 gần như trùng nhau (d 0,023–0,032): thân CNN chuỗi không khác thân M11 trên đầu ra.
+  - Khác biệt nhất: hai bản đầu ra Poisson (0,07–0,08 tới mọi file) và M22 chỉ train trên 2017.
+- **Quyết định, thứ tự nộp đề xuất [ước đoán]:**
+  1. **041_joint_m22** trước: chốt hạng 1 (≤ 0,35986, tính chính xác).
+  2. **10 mô hình khác biệt nhất:** m22_poisson17, m20_poisson, m22_poisson, m22_zinb17, m20_zinb17, m22_bins, m23_poisson, m23_tw_recent, m23_tw15, m25_zinb.
+  3. **35 file dò:** probe_35…69.
+  4. **9 file gần trùng (nếu còn lượt):** m20_poisson17, m25_zinb17, m22_nb, m22_zinb_w256, m20_zinb_x, m25_nb, m25_zinb_L56, m20_nb.
+
+  Sau mỗi đợt, chạy `probe_groups.py fit 04x_... -0.3`.
+
+  Lợi ước đoán của cả đợt: mô hình 0,0002–0,0006, dò bảng 0,0004–0,0008, tức điểm ghép khoảng **0,3588–0,3594**. Độ tin thấp; các lần trước, dự đoán lợi thường quá lạc quan 2–3 lần.
+
+  Không tự nộp.
+- **Kết quả sáng 08/12 [LB]:**
+  - **041 = 0,35987** ✓ (dự đoán ≤ 0,35986, làm tròn p99 0,35988). Thấp hơn hạng 1 ngày 07/12 (0,35989).
+  - 10 mô hình: m25_zinb 0,37087; m22_bins 0,37115; m22_zinb17 0,37497; m23_tw_recent 0,37569; m23_tw15 0,37583; m20_zinb17 0,37721; m23_poisson 0,37779; m22_poisson 0,38012; m20_poisson 0,38027; m22_poisson17 0,38126. 9/10 nằm trong khoảng ước đoán; m25 tốt hơn cận dưới 0,00013.
+- **Ghép 043 [tính chính xác]: ≤ 0,35927** (Monte Carlo làm tròn: p50 0,35927, p99 0,35929), **lợi 0,0006 so với 041**.
+  - Lợi lớn hơn mọi đợt trước: hai bản Poisson (−0,22 / −0,16) và M23 Tweedie/Poisson (+0,14 / +0,13) mở ra hướng mới. Ước đoán đêm qua (0,0002–0,0006 cho phần mô hình) chạm cận trên.
+  - Trọng số mạnh tay: 041 +1,5 (chạm cận), tổng |w| = 11,7. Công thức vẫn chính xác; rủi ro làm tròn đã tính trong p99.
+  - File `043_joint_night10.csv`, d tới 041 = 0,020, không có bước hậu xử lý. → **Đề xuất nộp.**
+- **Bài học:**
+  - Đổi đầu ra (ZINB → NB → Poisson) tạo khác biệt nhiều hơn đổi thân mạng (M11 → CNN chuỗi).
+  - Ước lượng lợi trước khi nộp chỉ cho được khoảng rộng; con số thật chỉ có sau khi nộp.
 
 ## 6. Theo dõi độ chính xác của dự đoán
 
@@ -761,6 +951,12 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
 | 028_OWN_exact_m17x | tính chính xác (cận trên) | ≤ 0,36700 | 0,36699 | ✓ |
 | 029_joint_own | tính chính xác (cận trên) | ≤ 0,36349 | 0,36346 | ✓ |
 | cand_m19x | ước đoán | 0,3708–0,3722 | 0,37153 | ✓ |
+| cand_m20_bins | ước đoán | 0,3695–0,3725 | 0,37395 | ✗ (holdout đánh giá quá cao) |
+| cand_m20_zinb | ước đoán | 0,3690–0,3720 | 0,37095 | ✓ |
+| cand_m21x | ước đoán | 0,3755–0,3778 | 0,37940 | ✗ (c < 0) |
+| cand_m23_tweedie | ước đoán | 0,3735–0,3765 | 0,37745 | ✗ (c < 0) |
+| cand_m13s16 / m6 / m15 / m2 | ước đoán (mức "không thông tin" ± 5%) | 0,3759–0,3792 / 0,3721–0,3746 / 0,3797–0,3837 / 0,3832–0,3879 | 0,37793 / 0,37508 / 0,38301 / 0,38646 | ✓ ✗ ✓ ✓ |
+| 036_joint_old4 | tính chính xác (cận trên) | ≤ 0,36036 | 0,36037 | ✓ (làm tròn) |
 | Lợi của 5 lượt dò ngày (mục 5.32) | ước đoán | 0,0002–0,0004 MSE | 0,00012 (008) / 0,00007 (029) | ✗ (quá lạc quan) |
 | 031_joint_days | tính chính xác (cận trên) | ≤ 0,36336 | | chờ nộp |
 | 032_joint_t259 | tính chính xác (cận trên, nếu điểm công bố của truong259 đúng) | ≤ 0,36083 | 0,36087 | ✗ (lệch 0,00004; bước ép 0 thêm sau phép ghép làm hại) |

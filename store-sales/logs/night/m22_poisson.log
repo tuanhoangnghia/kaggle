@@ -1,0 +1,8 @@
+  [test] m22_poisson seed 0 172s rows 12,813,372
+  [test] m22_poisson seed 1 323s rows 12,812,184
+  [test] m22_poisson seed 2 467s rows 12,810,765
+  [test] m22_poisson seed 3 686s rows 12,808,092
+  [test] m22_poisson seed 4 828s rows 12,808,785
+  [test] m22_poisson seed 5 970s rows 12,811,458
+  [test] m22_poisson seed 6 1166s rows 12,806,046
+  [test] m22_poisson seed 7 1315s rows 12,807,366

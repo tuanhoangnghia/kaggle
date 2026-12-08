@@ -1,0 +1,9 @@
+  [A] m20_zinb seed 0 105s ens1 0.39355
+  [A] m20_zinb seed 1 240s ens2 0.38766
+  [A] m20_zinb seed 2 312s ens3 0.38534
+  [A] m20_zinb seed 3 384s ens4 0.38488
+  [A] m20_zinb seed 4 459s ens5 0.38365
+  [A] m20_zinb seed 5 552s ens6 0.38379
+  [A] m20_zinb seed 6 624s ens7 0.38305
+  [A] m20_zinb seed 7 694s ens8 0.38313
+[A] m20_zinb RMSLE 0.38313

@@ -1,0 +1,6 @@
+bins_A_full.log: [A] m20_bins RMSLE 0.38429
+zinb_A_full.log: [A] m20_zinb RMSLE 0.38313
+TESTDONE bins
+bins_T2_full.log: [T2] m20_bins RMSLE 0.36648
+zinb_T2_full.log: [T2] m20_zinb RMSLE 0.36610
+TESTDONE zinb

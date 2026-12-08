@@ -1,0 +1,8 @@
+  [test] m22_zinb_w256 seed 0 190s rows 12,813,372
+  [test] m22_zinb_w256 seed 1 350s rows 12,812,184
+  [test] m22_zinb_w256 seed 2 504s rows 12,810,765
+  [test] m22_zinb_w256 seed 3 657s rows 12,808,092
+  [test] m22_zinb_w256 seed 4 812s rows 12,808,785
+  [test] m22_zinb_w256 seed 5 1023s rows 12,811,458
+  [test] m22_zinb_w256 seed 6 1171s rows 12,806,046
+  [test] m22_zinb_w256 seed 7 1321s rows 12,807,366

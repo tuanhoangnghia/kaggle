@@ -1,0 +1,16 @@
+  [test] m22_zinb seed 0 161s rows 12,813,372
+  [test] m22_zinb seed 1 352s rows 12,812,184
+  [test] m22_zinb seed 2 526s rows 12,810,765
+  [test] m22_zinb seed 3 705s rows 12,808,092
+  [test] m22_zinb seed 4 888s rows 12,808,785
+  [test] m22_zinb seed 5 1067s rows 12,811,458
+  [test] m22_zinb seed 6 1228s rows 12,806,046
+  [test] m22_zinb seed 7 1376s rows 12,807,366
+  [test] m22_zinb seed 8 1513s rows 12,806,838
+  [test] m22_zinb seed 9 1665s rows 12,818,157
+  [test] m22_zinb seed 10 1857s rows 12,813,834
+  [test] m22_zinb seed 11 2042s rows 12,812,844
+  [test] m22_zinb seed 12 2198s rows 12,810,897
+  [test] m22_zinb seed 13 2285s rows 12,809,412
+  [test] m22_zinb seed 14 2587s rows 12,813,933
+  [test] m22_zinb seed 15 2720s rows 12,810,039

@@ -1,0 +1,9 @@
+  [A] m22_zinb seed 0 114s rows 12,791,130 ens1 0.38951
+  [A] m22_zinb seed 1 250s rows 12,791,427 ens2 0.38692
+  [A] m22_zinb seed 2 410s rows 12,785,619 ens3 0.38613
+  [A] m22_zinb seed 3 585s rows 12,790,800 ens4 0.38528
+  [A] m22_zinb seed 4 738s rows 12,788,886 ens5 0.38486
+  [A] m22_zinb seed 5 835s rows 12,789,216 ens6 0.38441
+  [A] m22_zinb seed 6 917s rows 12,787,665 ens7 0.38480
+  [A] m22_zinb seed 7 1024s rows 12,788,787 ens8 0.38500
+[A] m22_zinb RMSLE 0.38500

@@ -1,0 +1,5 @@
+[test] train rows 3,296,691 feats 61 build 10s
+  seed 0 done 963s
+  seed 1 done 722s
+  seed 2 done 1305s
+  phi 0.806; mean Jensen correction 0.0566

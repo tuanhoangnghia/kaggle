@@ -1,0 +1,8 @@
+m20_nb: d to base = 0.0850; mean diff (cand-base) = -0.0095
+   if LB 0.372: t*=0.53 -> mix 0.36983
+   if LB 0.376: t*=0.32 -> mix 0.37154
+   if LB 0.380: t*=0.11 -> mix 0.37242
+   if LB 0.385: t*=0.00 -> mix 0.37254
+   if LB 0.390: t*=0.00 -> mix 0.37254
+   if LB 0.400: t*=0.00 -> mix 0.37254
+/home/hoanghia@aims.internal/kaggle/store-sales/submissions/cand_m20_nb.csv

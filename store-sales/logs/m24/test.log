@@ -1,0 +1,5 @@
+[test] rows 6,412,098 feats 90 build 6s
+  seed 0 551s
+  seed 1 443s
+  seed 2 561s
+  phi 1.204; mean Jensen correction 0.0540

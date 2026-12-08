@@ -12,7 +12,9 @@ Usage:
   python src/probe_groups.py fit <out_name> [lo]                  -> joint fit with all scored probes
      + files in logs/external_scores.csv (LB claimed by public notebooks, not submitted by us).
      lo < 0 allows affine (negative) weights: MSE formula stays exact for any w with sum 1;
-     clipping log1p < 0 only lowers the error, so PRED is still an upper bound."""
+     clipping log1p < 0 only lowers the error, so PRED is still an upper bound.
+  python src/probe_groups.py vec <k_start> <name1> ...            -> probe files for logs/probe_vectors/<name>.npy
+     (v is clipped so that 008 + EPS*v >= 0 and saved back, so the formula stays exact; n = sum v^2)."""
 import math, sys
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -25,7 +27,11 @@ S008 = 0.37008
 
 def ftag(f): return f.replace(" ", "_").replace(",", "").replace("/", "")[:20]
 
+VEC = ROOT / "logs" / "probe_vectors"     # V<name> probes: arbitrary real vector v (test order of load_test)
+
 def group_mask(t, tag, tag2fam):
+    """0/1 mask for family / day / store tags; real-valued vector for V<name> tags (file = 008 + EPS*v)."""
+    if tag[0] == "V": return np.load(VEC / f"{tag[1:]}.npy")
     if tag.startswith("D20"): return t.date.dt.strftime("%Y-%m-%d").values == tag[1:]
     if tag[0] == "S" and tag[1:].isdigit(): return t.store_nbr.values == int(tag[1:])
     return t.family.values == tag2fam[tag]
@@ -39,7 +45,7 @@ def scored_groups(t):
     for f_, s in zip(log.file, log.lb.astype(float)):
         tag = f_[9:-4]
         m = group_mask(t, tag, tag2fam)
-        n = m.sum(); out.append((tag, m, (EPS**2*n - N*(s**2 - S008**2)) / (2*EPS)))
+        n = float(np.sum(np.asarray(m, float) ** 2)); out.append((tag, m, (EPS**2*n - N*(s**2 - S008**2)) / (2*EPS)))
     return out
 
 def fit(name, lo=0.0):
@@ -74,6 +80,12 @@ def fit(name, lo=0.0):
 if __name__ == "__main__":
     if sys.argv[1] == "fit":
         fit(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0.0)
+    elif sys.argv[1] == "vec":
+        t = load_test(); ids = t.id.values; base = read_log1p(ROOT/"submissions"/BASE, ids)
+        for k, nm in enumerate(sys.argv[3:], int(sys.argv[2])):
+            v = np.load(VEC / f"{nm}.npy").astype(float)
+            v = np.maximum(v, -base / EPS); np.save(VEC / f"{nm}.npy", v)
+            print(write_sub(base + EPS*v, f"probe_{k:02d}_V{nm}", ids).name, "  sum v^2", round(float(v @ v), 1))
     elif sys.argv[1] == "make":
         t = load_test(); ids = t.id.values; base = read_log1p(ROOT/"submissions"/BASE, ids)
         tag2fam = {ftag(f): f for f in sorted(set(t.family.values))}

@@ -1,0 +1,103 @@
+groups 34; files 66; lo -0.3; joint optimum PRED <= 0.35927  (correction gain 0.00069, sum|w| 11.69)
+  rounding MC p05/p50/p99: [0.35926 0.35927 0.35929]
+  +1.500 041_joint_m22.csv
+  +1.056 029_joint_own.csv
+  +0.859 024_OWN_m17_mix.csv
+  +0.623 008_OWN3_holdoutw.csv
+  +0.525 003_B1_groupmix.csv
+  -0.300 S2a_B0_d16_school.csv
+  -0.300 012_LBW_all.csv
+  -0.300 013_LBW_probe5.csv
+  -0.300 014_joint_probe9.csv
+  -0.300 028_OWN_exact_m17x.csv
+  -0.300 cand_m1sel.csv
+  -0.300 026_OWN_lbformula2.csv
+  -0.300 025_OWN_lbformula.csv
+  -0.300 A0_pub_t259_r22_5_champ.csv
+  -0.300 016_joint_neural.csv
+  +0.284 A1_pub_t259_r22_5_s1_sea.csv
+  -0.279 S2b_B0_d16_fam7.csv
+  -0.268 036_joint_old4.csv
+  -0.237 P20_pub_rouaanaim_neural.csv
+  +0.233 001_B0.csv
+  -0.216 cand_m20_poisson.csv
+  -0.203 027_OWN_exact.csv
+  -0.161 cand_m22_poisson.csv
+  +0.138 009_OWN4_allsel_holdoutw.csv
+  +0.136 cand_m23_tw15.csv
+  -0.133 cand_m14x_400k.csv
+  +0.127 cand_m23_poisson.csv
+  +0.123 cand_m11_plain.csv
+  -0.116 032_joint_t259.csv
+  -0.109 cand_m22_bins.csv
+  +0.105 cand_m22_zinb17.csv
+  +0.104 B1_pub_t259_v75f_d62.csv
+  -0.089 cand_m22_poisson17.csv
+  +0.082 cand_m25_zinb.csv
+  -0.077 011_OWN6_v3_zr365.csv
+  +0.066 017_OWN_dl.csv
+  +0.063 cand_m24.csv
+  +0.055 cand_m11_hurdle.csv
+  -0.054 cand_m23_tweedie.csv
+  +0.050 cand_m20_bins.csv
+  +0.044 cand_m23_tw_recent.csv
+  -0.043 cand_m10_dl.csv
+  -0.043 cand_m17x.csv
+  -0.043 A2_pub_t259_r22_5_s2_rpc.csv
+  +0.042 cand_m1v2.csv
+  -0.041 cand_m7.csv
+  +0.037 B0_pub_t259_anchor_036701.csv
+  -0.035 cand_m19x.csv
+  -0.034 A3_pub_t259_r22_5_s3_fxd.csv
+  -0.034 cand_m20_zinb.csv
+  -0.034 A6_pub_t259_r23_s3_dow.csv
+  +0.033 cand_m6_lbm.csv
+  -0.032 A4_pub_t259_r23_s1_d1mp.csv
+  -0.025 P21_pub_truong259_r23.csv
+  -0.025 cand_m1.csv
+  +0.014 cand_m1b.csv
+  +0.014 cand_m2_lbm.csv
+  -0.012 cand_m20_zinb17.csv
+  +0.012 cand_m13s16.csv
+  +0.008 020_OWN_m11big64.csv
+  +0.007 cand_m15_a100.csv
+  +0.005 cand_m21x.csv
+  -0.002 A5_pub_t259_r23_s2_sf1.csv
+  +0.001 cand_m22_zinb.csv
+  +0.001 002_B0_d16.csv
+  -0.001 cand_m7g.csv
+  shift +0.1091  BEAUTY
+  shift +0.0406  HOME_AND_KITCHEN_II
+  shift +0.0374  GROCERY_II
+  shift +0.0362  LINGERIE
+  shift -0.0329  MAGAZINES
+  shift +0.0281  AUTOMOTIVE
+  shift -0.0267  S18
+  shift +0.0265  SCHOOL_AND_OFFICE_SU
+  shift +0.0252  LIQUORWINEBEER
+  shift -0.0243  LADIESWEAR
+  shift +0.0242  PREPARED_FOODS
+  shift +0.0208  POULTRY
+  shift -0.0153  D2017-08-20
+  shift +0.0150  S52
+  shift +0.0135  MEATS
+  shift +0.0117  EGGS
+  shift -0.0102  HOME_CARE
+  shift -0.0101  DAIRY
+  shift +0.0082  HOME_APPLIANCES
+  shift +0.0082  D2017-08-16
+  shift +0.0080  BREADBAKERY
+  shift +0.0076  S44
+  shift -0.0066  SEAFOOD
+  shift -0.0063  S25
+  shift +0.0058  HOME_AND_KITCHEN_I
+  shift -0.0048  DELI
+  shift +0.0029  LAWN_AND_GARDEN
+  shift +0.0027  CLEANING
+  shift +0.0023  D2017-08-18
+  shift -0.0019  D2017-08-19
+  shift -0.0014  D2017-08-28
+  shift -0.0012  D2017-08-29
+  shift +0.0007  PRODUCE
+  shift -0.0006  D2017-08-26
+043_joint_night10.csv

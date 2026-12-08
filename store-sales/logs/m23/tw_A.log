@@ -1,0 +1,4 @@
+[A] train rows 3,247,489 feats 61 build 4s
+  seed 0 done 164s
+  phi 1.562; mean Jensen correction 0.0724
+[A] m23_tweedie RMSLE 0.39473 (log1p(mu) without correction 0.40875)

@@ -1,0 +1,9 @@
+  [A] m20_bins seed 0 74s ens1 0.38974
+  [A] m20_bins seed 1 156s ens2 0.38592
+  [A] m20_bins seed 2 257s ens3 0.38541
+  [A] m20_bins seed 3 319s ens4 0.38413
+  [A] m20_bins seed 4 387s ens5 0.38391
+  [A] m20_bins seed 5 461s ens6 0.38402
+  [A] m20_bins seed 6 543s ens7 0.38404
+  [A] m20_bins seed 7 610s ens8 0.38429
+[A] m20_bins RMSLE 0.38429

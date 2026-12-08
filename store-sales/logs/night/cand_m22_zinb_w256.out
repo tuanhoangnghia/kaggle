@@ -1,0 +1,8 @@
+m22_zinb_w256: d to base = 0.0805; mean diff (cand-base) = +0.0127
+   if LB 0.372: t*=0.53 -> mix 0.37008
+   if LB 0.376: t*=0.30 -> mix 0.37176
+   if LB 0.380: t*=0.07 -> mix 0.37250
+   if LB 0.385: t*=0.00 -> mix 0.37254
+   if LB 0.390: t*=0.00 -> mix 0.37254
+   if LB 0.400: t*=0.00 -> mix 0.37254
+/home/hoanghia@aims.internal/kaggle/store-sales/submissions/cand_m22_zinb_w256.csv

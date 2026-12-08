@@ -1,0 +1,8 @@
+  [test] m22_nb seed 0 216s rows 12,813,372
+  [test] m22_nb seed 1 404s rows 12,812,184
+  [test] m22_nb seed 2 653s rows 12,810,765
+  [test] m22_nb seed 3 920s rows 12,808,092
+  [test] m22_nb seed 4 1104s rows 12,808,785
+  [test] m22_nb seed 5 1279s rows 12,811,458
+  [test] m22_nb seed 6 1604s rows 12,806,046
+  [test] m22_nb seed 7 1762s rows 12,807,366
