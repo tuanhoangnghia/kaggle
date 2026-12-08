@@ -1114,6 +1114,7 @@ Mỗi mục theo cùng một khung: **Tình huống → Quan sát → Suy luận
   - Thứ tự xếp hạng có thể vẫn đúng, nhưng độ lớn bị thổi lên khoảng 25 lần.
   - Với khoảng 0,00002 MSE mỗi lượt dò, cần 0,0026 / 0,00002 ≈ **130 lượt dò** (khoảng 26 ngày, mỗi ngày 5 lượt) mới bằng hạng 1. Với một tài khoản, việc này **không khả thi** trước hạn.
 - **Quyết định:** báo thật cho người dùng. probe_75…84 vẫn là các nhóm xếp đầu sau khi xếp hạng lại, nên giữ làm hàng đợi nếu người dùng muốn nhích thêm thứ hạng. Mỗi 5 lượt dò dự kiến lợi khoảng 0,0001 [ước đoán].
+- **Kết quả:** **048 = 0,35718 trên LB** (dự đoán ≤ 0,35717, lệch 0,00001, vẫn trong khoảng làm tròn p99 0,35719).
 - **Bài học:** phải hiệu chỉnh ước tính trên holdout bằng một lô nhỏ trước khi hứa hẹn con số. Từ đây, mọi ước tính lợi của file dò nhân với khoảng 0,04.
 
 ## 6. Theo dõi độ chính xác của dự đoán
