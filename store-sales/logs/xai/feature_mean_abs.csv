@@ -1,0 +1,62 @@
+feature,mean_abs,group
+dow4,0.7375942311986676,Cùng thứ trong tuần
+mean_7,0.6931208751938612,Mức gần đây
+last,0.19082366763520614,Mức gần đây
+mean_3,0.1478487683521315,Mức gần đây
+dow52,0.10711619071367758,Cùng thứ trong tuần
+dow12,0.09362090664815684,Cùng thứ trong tuần
+mean_14,0.08856583193314764,Mức gần đây
+promo_next16,0.08391012312961516,Khuyến mãi
+promo_t,0.05163699363974983,Khuyến mãi
+promo_rel,0.043586042636981265,Khuyến mãi
+dow,0.0321012947369858,"Lịch, ngày lễ, giá dầu"
+dom,0.03083890013982191,"Lịch, ngày lễ, giá dầu"
+family,0.029276168336576633,Biến phân loại
+store_nbr,0.023987467703260358,Biến phân loại
+y_t364,0.022353004246907955,Cùng kỳ năm trước
+fam_mean14,0.021707839801125083,Cửa hàng / họ hàng
+ly_win7,0.020876553692677643,Cùng kỳ năm trước
+promo_tm1,0.016079742089189088,Khuyến mãi
+dow52_m112,0.012106135286575469,Cùng thứ trong tuần
+doy,0.012041921447673496,"Lịch, ngày lễ, giá dầu"
+dow4_m28,0.011709266772742873,Cùng thứ trong tuần
+promo_tp1,0.011486540017628069,Khuyến mãi
+age,0.011155669502514695,Hoạt động bán
+promo_14,0.009974872875201267,Khuyến mãi
+mean_28,0.00969540829448363,Mức gần đây
+d_7_28,0.006518305724609669,Mức gần đây
+since_sale,0.006321012995775915,Hoạt động bán
+dow12_m28,0.0057420181117379425,Cùng thứ trong tuần
+d_28_112,0.0052079333555194555,Mức gần đây
+level_vs_ly,0.004896758723220377,Cùng kỳ năm trước
+zeros_56,0.004614479569879473,Hoạt động bán
+std_28,0.0043585640740098274,Mức gần đây
+oil_t,0.004155676525997972,"Lịch, ngày lễ, giá dầu"
+mean_56,0.0040808460235044405,Mức gần đây
+after_pay,0.0035902260398972224,"Lịch, ngày lễ, giá dầu"
+std_7,0.0035774316699889053,Mức gần đây
+zeros_14,0.003425612471407334,Hoạt động bán
+month,0.003405703513301907,"Lịch, ngày lễ, giá dầu"
+oil_ch28,0.0032311016280658173,"Lịch, ngày lễ, giá dầu"
+std_112,0.003179348890079362,Mức gần đây
+store_trend,0.0031020788423703617,Cửa hàng / họ hàng
+mean_112,0.0030332400784881105,Mức gần đây
+h,0.002965985658580596,"Lịch, ngày lễ, giá dầu"
+ly_change16,0.0029482141321453713,Cùng kỳ năm trước
+ly_mean28,0.0027540900827182535,Cùng kỳ năm trước
+payday,0.002732269468321692,"Lịch, ngày lễ, giá dầu"
+hol_nat,0.002696437417503369,"Lịch, ngày lễ, giá dầu"
+promo_56,0.0022934737853645237,Khuyến mãi
+store_mean14,0.0014845232782132167,Cửa hàng / họ hàng
+hol_any_p1,0.0014816339476460588,"Lịch, ngày lễ, giá dầu"
+city,0.0014578396890534855,Biến phân loại
+cluster,0.0014135694012061093,Biến phân loại
+additional,0.0011102429328149134,"Lịch, ngày lễ, giá dầu"
+hol_any_m1,0.0007389297711804953,"Lịch, ngày lễ, giá dầu"
+state,0.0003804513520979266,Biến phân loại
+type,0.00013030649412259756,Biến phân loại
+hol_loc,8.833052508280561e-05,"Lịch, ngày lễ, giá dầu"
+bridge,6.84673903176152e-05,"Lịch, ngày lễ, giá dầu"
+event,6.652698564890346e-05,"Lịch, ngày lễ, giá dầu"
+workday,1.9297364430365454e-05,"Lịch, ngày lễ, giá dầu"
+hol_reg,3.344337171316865e-06,"Lịch, ngày lễ, giá dầu"

@@ -16,6 +16,13 @@ python -m venv .venv                      # Python 3.12
 ## Mục tiêu & trạng thái (cập nhật 2026-12-07)
 - Mục tiêu: vượt rank 1 trên leaderboard (RMSLE, thấp hơn là tốt hơn). Rank 1 gần nhất: vuong sonhien **0.35989** (kiểm 07/12; #2 amoogle 0.36060, ~6 đội ở 0.3606–0.3609).
 - **2026-12-07: `submissions/032_joint_t259.csv` LB = 0,36087** (dự đoán ≤ 0,36083, trượt 0,00004 do bước ép 0 thêm sau phép ghép); hiện ghi dưới đội "Dean Martin", hạng 6 ngày 08/12. Ghép lại có 032: ≤ 0,36079 (chưa nộp, chờ điểm probe_20…24). Dùng notebook công khai truong259 (R23 = 0,36248 + 9 anchor nhúng kèm điểm LB, giải mã ra `submissions/A*_pub_t259_*`, `B*_…`, điểm ở `logs/external_scores.csv`) + ghép affine `probe_groups.py fit <name> -0.3`. Đã tạo 5 file dò `probe_20…24` (LINGERIE, cửa hàng 18, LIQUOR, SEAFOOD, ngày 20/08; `probe_groups.py make` hỗ trợ tag `S<store>`). JOURNAL 5.46. Mỗi phiên: quét notebook mới theo ngày chạy (`search_notebooks` sortBy DateRun).
+- **2026-12-08 (tối, JOURNAL 5.52–5.53): tốt nhất mọi loại `044_joint_pub2` = 0,35845** (dự đoán ≤ 0,35846). Hạng 1 nhảy lên 0,35369 do hàng loạt đội mới tạo trong ngày. Lợi đến từ 23 file công khai **đã biết điểm**, lấy điểm từ trang Code sắp theo Public Score hoặc từ tên file (`logs/external_scores_pub2.csv`, `submissions/pub2/`, `experiments/pub_pilot.py`). `probe_groups.py fit` tự đọc mọi `logs/external_scores_*.csv`. API và Meta Kaggle không có điểm notebook của cuộc thi này. Kiểm anchor bằng trị riêng của Gram suy ra; file output đặt tên theo điểm có thể là file trộn (markbquant). Bước tiếp: lấy thêm điểm notebook ngoài top 20 trên trang Code, rồi nộp `probe_35…69`.
+- **2026-12-08 (khuya, JOURNAL 5.54–5.56):**
+  - 045 = **0,35804** (dự đoán ≤ 0,35803).
+  - **Tốt nhất: `046_joint_pub3b` = 0,35739** (dự đoán ≤ 0,35740).
+  - **Chuyển máy: đọc `store-sales/HANDOFF.md` trước.** File này gồm cách cài, phương pháp, quy trình lấy anchor, các bẫy và việc tiếp theo.
+  - Bẫy: điểm trên trang Code là Best Score, thường thuộc phiên bản cũ, nên phải tải output đúng phiên bản (`logs/code_page_best_versions.csv`, MCP `versionNumber`).
+  - Kiểm PSD chung toàn bộ anchor bằng `experiments/pub3_joint_psd.py`.
 - **2026-12-08 (đêm, JOURNAL 5.50): đã tạo sẵn để nộp:**
   - 18 file mô hình tự train mới `cand_m2x_*`. Ước lượng điểm qua `experiments/night_eval.py`.
   - 35 file dò `probe_35…69`: 33/33 họ hàng, 14 cửa hàng, 15 vector `V*`.

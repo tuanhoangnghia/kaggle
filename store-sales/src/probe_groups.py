@@ -53,6 +53,8 @@ def fit(name, lo=0.0):
     log = pd.read_csv(ROOT/"logs"/"submissions.csv"); log = log[log.lb.notna() & ~log.file.str.startswith("probe_")]
     ext = ROOT/"logs"/"external_scores.csv"
     if ext.exists(): log = pd.concat([log[["file", "lb"]], pd.read_csv(ext)[["file", "lb"]]])
+    for extra in sorted((ROOT/"logs").glob("external_scores_*.csv")):     # more public anchors (e.g. _pub2)
+        log = pd.concat([log[["file", "lb"]], pd.read_csv(extra)[["file", "lb"]]])
     names = list(log.file); S = log.lb.values.astype(float)
     P = [read_log1p(ROOT/"submissions"/n, ids) for n in names]; K = dist_matrix(P)**2
     p8 = read_log1p(ROOT/"submissions"/BASE, ids)

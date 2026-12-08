@@ -5,3 +5,8 @@ __pycache__/
 
 # CatBoost training artifacts
 store-sales/catboost_info/
+
+# Large / scratch data (not needed on other machines)
+store-sales/ext/meta_kaggle/
+store-sales/ext/pub3_latest/
+.playwright-mcp/

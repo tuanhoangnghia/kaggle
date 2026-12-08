@@ -1,0 +1,61 @@
+[{"stream_name":"stdout","time":16.800266526,"data":"/kaggle/input/store-sales-time-series-forecasting/oil.csv\n"}
+,{"stream_name":"stdout","time":16.800360589,"data":"/kaggle/input/store-sales-time-series-forecasting/sample_submission.csv\n"}
+,{"stream_name":"stdout","time":16.800386636,"data":"/kaggle/input/store-sales-time-series-forecasting/holidays_events.csv\n"}
+,{"stream_name":"stdout","time":16.800393742,"data":"/kaggle/input/store-sales-time-series-forecasting/stores.csv\n"}
+,{"stream_name":"stdout","time":16.800399448,"data":"/kaggle/input/store-sales-time-series-forecasting/train.csv\n"}
+,{"stream_name":"stdout","time":16.800404982,"data":"/kaggle/input/store-sales-time-series-forecasting/test.csv\n"}
+,{"stream_name":"stdout","time":16.80041037,"data":"/kaggle/input/store-sales-time-series-forecasting/transactions.csv\n"}
+,{"stream_name":"stdout","time":16.800416449,"data":"/kaggle/input/store-sales-submissions/submission_39331.csv\n"}
+,{"stream_name":"stdout","time":16.800422036,"data":"/kaggle/input/store-sales-submissions/submission_39359.csv\n"}
+,{"stream_name":"stdout","time":16.800427317,"data":"/kaggle/input/store-sales-submissions/submission_39274.csv\n"}
+,{"stream_name":"stdout","time":16.800432736,"data":"/kaggle/input/store-sales-submissions/submission_39369.csv\n"}
+,{"stream_name":"stdout","time":16.800439159,"data":"/kaggle/input/store-sales-submissions/submission_39347.csv\n"}
+,{"stream_name":"stdout","time":16.800444947,"data":"/kaggle/input/store-sales-submissions/submission_39263.csv\n"}
+,{"stream_name":"stdout","time":16.800450602,"data":"/kaggle/input/store-sales-submissions/submission_39281.csv\n"}
+,{"stream_name":"stdout","time":16.800474202,"data":"/kaggle/input/store-sales-submissions/submission_38415.csv\n"}
+,{"stream_name":"stdout","time":16.800480384,"data":"/kaggle/input/store-sales-submissions/submission_39261.csv\n"}
+,{"stream_name":"stdout","time":16.800486053,"data":"/kaggle/input/store-sales-submissions/submission_39262.csv\n"}
+,{"stream_name":"stdout","time":16.800491583,"data":"/kaggle/input/store-sales-submissions/submission_38558.csv\n"}
+,{"stream_name":"stdout","time":16.800497404,"data":"/kaggle/input/store-sales-submissions/submission_39266.csv\n"}
+,{"stream_name":"stdout","time":160.624543768,"data":"/kaggle/input/store-sales-submissions/submission_39331.csv\n"}
+,{"stream_name":"stdout","time":160.624585358,"data":"/kaggle/input/store-sales-submissions/submission_39359.csv\n"}
+,{"stream_name":"stdout","time":160.624592915,"data":"/kaggle/input/store-sales-submissions/submission_39274.csv\n"}
+,{"stream_name":"stdout","time":160.624599024,"data":"/kaggle/input/store-sales-submissions/submission_39369.csv\n"}
+,{"stream_name":"stdout","time":160.624604283,"data":"/kaggle/input/store-sales-submissions/submission_39347.csv\n"}
+,{"stream_name":"stdout","time":160.624609336,"data":"/kaggle/input/store-sales-submissions/submission_39263.csv\n"}
+,{"stream_name":"stdout","time":160.624614804,"data":"/kaggle/input/store-sales-submissions/submission_39281.csv\n"}
+,{"stream_name":"stdout","time":160.624619898,"data":"/kaggle/input/store-sales-submissions/submission_38415.csv\n"}
+,{"stream_name":"stdout","time":160.750144676,"data":"/kaggle/input/store-sales-submissions/submission_39261.csv\n"}
+,{"stream_name":"stdout","time":160.750189112,"data":"/kaggle/input/store-sales-submissions/submission_39262.csv\n"}
+,{"stream_name":"stdout","time":160.75019847,"data":"/kaggle/input/store-sales-submissions/submission_38558.csv\n"}
+,{"stream_name":"stdout","time":160.750205187,"data":"/kaggle/input/store-sales-submissions/submission_39266.csv\n"}
+,{"stream_name":"stdout","time":171.636885864,"data":"/kaggle/input/store-sales-submissions/submission_39331.csv\n"}
+,{"stream_name":"stdout","time":171.638005441,"data":"/kaggle/input/store-sales-submissions/submission_39359.csv\n"}
+,{"stream_name":"stdout","time":171.638024161,"data":"/kaggle/input/store-sales-submissions/submission_39274.csv\n"}
+,{"stream_name":"stdout","time":171.638040411,"data":"/kaggle/input/store-sales-submissions/submission_39369.csv\n"}
+,{"stream_name":"stdout","time":171.638046106,"data":"/kaggle/input/store-sales-submissions/submission_39347.csv\n"}
+,{"stream_name":"stdout","time":171.638052075,"data":"/kaggle/input/store-sales-submissions/submission_39263.csv\n"}
+,{"stream_name":"stdout","time":171.638057547,"data":"/kaggle/input/store-sales-submissions/submission_39281.csv\n"}
+,{"stream_name":"stdout","time":171.638063027,"data":"/kaggle/input/store-sales-submissions/submission_38415.csv\n"}
+,{"stream_name":"stdout","time":171.638068499,"data":"/kaggle/input/store-sales-submissions/submission_39261.csv\n"}
+,{"stream_name":"stdout","time":171.63807406,"data":"/kaggle/input/store-sales-submissions/submission_39262.csv\n"}
+,{"stream_name":"stdout","time":171.638079645,"data":"/kaggle/input/store-sales-submissions/submission_38558.csv\n"}
+,{"stream_name":"stdout","time":171.638085492,"data":"/kaggle/input/store-sales-submissions/submission_39266.csv\n"}
+,{"stream_name":"stderr","time":183.02012796,"data":"/opt/conda/lib/python3.7/site-packages/traitlets/traitlets.py:2758: FutureWarning: --Exporter.preprocessors=[\"remove_papermill_header.RemovePapermillHeader\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":183.02020232,"data":"  FutureWarning,\n"}
+,{"stream_name":"stderr","time":183.02021107,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":183.560456993,"data":"[NbConvertApp] Writing 2817111 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":186.690089519,"data":"/opt/conda/lib/python3.7/site-packages/traitlets/traitlets.py:2758: FutureWarning: --Exporter.preprocessors=[\"nbconvert.preprocessors.ExtractOutputPreprocessor\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":186.690149556,"data":"  FutureWarning,\n"}
+,{"stream_name":"stderr","time":186.690155931,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":187.986920148,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":187.986984415,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.987574885,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.988039536,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.988469267,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.988999144,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.989668281,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.989936678,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.990107131,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":187.990433563,"data":"[NbConvertApp] Writing 1645728 bytes to __results__.html\n"}
+]

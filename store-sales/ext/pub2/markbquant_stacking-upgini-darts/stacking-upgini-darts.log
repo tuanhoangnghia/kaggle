@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":14.498772381,"data":"/kaggle/input/store-sales-submissions/submission_39331.csv\n"}
+,{"stream_name":"stdout","time":14.498854666,"data":"/kaggle/input/store-sales-submissions/submission_39359.csv\n"}
+,{"stream_name":"stdout","time":14.498864731,"data":"/kaggle/input/store-sales-submissions/submission_39274.csv\n"}
+,{"stream_name":"stdout","time":14.498872119,"data":"/kaggle/input/store-sales-submissions/submission_39369.csv\n"}
+,{"stream_name":"stdout","time":14.49887903,"data":"/kaggle/input/store-sales-submissions/submission_39347.csv\n"}
+,{"stream_name":"stdout","time":14.49888529,"data":"/kaggle/input/store-sales-submissions/submission_39263.csv\n"}
+,{"stream_name":"stdout","time":14.498891247,"data":"/kaggle/input/store-sales-submissions/submission_39281.csv\n"}
+,{"stream_name":"stdout","time":14.659950389,"data":"/kaggle/input/store-sales-submissions/submission_38415.csv\n"}
+,{"stream_name":"stdout","time":14.65998915,"data":"/kaggle/input/store-sales-submissions/submission_39261.csv\n"}
+,{"stream_name":"stdout","time":14.659998616,"data":"/kaggle/input/store-sales-submissions/submission_39262.csv\n"}
+,{"stream_name":"stdout","time":14.660005775,"data":"/kaggle/input/store-sales-submissions/submission_38558.csv\n"}
+,{"stream_name":"stdout","time":14.660012737,"data":"/kaggle/input/store-sales-submissions/submission_39266.csv\n"}
+,{"stream_name":"stderr","time":20.715629993,"data":"/opt/conda/lib/python3.7/site-packages/traitlets/traitlets.py:2758: FutureWarning: --Exporter.preprocessors=[\"remove_papermill_header.RemovePapermillHeader\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":20.715719544,"data":"  FutureWarning,\n"}
+,{"stream_name":"stderr","time":20.717104847999998,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":21.003708422,"data":"[NbConvertApp] Writing 213321 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":23.680251615,"data":"/opt/conda/lib/python3.7/site-packages/traitlets/traitlets.py:2758: FutureWarning: --Exporter.preprocessors=[\"nbconvert.preprocessors.ExtractOutputPreprocessor\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":23.68029748,"data":"  FutureWarning,\n"}
+,{"stream_name":"stderr","time":23.680304513,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":24.483104192,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":24.483259447000002,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":24.483601137,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":24.483951374,"data":"[NbConvertApp] Writing 312181 bytes to __results__.html\n"}
+]
