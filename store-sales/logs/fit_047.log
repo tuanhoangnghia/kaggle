@@ -1,0 +1,170 @@
+groups 34; files 135; lo -0.3; joint optimum PRED <= 0.35729  (correction gain 0.00146, sum|w| 16.94)
+  rounding MC p05/p50/p99: [0.35728 0.35729 0.35731]
+  +1.500 046_joint_pub3b.csv
+  +1.285 029_joint_own.csv
+  +1.157 008_OWN3_holdoutw.csv
+  +0.724 024_OWN_m17_mix.csv
+  +0.586 pub2/0.39261_mbq_ds_submission_39261.csv
+  +0.490 003_B1_groupmix.csv
+  -0.300 001_B0.csv
+  -0.300 S2a_B0_d16_school.csv
+  -0.300 cand_m1sel.csv
+  -0.300 014_joint_probe9.csv
+  -0.300 P20_pub_rouaanaim_neural.csv
+  -0.300 cand_m14x_400k.csv
+  -0.300 027_OWN_exact.csv
+  -0.300 028_OWN_exact_m17x.csv
+  -0.300 012_LBW_all.csv
+  -0.300 013_LBW_probe5.csv
+  -0.300 041_joint_m22.csv
+  -0.300 A0_pub_t259_r22_5_champ.csv
+  -0.300 pub2/0.39262_mbq_ds_submission_39262.csv
+  -0.300 pub2/0.39263_mbq_ds_submission_39263.csv
+  -0.300 045_joint_pub3.csv
+  +0.288 pub2/0.37982_nina2025_anchors_0.37982.csv
+  +0.286 pub2/0.37947_ssssws_store-sales-time-series_submission.csv
+  +0.279 A2_pub_t259_r22_5_s2_rpc.csv
+  -0.264 044_joint_pub2.csv
+  +0.236 P21_pub_truong259_r23.csv
+  -0.231 S2b_B0_d16_fam7.csv
+  -0.230 017_OWN_dl.csv
+  -0.226 025_OWN_lbformula.csv
+  -0.226 026_OWN_lbformula2.csv
+  +0.213 032_joint_t259.csv
+  +0.191 A4_pub_t259_r23_s1_d1mp.csv
+  -0.186 A5_pub_t259_r23_s2_sf1.csv
+  -0.167 pub2/0.38006_nina2025_anchors_0.38006.csv
+  +0.166 pub2/0.38415_mbq_ds_submission_38415.csv
+  -0.142 pub2/0.38192_markbquant_stacking-upgini-dar_submission.csv
+  +0.133 pub3/0.39168_navdeeshwarsuman__finalone.csv
+  -0.130 pub3/0.39999_ryvhii__w12test.csv
+  +0.127 pub3/0.40885_ryvhii__w9-test.csv
+  -0.126 cand_m7.csv
+  -0.124 A6_pub_t259_r23_s3_dow.csv
+  -0.116 cand_m7g.csv
+  -0.116 pub3/0.39165_maksymchunikhin__store-sales-time-series-forecasting.csv
+  +0.111 pub2/0.38040_nina2025_anchors_0.38040.csv
+  -0.096 pub2/0.39359_mbq_ds_submission_39359.csv
+  +0.094 pub2/0.39369_mbq_ds_submission_39369.csv
+  -0.093 016_joint_neural.csv
+  +0.084 cand_m22_zinb.csv
+  -0.078 pub2/0.39274_mbq_ds_submission_39274.csv
+  +0.077 pub3/0.40003_ryvhii__w13test.csv
+  +0.076 pub2/0.39281_mbq_ds_submission_39281.csv
+  +0.072 cand_m20_zinb.csv
+  +0.069 A1_pub_t259_r22_5_s1_sea.csv
+  -0.069 cand_m23_tweedie.csv
+  -0.068 cand_m6_lbm.csv
+  -0.068 011_OWN6_v3_zr365.csv
+  +0.056 020_OWN_m11big64.csv
+  +0.054 cand_m10_dl.csv
+  -0.052 pub3/0.39892_ryvhii__w14test.csv
+  +0.051 cand_m19x.csv
+  +0.050 009_OWN4_allsel_holdoutw.csv
+  -0.046 cand_m17x.csv
+  -0.045 cand_m21x.csv
+  -0.041 pub3/0.41055_willyu2008__store-sales-catboost-blend.csv
+  -0.040 pub2/0.39347_mbq_ds_submission_39347.csv
+  +0.038 pub3/0.38571_biyiyuan__store-sales-darts-forecast.csv
+  -0.037 pub2/0.38006_zhrmghg661_notebook828a21d441_submission.csv
+  +0.036 pub3/0.41459_carlodavid__store-sales-baseline-nivel-patron-semanal.csv
+  +0.035 cand_m23_tw15.csv
+  +0.034 cand_m20_bins.csv
+  -0.033 pub3/0.40740_mscgeorges__catboost-model-per-family.csv
+  +0.032 pub3/0.38710_florinandrei__fourier-spectrogram-ensemble-models.csv
+  -0.031 B1_pub_t259_v75f_d62.csv
+  -0.030 pub3/0.40419_rizkykiky__hyperparamaters.csv
+  -0.029 pub2/0.38123_kelde9_darts-ensemble-stores-s_submission.csv
+  -0.028 cand_m11_plain.csv
+  +0.028 cand_m1.csv
+  -0.026 cand_m22_bins.csv
+  +0.024 cand_m1b.csv
+  +0.023 pub3/0.38744_ellm37__notebook37.csv
+  -0.022 cand_m11_hurdle.csv
+  -0.020 pub3/0.41128_willyu2008__notebook-2-0.csv
+  +0.020 pub3/0.39876_fizramuhammadamir__fizraamir-storesalesforecasting.csv
+  -0.020 pub3/0.39519_devs69__devs69-kaggle-03-store-sales-forecasting-baselin.csv
+  +0.019 pub3/0.39525_artemchistyakov__store-sales-eda-rf.csv
+  -0.018 pub3/0.38228_biyiyuan__team-store-sales-darts-lightgbm.csv
+  -0.018 pub3/0.39894_mscgeorges__per-family-with-store-multioutput.csv
+  +0.018 cand_m24.csv
+  +0.018 pub3/0.38315_qidertry__notebook.csv
+  -0.017 pub3/0.39817_abzu1245__ds24-class9-group1-kume.csv
+  +0.017 pub3/0.40447_wenjingxi__notebook08697bf1ea.csv
+  +0.016 pub3/0.40555_juanconher__hybrid-ets-xgboost-model-for-sales-forecasting.csv
+  +0.016 pub3/0.39338_eduardobrilliandy__timeseries-v5.csv
+  +0.014 cand_m22_poisson.csv
+  +0.014 pub3/0.38788_tangjeffe__test2.csv
+  -0.014 cand_m23_tw_recent.csv
+  +0.014 pub2/0.38022_anhsnvngkh_t127-hybrid-lightgb_submission_tier127.csv
+  -0.013 cand_m22_poisson17.csv
+  -0.013 pub2/0.39331_mbq_ds_submission_39331.csv
+  +0.012 pub3/0.39572_immikkitty331__notebookc42dd78225.csv
+  +0.012 pub3/0.40947_wmm233__timexer-transformer.csv
+  -0.012 cand_m23_poisson.csv
+  -0.012 pub3/0.45897_schusmeicer__store-sales-time-series-forecasting.csv
+  -0.012 cand_m25_zinb.csv
+  -0.011 pub3/0.47403_saladhchari__store-sales-lightgbm-time-series-forecast.csv
+  -0.010 A3_pub_t259_r22_5_s3_fxd.csv
+  -0.010 B0_pub_t259_anchor_036701.csv
+  +0.009 pub3/0.38806_trangnguyen2k6__store-sales-v2-residual-lgbm-mlp-xai.csv
+  +0.009 cand_m1v2.csv
+  -0.008 cand_m15_a100.csv
+  +0.008 cand_m20_zinb17.csv
+  +0.007 pub2/0.38129_eishkaran_time-series-ensemble_submission.csv
+  -0.007 pub3/0.38758_qiuyeqiliang__notebook2aefbc0e73.csv
+  -0.007 cand_m13s16.csv
+  +0.006 pub2/0.37984_nina2025_anchors_0.37984.csv
+  +0.006 pub2/0.38558_mbq_ds_submission_38558.csv
+  -0.006 pub3/0.39228_tiansztianszs__store-sales.csv
+  +0.005 pub3/0.47251_alirizaercan__store-sales-time-series-data-science-technique.csv
+  -0.005 pub3/0.38887_antoinegruson__sales-forecasting-using-gluonts.csv
+  +0.005 pub3/0.38445_adityashrikantchavan__store-sales-forecasting.csv
+  +0.004 pub3/0.40450_florianformentini__store-sales-analysis-and-forecasting.csv
+  +0.004 pub3/0.38797_zsy1023002160__notebook3be6c1d88a.csv
+  -0.004 pub2/0.39266_mbq_ds_submission_39266.csv
+  -0.004 002_B0_d16.csv
+  -0.004 pub2/0.37936_xiewenwei29_storesales-1_submission.csv
+  +0.004 pub3/0.40181_pixeldoggo__store-predictions.csv
+  -0.003 pub3/0.40652_johnha9__store-sales-per-family-lightgbm-phase-1.csv
+  +0.003 036_joint_old4.csv
+  -0.003 pub3/0.40065_tujeremy__autogluon.csv
+  -0.002 cand_m2_lbm.csv
+  +0.002 pub3/0.57959_ankitchakraborty07__notebook1e0212890f.csv
+  -0.002 pub3/0.38236_lauvfpitipak__lightgbm-store-sales-forcasting.csv
+  +0.001 pub3/0.49139_mdismielhossenabir__store-sales-forecasting-lightgbm.csv
+  shift +0.1270  BEAUTY
+  shift -0.1171  MAGAZINES
+  shift -0.0979  HOME_AND_KITCHEN_I
+  shift +0.0501  HOME_AND_KITCHEN_II
+  shift -0.0409  LADIESWEAR
+  shift +0.0334  CLEANING
+  shift +0.0327  GROCERY_II
+  shift +0.0268  SEAFOOD
+  shift +0.0223  S18
+  shift +0.0184  HOME_APPLIANCES
+  shift -0.0128  POULTRY
+  shift -0.0122  S52
+  shift +0.0106  SCHOOL_AND_OFFICE_SU
+  shift -0.0100  PREPARED_FOODS
+  shift -0.0093  DAIRY
+  shift +0.0068  S25
+  shift -0.0067  DELI
+  shift +0.0063  LIQUORWINEBEER
+  shift +0.0059  D2017-08-16
+  shift -0.0059  HOME_CARE
+  shift +0.0058  EGGS
+  shift -0.0058  S44
+  shift -0.0053  BREADBAKERY
+  shift -0.0051  D2017-08-19
+  shift +0.0049  AUTOMOTIVE
+  shift +0.0048  LINGERIE
+  shift +0.0044  D2017-08-20
+  shift -0.0038  PRODUCE
+  shift +0.0035  D2017-08-28
+  shift +0.0032  D2017-08-29
+  shift -0.0018  MEATS
+  shift -0.0014  D2017-08-26
+  shift -0.0008  D2017-08-18
+  shift -0.0005  LAWN_AND_GARDEN
+047_joint_pub3c.csv

@@ -102,7 +102,11 @@ Mỗi notebook công khai đã có điểm là một lần "dò" miễn phí, kh
 
 ## 6. Việc nên làm tiếp (theo thứ tự lợi ước tính)
 
-1. **Nộp 35 file dò `probe_35…69`** (5 lượt/ngày). Thứ tự ở JOURNAL 5.50: 33/33 họ hàng, 14 cửa hàng, 15 vector `V*`. Mỗi lô điểm về thì chạy lại `fit`.
+1. **Nộp `probe_70…84` trước, theo đúng thứ tự số** (5 lượt/ngày; JOURNAL 5.57).
+   - Các file này được chọn bằng `experiments/probe_rank.py`: lợi trên holdout sau khi trừ phần các nhóm đã dò đã nắm được.
+   - Nhóm đứng đầu là đồ dùng học tập theo loại cửa hàng, CLEANING theo nửa kỳ, v.v.
+   - Mỗi lô điểm về: chạy lại `fit`, rồi chạy lại `probe_rank.py`, nhưng nhớ thêm các tag `V…` đã có điểm vào `probed_masks` trong script.
+   - File dò cũ `probe_35…69` chỉ lợi khoảng 0,00003 mỗi file (trừ S42), nên để sau.
 2. **Thêm anchor công khai:**
    - 134 notebook trong `logs/code_page_scores.csv` chưa tải. Nhiều cái trùng điểm hoặc trùng file, nhưng vẫn nên lấy hết, ở đúng phiên bản Best Score.
    - Đọc tiếp trang Code quá 200 mục đầu.

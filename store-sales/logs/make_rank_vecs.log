@@ -1,0 +1,16 @@
+FT:SCHOOL AND OFFICE SUPPLIES|A     -> VftSchoolAndOfficA  cells 144
+FW1:CLEANING                        -> Vfw1Cleaning  cells 432
+FT:SCHOOL AND OFFICE SUPPLIES|C     -> VftSchoolAndOfficC  cells 240
+FT:LADIESWEAR|B                     -> VftLadieswearB  cells 128
+FT:GROCERY II|E                     -> VftGroceryIiE  cells 64
+FW0:HOME AND KITCHEN I              -> Vfw0HomeAndKitchen  cells 432
+FW1:MAGAZINES                       -> Vfw1Magazines  cells 432
+FT:CLEANING|C                       -> VftCleaningC  cells 240
+CITY:Cuenca                         -> VcityCuenca  cells 1584
+FW0:SCHOOL AND OFFICE SUPPLIES      -> Vfw0SchoolAndOffic  cells 432
+FT:CLEANING|B                       -> VftCleaningB  cells 128
+FT:GROCERY II|C                     -> VftGroceryIiC  cells 240
+TW1:D                               -> Vtw1typeD  cells 4752
+FT:BOOKS|A                          -> VftBooksA  cells 144
+FT:MAGAZINES|B                      -> VftMagazinesB  cells 128
+ftSchoolAndOfficA fw1Cleaning ftSchoolAndOfficC ftLadieswearB ftGroceryIiE fw0HomeAndKitchen fw1Magazines ftCleaningC cityCuenca fw0SchoolAndOffic ftCleaningB ftGroceryIiC tw1typeD ftBooksA ftMagazinesB

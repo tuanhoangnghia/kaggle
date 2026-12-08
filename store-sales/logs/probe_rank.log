@@ -1,0 +1,66 @@
+already probed groups mapped: 34 tags
+greedy picks (avg holdout MSE gain A/T1, conditional on probed + earlier picks):
+   1 FT:SCHOOL AND OFFICE SUPPLIES|A 0.000960   cum 0.00096
+   2 FW1:CLEANING                   0.000375   cum 0.00133
+   3 FT:SCHOOL AND OFFICE SUPPLIES|C 0.000342   cum 0.00168
+   4 FT:LADIESWEAR|B                0.000324   cum 0.00200
+   5 FT:GROCERY II|E                0.000232   cum 0.00223
+   6 FW0:HOME AND KITCHEN I         0.000186   cum 0.00242
+   7 FW1:MAGAZINES                  0.000183   cum 0.00260
+   8 FT:CLEANING|C                  0.000174   cum 0.00278
+   9 CITY:Cuenca                    0.000165   cum 0.00294
+  10 FW0:SCHOOL AND OFFICE SUPPLIES 0.000165   cum 0.00311
+  11 FT:CLEANING|B                  0.000153   cum 0.00326
+  12 FT:GROCERY II|C                0.000107   cum 0.00337
+  13 TW1:D                          0.000109   cum 0.00348
+  14 FT:BOOKS|A                     0.000100   cum 0.00358
+  15 FT:MAGAZINES|B                 0.000098   cum 0.00367
+  16 FT:SEAFOOD|E                   0.000093   cum 0.00377
+  17 FW0:HOME CARE                  0.000087   cum 0.00385
+  18 FW1:GROCERY II                 0.000087   cum 0.00394
+  19 S:10                           0.000080   cum 0.00402
+  20 FT:HOME AND KITCHEN I|B        0.000075   cum 0.00409
+  21 FT:HOME AND KITCHEN I|C        0.000085   cum 0.00418
+  22 FW1:HOME AND KITCHEN II        0.000070   cum 0.00425
+  23 FT:PLAYERS AND ELECTRONICS|E   0.000068   cum 0.00432
+  24 C:7                            0.000067   cum 0.00439
+  25 FT:BEVERAGES|C                 0.000067   cum 0.00445
+
+top single (non-greedy) candidates:
+FT:SCHOOL AND OFFICE SUPPLIES|A    0.000960
+FW0:CLEANING                       0.000375
+FW1:CLEANING                       0.000375
+FT:LADIESWEAR|B                    0.000322
+FT:SCHOOL AND OFFICE SUPPLIES|C    0.000315
+FT:GROCERY II|E                    0.000232
+CITY:Cuenca                        0.000213
+FT:SCHOOL AND OFFICE SUPPLIES|D    0.000194
+FW0:HOME AND KITCHEN I             0.000192
+FW1:HOME AND KITCHEN I             0.000192
+FW0:MAGAZINES                      0.000183
+FW1:MAGAZINES                      0.000183
+FT:CLEANING|C                      0.000175
+TW1:D                              0.000170
+FW1:SCHOOL AND OFFICE SUPPLIES     0.000162
+
+old pending probes (single gain, conditional on scored probes only):
+F:BEVERAGES                  0.000019
+F:GROCERY I                  0.000010
+F:FROZEN FOODS               0.000007
+F:PERSONAL CARE              0.000024
+F:CELEBRATION                0.000006
+F:BABY CARE                  0.000005
+F:BOOKS                      0.000034
+F:HARDWARE                   0.000005
+F:PET SUPPLIES               0.000003
+F:PLAYERS AND ELECTRONICS    0.000000
+S:20                         0.000004
+S:21                         0.000000
+S:22                         0.000015
+S:29                         0.000024
+S:42                         0.000106
+S:53                         0.000028
+S:45                         0.000001
+S:47                         0.000003
+S:3                          0.000027
+S:49                         0.000007

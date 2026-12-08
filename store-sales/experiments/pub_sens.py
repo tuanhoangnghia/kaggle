@@ -22,8 +22,10 @@ def run(tab, lo, hi, noise=None):
     P = np.stack([L(n) for n in names], 1); sq = (P**2).sum(0); K = (sq[:,None]+sq[None,:]-2*P.T@P)/N
     A = M @ P
     def obj(w, S=S): r = cg - A @ w; return w @ S**2 - 0.5*w @ K @ w - r @ Gi @ r / N
-    k = len(S)
-    r = minimize(obj, np.full(k, 1/k), bounds=[(lo, hi)]*k, constraints=[{"type":"eq","fun":lambda w: w.sum()-1}],
+    k = len(S); AtGi = A.T @ Gi
+    def jac(w): return S**2 - K @ w + 2 * AtGi @ (cg - A @ w) / N      # exact gradient (quadratic objective)
+    r = minimize(obj, np.full(k, 1/k), jac=jac, bounds=[(lo, hi)]*k,
+                 constraints=[{"type":"eq","fun":lambda w: w.sum()-1, "jac": lambda w: np.ones_like(w)}],
                  method="SLSQP", options={"ftol":1e-15, "maxiter":3000})
     w = r.x; out = math.sqrt(obj(w))
     if noise:   # true score error of +-noise on pub2 files only (uniform), fixed w

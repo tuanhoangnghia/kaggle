@@ -64,8 +64,11 @@ def fit(name, lo=0.0):
     A = M @ np.stack(P, 1)                               # group sums of each file
     def gain(w): r = c - A @ w; return r @ Gi @ r / N
     def obj(w): return w @ S**2 - 0.5 * w @ K @ w - gain(w)
+    AtGi = A.T @ Gi
+    def jac(w): return S**2 - K @ w + 2 * AtGi @ (c - A @ w) / N      # exact gradient (objective is quadratic)
     k = len(S)
-    r = minimize(obj, np.full(k, 1/k), bounds=[(lo, 1.5 if lo < 0 else 1)]*k, constraints=[{"type": "eq", "fun": lambda w: w.sum()-1}],
+    r = minimize(obj, np.full(k, 1/k), jac=jac, bounds=[(lo, 1.5 if lo < 0 else 1)]*k,
+                 constraints=[{"type": "eq", "fun": lambda w: w.sum()-1, "jac": lambda w: np.ones_like(w)}],
                  method="SLSQP", options={"ftol": 1e-15, "maxiter": 2000})
     w = r.x if lo < 0 else np.clip(r.x, 0, None); w /= w.sum()
     v = np.stack(P, 1) @ w; a = Gi @ (c - A @ w); v = v + a @ M
